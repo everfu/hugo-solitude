@@ -112,6 +112,7 @@ themeBy: {other: "主题："}
 themeDark: {other: 已切换至深色模式}
 themeLight: {other: 已切换至浅色模式}
 dismissNotification: {other: 关闭通知}
+copyArticleSuccess: {other: "复制成功，复制和转载请标注本文地址"}
 copySuccess: {other: 复制成功}
 copyError: {other: 复制失败}
 codeCopy: {other: 复制}

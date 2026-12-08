@@ -112,6 +112,7 @@ themeBy: {other: "Tema:"}
 themeDark: {other: Modo oscuro activado}
 themeLight: {other: Modo claro activado}
 dismissNotification: {other: Cerrar}
+copyArticleSuccess: {other: "Copiado. Incluye el enlace al artículo al compartirlo."}
 copySuccess: {other: Copiado}
 copyError: {other: Error al copiar}
 codeCopy: {other: Copiar}

@@ -1872,5 +1872,9 @@ window.onkeydown = (e) => {
 };
 
 document.addEventListener("copy", () => {
-  Solitude.snackbarShow(Solitude.config.lang.copy.success, false, 3000);
+  const selection = window.getSelection();
+  const article = document.querySelector("#post .post-content");
+  const copyingArticle = selection && !selection.isCollapsed && article?.contains(selection.anchorNode);
+  const copy = Solitude.config.lang.copy;
+  Solitude.snackbarShow(copyingArticle ? copy.article : copy.success, false, 3000);
 });
