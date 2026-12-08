@@ -1,5 +1,8 @@
 home: {other: 首頁}
 startReading: {other: 開始閱讀}
+homeRecommendations: {other: 切換推薦內容}
+moreCategories: {other: 更多分類}
+categoryBarStart: {other: 返回分類列開頭}
 backHome: {other: 返回首頁}
 pageNotFound: {other: 找不到頁面}
 backTop: {other: 返回頂部}

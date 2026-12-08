@@ -1,5 +1,8 @@
 home: {other: Inicio}
 startReading: {other: Empezar a leer}
+homeRecommendations: {other: Artículos destacados}
+moreCategories: {other: Más categorías}
+categoryBarStart: {other: Volver al inicio de las categorías}
 backHome: {other: Volver al inicio}
 pageNotFound: {other: Página no encontrada}
 backTop: {other: Volver arriba}

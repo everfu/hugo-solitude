@@ -1,5 +1,8 @@
 home: {other: Home}
 startReading: {other: Start reading}
+homeRecommendations: {other: Featured posts}
+moreCategories: {other: More categories}
+categoryBarStart: {other: Back to the first category}
 backHome: {other: Back home}
 pageNotFound: {other: Page not found}
 backTop: {other: Back to top}

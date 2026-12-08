@@ -1,5 +1,8 @@
 home: {other: 首页}
 startReading: {other: 开始阅读}
+homeRecommendations: {other: 推荐内容切换}
+moreCategories: {other: 更多分类}
+categoryBarStart: {other: 返回分类栏开头}
 backHome: {other: 返回首页}
 pageNotFound: {other: 页面未找到}
 backTop: {other: 返回顶部}
