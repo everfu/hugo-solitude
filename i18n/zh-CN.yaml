@@ -51,6 +51,10 @@ categories: {other: 分类}
 tags: {other: 标签}
 toc: {other: 目录}
 recentPosts: {other: 最新文章}
+atomFeed: {other: Atom 订阅}
+atomCopyAddress: {other: 复制订阅地址}
+atomUpdated: {other: 更新于}
+atomEmpty: {other: 暂无文章。}
 archives: {other: 归档}
 archiveAll: {other: 全部}
 archiveYearFilter: {other: 年份筛选}

@@ -51,6 +51,10 @@ categories: {other: Categorías}
 tags: {other: Etiquetas}
 toc: {other: Contenido}
 recentPosts: {other: Artículos recientes}
+atomFeed: {other: Feed Atom}
+atomCopyAddress: {other: Copiar dirección del feed}
+atomUpdated: {other: Actualizado el}
+atomEmpty: {other: Aún no hay entradas.}
 archives: {other: Archivos}
 archiveAll: {other: Todos}
 archiveYearFilter: {other: Filtrar por año}

@@ -13,9 +13,18 @@
 {{- $author := site.Params.author | default dict -}}
 {{- if not (reflect.IsMap $author) -}}{{- $author = dict "name" $author -}}{{- end -}}
 {{- $name := $author.name | default site.Title -}}
+{{- $cfg := site.Params.solitude -}}
+{{- $vars := dict
+  "solitude-theme-light" $cfg.theme_color.light
+  "solitude-theme-dark" $cfg.theme_color.dark
+  "solitude-nav-hover-light" $cfg.theme_color.nav_hover_text.light
+  "solitude-nav-hover-dark" $cfg.theme_color.nav_hover_text.dark
+  "solitude-font-family" (css.Unquoted $cfg.font.font_family)
+-}}
+{{- $style := resources.Get "css/solitude/atom.css" | css.Build (dict "targetPath" "css/atom.css" "vars" $vars "minify" (not hugo.IsDevelopment)) -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" | safeHTML -}}
-{{ printf "<?xml-stylesheet type=\"text/xsl\" href=\"%s\"?>" ("atom.xsl" | relURL | transform.XMLEscape) | safeHTML }}
-<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="{{ site.Language.Locale }}">
+{{ printf "<?xml-stylesheet type=\"text/css\" href=\"%s\"?>" ($style.RelPermalink | transform.XMLEscape) | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:h="http://www.w3.org/1999/xhtml" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="{{ site.Language.Locale }}">
   <id>{{ .Permalink }}</id>
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <updated>{{ $updated.Format $dateFormat }}</updated>
@@ -31,23 +40,36 @@
   {{ with site.Params.solitude.site.icon }}<icon>{{ . | absURL }}</icon>{{ end }}
   {{ with site.Params.solitude.aside.my_card.author.img }}<logo>{{ . | absURL }}</logo>{{ end }}
   <rights>{{ site.Copyright | default (printf "© %d %s" now.Year $name) }}</rights>
+  {{ partial "atom-header.html" (dict "page" . "count" (len $pages) "updated" $updated) }}
   {{ range $pages }}
     {{- $summary := or .Description (.Summary | plainify | htmlUnescape) -}}
     {{- $cover := "" -}}
     {{- with .Params.cover -}}{{- $cover = . | absURL -}}{{- end -}}
     {{- $entryAuthor := .Params.author | default $name -}}
     {{- if reflect.IsMap $entryAuthor -}}{{- $entryAuthor = $entryAuthor.name | default $name -}}{{- end }}
+    {{- $modified := cond .Lastmod.IsZero $updated .Lastmod }}
   <entry>
     <id>{{ .Permalink }}</id>
     <title>{{ .Title }}</title>
-    <updated>{{ if .Lastmod.IsZero }}{{ $updated.Format $dateFormat }}{{ else }}{{ .Lastmod.Format $dateFormat }}{{ end }}</updated>
+    <updated>{{ $modified.Format $dateFormat }}</updated>
     {{ if not .PublishDate.IsZero }}<published>{{ .PublishDate.Format $dateFormat }}</published>{{ end }}
     <author><name>{{ $entryAuthor }}</name></author>
     <link rel="alternate" type="text/html" href="{{ .Permalink }}"/>
+    <h:h3 class="entry-title"><h:a href="{{ .Permalink }}">{{ .Title }}</h:a></h:h3>
     {{ with $summary }}<summary>{{ . }}</summary>{{ end }}
     {{ range .GetTerms "categories" }}<category term="{{ .LinkTitle }}"/>{{ end }}
     {{ with $cover }}<media:thumbnail url="{{ . }}"/>{{ end }}
     <content type="html">{{ partial "atom-entry.html" (dict "page" . "cover" $cover "summary" $summary) | transform.XMLEscape | safeHTML }}</content>
+    {{ with $cover }}<h:img class="entry-cover" src="{{ . }}" alt="" loading="lazy"/>{{ end }}
+    <h:span class="entry-dates">
+      {{ if not .PublishDate.IsZero }}<h:time datetime="{{ .PublishDate.Format $dateFormat }}">{{ .PublishDate | time.Format "2006-01-02" }}</h:time>{{ end }}
+      {{ if ne (.PublishDate.Format "2006-01-02") ($modified.Format "2006-01-02") }}
+        <h:span>{{ i18n "atomUpdated" }} <h:time datetime="{{ $modified.Format $dateFormat }}">{{ $modified | time.Format "2006-01-02" }}</h:time></h:span>
+      {{ end }}
+    </h:span>
   </entry>
+  {{ else }}
+    <h:p class="empty-feed">{{ i18n "atomEmpty" }}</h:p>
   {{ end }}
+  <h:script src="{{ "js/atom.js" | relURL }}"></h:script>
 </feed>

@@ -43,7 +43,8 @@ jobs:
           test -f exampleSite/public/about/index.html
           test -f exampleSite/public/links/index.html
           test -f exampleSite/public/404.html
-          test -s exampleSite/public/atom.xsl
+          test -s exampleSite/public/css/atom.css
+          test -s exampleSite/public/js/atom.js
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
 

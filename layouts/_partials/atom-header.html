@@ -1,0 +1,25 @@
+{{- $page := .page -}}
+{{- $cfg := site.Params.solitude -}}
+<head xmlns="http://www.w3.org/1999/xhtml">
+  <title>{{ i18n "atomFeed" }} · {{ if not $page.IsHome }}{{ $page.Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  {{ with $cfg.site.icon }}<link rel="icon" href="{{ . | relURL }}"/>{{ end }}
+</head>
+<header xmlns="http://www.w3.org/1999/xhtml" class="feed-header">
+  <div class="feed-intro">
+    <div class="feed-heading">
+      <h1>{{ if not $page.IsHome }}{{ $page.Title }} · {{ end }}{{ i18n "atomFeed" }}</h1>
+      {{ with $page.Description | default site.Params.description }}<p>{{ . }}</p>{{ end }}
+    </div>
+    {{ with $page.OutputFormats.Get "RSS" }}
+      <div class="feed-actions">
+        <button type="button" id="copy-feed" hidden="hidden" data-copied="{{ i18n "copySuccess" }}" data-error="{{ i18n "copyError" }}" aria-live="polite">{{ i18n "atomCopyAddress" }}</button>
+        <a id="feed-url" href="{{ .Permalink }}">{{ .Permalink }}</a>
+      </div>
+    {{ end }}
+  </div>
+  <div class="list-heading">
+    <h2>{{ i18n "recentPosts" }} <span>{{ .count }}</span></h2>
+    <p>{{ i18n "atomUpdated" }} <time datetime="{{ .updated.Format "2006-01-02T15:04:05Z07:00" }}">{{ .updated | time.Format "2006-01-02" }}</time></p>
+  </div>
+</header>
