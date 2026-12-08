@@ -104,6 +104,7 @@ searchEmpty: {other: "No hay resultados para ${query}"}
 searchHit: {other: "${hits} resultados en ${time} ms"}
 searchCount: {other: "${count} resultados"}
 searchLoading: {other: Buscando…}
+cardViewDetails: {other: Ver detalles}
 more: {other: Más}
 explore: {other: Explorar temas}
 frameworkBy: {other: "Framework:"}

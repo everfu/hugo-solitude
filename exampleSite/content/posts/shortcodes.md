@@ -221,8 +221,8 @@ YouTube、哔哩哔哩、原生音频和原生视频分别使用独立组件。�
 | `tag` / `star` | 分类标签与评分 |
 | `width` / `height` | 可选尺寸，建议优先沿用默认响应式宽度 |
 
-{{< card title="Hugo 卡片" url="https://gohugo.io/" cover="/img/posts/shortcodes.webp" tag="封面卡片" star="5" >}}展示主题与重点内容{{< /card >}}
-{{< card title="无封面卡片" url="https://gohugo.io/" tag="纯内容" star="4" >}}简洁，也保持完整层级{{< /card >}}
+{{< card title="窗边的工作室" url="/about/" cover="/img/solitude/tidal-studio.webp" icon="fas fa-camera" tag="随笔" star="4.5" >}}从窗台上的笔记本，到窗外的岩岛，看看 Solitude 的创作空间。{{< /card >}}
+{{< card title="Hugo 入门" url="https://gohugo.io/" tag="阅读" star="4" >}}从第一篇 Markdown 文章开始，了解 Hugo 如何生成静态站点。{{< /card >}}
 
 ## 数据与可视化
 

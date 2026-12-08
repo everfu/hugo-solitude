@@ -104,6 +104,7 @@ searchEmpty: {other: "No result for ${query}"}
 searchHit: {other: "Found ${hits} results in ${time} ms"}
 searchCount: {other: "${count} results"}
 searchLoading: {other: Searching…}
+cardViewDetails: {other: View details}
 more: {other: More}
 explore: {other: Explore topics}
 frameworkBy: {other: "Framework:"}

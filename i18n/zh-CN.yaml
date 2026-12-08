@@ -104,6 +104,7 @@ searchEmpty: {other: "找不到你查询的内容：${query}"}
 searchHit: {other: "找到 ${hits} 条结果，用时 ${time} 毫秒"}
 searchCount: {other: "共 ${count} 条结果"}
 searchLoading: {other: 搜索中…}
+cardViewDetails: {other: 查看详情}
 more: {other: 更多}
 explore: {other: 探索感兴趣的内容}
 frameworkBy: {other: "框架："}

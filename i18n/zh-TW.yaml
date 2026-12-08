@@ -104,6 +104,7 @@ searchEmpty: {other: "找不到你查詢的內容：${query}"}
 searchHit: {other: "找到 ${hits} 筆結果，用時 ${time} 毫秒"}
 searchCount: {other: "共 ${count} 筆結果"}
 searchLoading: {other: 搜尋中…}
+cardViewDetails: {other: 查看詳情}
 more: {other: 更多}
 explore: {other: 探索感興趣的內容}
 frameworkBy: {other: "框架："}

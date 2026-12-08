@@ -118,176 +118,176 @@
   background: var(--efu-red);
 }
 
-.article-container .solitude-tag.card_box {
+/* Cover, category and rating form the front of the card. */
+.article-container .solitude-tag.tag-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(132px, 42%) minmax(0, 1fr);
-  width: 100%;
-  min-height: 190px;
-  max-width: 680px;
-  margin: var(--efu-space-4) auto;
-  overflow: hidden;
-  border: 1px solid var(--efu-card-border);
-  border-radius: var(--efu-radius-lg);
-  background: var(--efu-secondbg);
-  box-shadow: var(--efu-shadow-border);
-  color: var(--efu-fontcolor);
   isolation: isolate;
-  transition: border-color var(--efu-motion-fast), box-shadow var(--efu-motion-fast);
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  vertical-align: top;
+  width: min(100%, 230px);
+  min-height: 310px;
+  margin: .6rem .4rem .6rem 0;
+  padding: 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #28354a;
+  color: #fff;
 }
 
-.article-container .solitude-tag.card_box .card_cover {
-  min-width: 0;
-  margin: var(--efu-space-3);
-  margin-right: 0;
-  border-radius: calc(var(--efu-radius-lg) - 4px);
-  background-color: var(--efu-secondbg-bg);
+.article-container .tag-card.no-cover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--sc-accent) 42%, #243754), #1c2737);
+  box-shadow: inset 5px 0 0 rgb(255 255 255 / 10%);
+}
+
+.article-container .tag-card .card_cover,
+.article-container .tag-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.article-container .tag-card .card_cover {
   background-position: center;
   background-size: cover;
 }
 
-.article-container .solitude-tag.card_box:hover,
-.article-container .solitude-tag.card_box:focus-within {
-  border-color: color-mix(in srgb, var(--efu-theme) 38%, var(--efu-card-border));
-  box-shadow: var(--efu-shadow-main);
+.article-container .tag-card::before {
+  z-index: 0;
+  background: linear-gradient(to bottom, rgb(8 13 22 / 26%), transparent 35%, rgb(8 13 22 / 88%) 100%);
+  content: '';
 }
 
-.article-container .solitude-tag.card_box .card_body {
-  display: flex;
-  min-width: 0;
-  padding: 22px;
-  flex-direction: column;
+.article-container .tag-card .card_top,
+.article-container .tag-card .card_content {
+  z-index: 1;
 }
 
-.article-container .solitude-tag.card_box .card_top {
+.article-container .tag-card .card_top {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-width: 0;
-  color: var(--efu-secondtext);
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1.4;
+  align-self: flex-start;
+  gap: .4em;
+  max-width: 100%;
+  margin-bottom: auto;
+  padding: .2em .65em;
+  border-radius: 5px;
+  background: rgb(12 19 30 / 70%);
+  font-size: .76em;
+  line-height: 1.5;
 }
 
-.article-container .solitude-tag.card_box .card_tag {
+.article-container .tag-card .card_title {
+  display: block;
+  margin-top: .65em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.23rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.article-container .tag-card .card_rating {
+  position: relative;
+  display: inline-block;
+  color: rgb(255 255 255 / 42%);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.article-container .tag-card .card_stars {
+  position: absolute;
+  inset: 0 auto 0 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  color: #ffd16f;
   white-space: nowrap;
 }
 
-.article-container .solitude-tag.card_box .card_mask {
+.article-container .tag-card .card_mask {
+  z-index: 2;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 0;
-  color: inherit;
+  gap: .8em;
 }
 
-.article-container .solitude-tag.card_box .card_content {
-  display: flex;
-  min-width: 0;
-  margin-top: var(--efu-space-2);
-  flex-direction: column;
-  gap: 6px;
-}
-
-.article-container .solitude-tag.card_box a.card_action {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  flex: 0 0 44px;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--efu-border-strong);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--efu-secondtext);
-  font-size: 0.82rem;
-  text-decoration: none;
-  transition: border-color var(--efu-motion-fast), background-color var(--efu-motion-fast), color var(--efu-motion-fast), transform var(--efu-motion-fast);
-}
-
-.article-container .solitude-tag.card_box a.card_action::after {
-  position: absolute;
-  z-index: -1;
-  inset: -100vh -100vw;
-  content: '';
-}
-
-.article-container .solitude-tag.card_box a.card_action:hover,
-.article-container .solitude-tag.card_box a.card_action:focus-visible {
-  border-color: var(--efu-theme);
-  background: var(--efu-theme);
-  color: var(--efu-nav-hover-text);
-  transform: translateX(2px);
-}
-
-.article-container .solitude-tag.card_box.no-cover {
-  display: block;
-  min-height: 145px;
-  padding-left: 4px;
-  border-color: var(--efu-card-border);
-  background: var(--efu-secondbg);
-  color: var(--efu-fontcolor);
-}
-
-.article-container .solitude-tag.card_box.no-cover::before {
-  position: absolute;
-  top: 22px;
-  bottom: 22px;
-  left: 22px;
-  width: 3px;
-  border-radius: var(--efu-radius-pill);
-  background: var(--efu-blue);
-  content: '';
-}
-
-.article-container .solitude-tag.card_box.no-cover .card_body {
-  min-height: inherit;
-  padding-left: 42px;
-}
-
-.article-container .solitude-tag.card_box .card_footer {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--efu-space-3);
-  margin-top: var(--efu-space-3);
-}
-
-.article-container .solitude-tag.card_box .card_title {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--efu-fontcolor);
-  font-size: clamp(1.08rem, 2.3vw, 1.35rem);
-  font-weight: 760;
-  line-height: 1.28;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.article-container .solitude-tag.card_box .card_description {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--efu-secondtext);
-  font-size: 0.82rem;
+.article-container .tag-card .card_description {
+  margin: .55em 0 0;
+  color: #fff;
+  font-size: .9em;
   line-height: 1.55;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
-.article-container .solitude-tag.card_box .card_rating {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--efu-yellow);
-  font-size: 0.9rem;
+.article-container .tag-card .card_action {
+  align-self: flex-start;
+  margin-top: .65em;
+  padding: .35em .8em;
+  border: 0;
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  font-size: .85em;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+
+.article-container .tag-card .card_action:is(:hover, :focus-visible) {
+  background: #49b1f5;
+  color: #18232f;
+}
+
+.article-container .tag-card:focus-within {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .article-container .tag-card .card_mask {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    background: #333;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease;
+  }
+
+  .article-container .tag-card:is(:hover, :focus-within) .card_mask {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .article-container .tag-card .card_description {
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .article-container .tag-card .card_action {
+    flex: none;
+    align-self: stretch;
+    margin-top: auto;
+  }
+}
+
+@media (hover: none) {
+  .article-container .tag-card .card_action::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .article-container .tag-card.has-cover::before {
+    background: linear-gradient(0deg, rgb(10 15 24 / 94%), rgb(10 15 24 / 66%) 54%, rgb(10 15 24 / 12%));
+  }
 }
 
 /* Ordered reading list. Keep the complete row available as a link. */
