@@ -1770,6 +1770,7 @@ const initGalleryMasonry = () => {
 
 Solitude.refresh = async () => {
   lifecycle.disposePage();
+  const pageSignal = lifecycle.signal;
   const { is_home, is_page, page, is_post } = Solitude.page;
   const { runtime, lazyload, lightbox, randomlink, covercolor, expire } =
     Solitude.config;
@@ -1818,8 +1819,9 @@ Solitude.refresh = async () => {
     updatePostsBasedOnComments();
   if (is_post || is_page) {
     if (document.querySelector("[data-code-block]")) {
-      const { initializeCodeBlocks } = await import("./code-highlight");
-      void initializeCodeBlocks(lifecycle.signal);
+      void import("./code-highlight").then(({ initializeCodeBlocks }) => {
+        initializeCodeBlocks(pageSignal);
+      });
     }
     tabs.init();
   }

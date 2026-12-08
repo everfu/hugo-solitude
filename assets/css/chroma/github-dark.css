@@ -1,0 +1,26 @@
+/* Shiki 4.4.3 github-dark colors mapped to Hugo's Chroma token classes. */
+.chroma { color: #e1e4e8; background: var(--code-block-bg); }
+.chroma .line { display: flex; }
+
+/* Keywords and operators */
+.chroma :is(.k, .kd, .kn, .kp, .kr, .kt, .o, .ow) { color: #f97583; }
+
+/* Constants, numbers, built-ins and properties */
+.chroma :is(.kc, .no, .nb, .bp, .py, .m, .mb, .mf, .mh, .mi, .il, .mo, .se) { color: #79b8ff; }
+.chroma :is(.language-json, .language-jsonc) .nt { color: #79b8ff; }
+
+/* Function and class names, attributes and tags */
+.chroma :is(.nf, .fm, .nc, .ne, .nd, .na, .ni) { color: #b392f0; }
+.chroma .nt { color: #85e89d; }
+
+/* Strings, including unquoted YAML scalars */
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss) { color: #9ecbff; }
+.chroma :is(.language-yaml, .language-yml) .l { color: #9ecbff; }
+
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: #6a737d; }
+.chroma :is(.err, .gr) { color: #fdaeb7; }
+.chroma .gd { color: #fdaeb7; background: #86181d; }
+.chroma .gi { color: #85e89d; background: #144620; }
+.chroma :is(.gh, .gu) { color: #79b8ff; font-weight: bold; }
+.chroma .gs { font-weight: bold; }
+.chroma .ge { font-style: italic; }

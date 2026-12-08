@@ -1,14 +1,24 @@
 {{- $highlight := site.Params.solitude.highlight | default dict -}}
 {{- $language := .Type | default "text" -}}
-<figure class="code-block" data-code-block data-language="{{ $language }}">
+{{- $maxHeight := 360 -}}
+{{- if isset $highlight "max_height" }}{{ $maxHeight = int $highlight.max_height }}{{ end -}}
+{{- $highlighted := and (ne $highlight.enable false) .Type (transform.CanHighlight .Type) -}}
+<figure class="code-block{{ if ne $highlight.line_numbers false }} code-block--line-numbers{{ end }}" data-code-block data-language="{{ $language }}"
+  {{ if gt $maxHeight 0 }}style="--code-block-max-height: {{ $maxHeight }}px"{{ end }}>
   <figcaption class="code-block__toolbar">
     <span class="code-block__language">{{ $language }}</span>
     {{- if ne $highlight.copy false }}
-      <button class="code-block__copy" type="button" data-code-copy>{{ i18n "codeCopy" }}</button>
+      <button class="code-block__copy" type="button" data-code-copy hidden>{{ i18n "codeCopy" }}</button>
     {{- end }}
   </figcaption>
   <div class="code-block__viewport">
-    <pre class="code-block__fallback" tabindex="0"><code class="language-{{ $language }}">{{ .Inner | htmlEscape | safeHTML }}</code></pre>
+    <pre class="{{ if $highlighted }}chroma{{ else }}code-block__fallback{{ end }}" tabindex="0"><code class="language-{{ $language }}">
+      {{- if $highlighted -}}
+        {{- (transform.HighlightCodeBlock . (dict "noClasses" false "lineNos" false)).Inner -}}
+      {{- else -}}
+        {{- range $index, $line := split .Inner "\n" }}{{ if $index }}{{ "\n" }}{{ end }}<span class="line">{{ $line }}</span>{{ end -}}
+      {{- end -}}
+    </code></pre>
   </div>
-  <button class="code-block__expand" type="button" data-code-expand hidden>{{ i18n "codeExpand" }}</button>
+  <button class="code-block__expand" type="button" data-code-expand data-expand="{{ i18n "codeExpand" }}" data-collapse="{{ i18n "codeCollapse" }}" aria-expanded="false" hidden>{{ i18n "codeExpand" }}</button>
 </figure>

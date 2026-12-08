@@ -1,0 +1,17 @@
+{{- $themes := site.Params.solitude.highlight.themes | default dict -}}
+{{- $css := "" -}}
+{{- range $mode := slice "light" "dark" -}}
+  {{- $default := cond (eq $mode "light") "github-light" "github-dark" -}}
+  {{- $style := index $themes $mode | default $default -}}
+  {{- $palette := resources.Get (printf "css/chroma/%s.css" $style) -}}
+  {{- if and (not $palette) (ge hugo.Version "0.165.0") -}}
+    {{- $generated := try (css.ChromaStyles (dict "style" $style "targetPath" (printf "css/chroma/%s.css" $style))) -}}
+    {{- $palette = $generated.Value -}}
+  {{- end -}}
+  {{- if not $palette -}}
+    {{- warnf "Solitude: missing Chroma palette %q, using %q. Supply assets/css/chroma/%s.css to override." $style $default $style -}}
+    {{- $palette = resources.Get (printf "css/chroma/%s.css" $default) -}}
+  {{- end -}}
+  {{- $css = printf "%s\n[data-theme=%s] .code-block {\n%s\n}\n" $css $mode $palette.Content -}}
+{{- end -}}
+{{- return (resources.FromString "css/code-palettes.css" $css) -}}

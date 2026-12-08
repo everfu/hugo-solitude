@@ -283,8 +283,6 @@ params:
         light: github-light
         dark: github-dark
     lightbox: fancybox
-    cdn:
-      shiki: https://esm.sh/shiki@4.4.3
     search:
       enable: true
       type: local

@@ -114,6 +114,7 @@ copySuccess: {other: 複製成功}
 copyError: {other: 複製失敗}
 codeCopy: {other: 複製}
 codeExpand: {other: 展開全部}
+codeCollapse: {other: 收合程式碼}
 timeDay: {other: 天前}
 timeHour: {other: 小時前}
 timeJust: {other: 剛剛}

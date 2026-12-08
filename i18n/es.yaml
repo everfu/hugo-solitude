@@ -114,6 +114,7 @@ copySuccess: {other: Copiado}
 copyError: {other: Error al copiar}
 codeCopy: {other: Copiar}
 codeExpand: {other: Expandir todo}
+codeCollapse: {other: Contraer}
 timeDay: {other: días}
 timeHour: {other: horas}
 timeJust: {other: ahora}

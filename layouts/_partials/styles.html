@@ -15,11 +15,20 @@
   "minify" (not hugo.IsDevelopment)
   "sourceMap" (cond hugo.IsDevelopment "linked" "none")
   "target" $targets
-  "targetPath" "css/solitude.css"
+  "targetPath" (cond (ne $cfg.highlight.enable false) "css/solitude-base.css" "css/solitude.css")
   "vars" $vars
 }}
+{{ $palettes := false }}
+{{ if ne $cfg.highlight.enable false }}
+  {{ $resource := partialCached "code-styles.html" . $cfg.highlight.themes }}
+  {{ $palettes = $resource | css.Build (dict "target" $targets "minify" (not hugo.IsDevelopment)) }}
+{{ end }}
 {{ with resources.Get "css/solitude/main.css" }}
-  {{ with . | css.Build $options }}
+  {{ $main := . | css.Build $options }}
+  {{ if $palettes }}
+    {{ $main = slice $main $palettes | resources.Concat "css/solitude.css" }}
+  {{ end }}
+  {{ with $main }}
     {{ if hugo.IsDevelopment }}
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ else }}
