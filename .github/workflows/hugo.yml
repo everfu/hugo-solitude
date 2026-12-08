@@ -43,7 +43,13 @@ jobs:
           test -f exampleSite/public/about/index.html
           test -f exampleSite/public/links/index.html
           test -f exampleSite/public/404.html
-          test -f exampleSite/public/index.xml
+          test -s exampleSite/public/atom.xsl
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          feed = ET.parse("exampleSite/public/atom.xml").getroot()
+          assert feed.tag == "{http://www.w3.org/2005/Atom}feed", f"Unexpected feed root: {feed.tag}"
+          PY
           test -f exampleSite/public/sitemap.xml
           test -f exampleSite/public/robots.txt
           test -f exampleSite/public/search.xml

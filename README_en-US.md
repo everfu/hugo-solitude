@@ -20,7 +20,7 @@ It retains the familiar visual language, content cards, sidebars, special pages,
 
 - Complete home, post, archive, category, tag, pagination, 404, and responsive layouts
 - Special pages for About, Links, Equipment, Music, Message, Brevity, and Recent Comments
-- Native RSS, sitemap, robots.txt, Related Content, table of contents, word count, and reading time
+- Atom feed (`/atom.xml`), sitemap, robots.txt, Related Content, table of contents, word count, and reading time
 - PJAX, light and dark modes, local search, keyboard shortcuts, context menu, lightbox, music, and comment integrations
 - Twikoo, Waline, Valine, Giscus, and Artalk comment providers
 - Hugo shortcodes corresponding to the capabilities of `hexo-solitude-tag 2.0`

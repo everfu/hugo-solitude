@@ -20,7 +20,7 @@ Solitude for Hugo 是 [Hexo Theme Solitude](https://github.com/everfu/hexo-theme
 
 - 完整的首頁、文章、封存、分類、標籤、分頁、404 與響應式版面
 - About、Links、Equipment、Music、Message、Brevity、Recent Comments 等特殊頁面
-- 原生 RSS、Sitemap、robots.txt、Related Content、目錄、字數與閱讀時間
+- Atom 訂閱來源（`/atom.xml`）、Sitemap、robots.txt、Related Content、目錄、字數與閱讀時間
 - PJAX、明暗模式、本機搜尋、快捷鍵、右鍵選單、燈箱、音樂與評論整合
 - Twikoo、Waline、Valine、Giscus 與 Artalk 評論服務
 - 與 `hexo-solitude-tag 2.0` 能力對應的 Hugo shortcodes

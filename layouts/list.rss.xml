@@ -1,0 +1,53 @@
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+  {{- $pages = site.RegularPages -}}
+{{- else if .IsSection -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if gt $limit 0 -}}{{- $pages = first $limit $pages -}}{{- end -}}
+{{- $dateFormat := "2006-01-02T15:04:05Z07:00" -}}
+{{- $updated := .Lastmod -}}
+{{- if $updated.IsZero -}}{{- $updated = site.Lastmod -}}{{- end -}}
+{{- if $updated.IsZero -}}{{- $updated = now -}}{{- end -}}
+{{- $author := site.Params.author | default dict -}}
+{{- if not (reflect.IsMap $author) -}}{{- $author = dict "name" $author -}}{{- end -}}
+{{- $name := $author.name | default site.Title -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" | safeHTML -}}
+{{ printf "<?xml-stylesheet type=\"text/xsl\" href=\"%s\"?>" ("atom.xsl" | relURL | transform.XMLEscape) | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="{{ site.Language.Locale }}">
+  <id>{{ .Permalink }}</id>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <updated>{{ $updated.Format $dateFormat }}</updated>
+  {{ with .Description | default site.Params.description }}<subtitle>{{ . }}</subtitle>{{ end }}
+  <author>
+    <name>{{ $name }}</name>
+    {{ with $author.email }}<email>{{ . }}</email>{{ end }}
+    <uri>{{ $author.uri | default site.Home.Permalink }}</uri>
+  </author>
+  {{ with .OutputFormats.Get "RSS" }}<link rel="self" type="{{ .MediaType.Type }}" href="{{ .Permalink }}"/>{{ end }}
+  <link rel="alternate" type="text/html" href="{{ .Permalink }}"/>
+  <generator uri="https://gohugo.io/" version="{{ hugo.Version }}">Hugo</generator>
+  {{ with site.Params.solitude.site.icon }}<icon>{{ . | absURL }}</icon>{{ end }}
+  {{ with site.Params.solitude.aside.my_card.author.img }}<logo>{{ . | absURL }}</logo>{{ end }}
+  <rights>{{ site.Copyright | default (printf "© %d %s" now.Year $name) }}</rights>
+  {{ range $pages }}
+    {{- $summary := or .Description (.Summary | plainify | htmlUnescape) -}}
+    {{- $cover := "" -}}
+    {{- with .Params.cover -}}{{- $cover = . | absURL -}}{{- end -}}
+    {{- $entryAuthor := .Params.author | default $name -}}
+    {{- if reflect.IsMap $entryAuthor -}}{{- $entryAuthor = $entryAuthor.name | default $name -}}{{- end }}
+  <entry>
+    <id>{{ .Permalink }}</id>
+    <title>{{ .Title }}</title>
+    <updated>{{ if .Lastmod.IsZero }}{{ $updated.Format $dateFormat }}{{ else }}{{ .Lastmod.Format $dateFormat }}{{ end }}</updated>
+    {{ if not .PublishDate.IsZero }}<published>{{ .PublishDate.Format $dateFormat }}</published>{{ end }}
+    <author><name>{{ $entryAuthor }}</name></author>
+    <link rel="alternate" type="text/html" href="{{ .Permalink }}"/>
+    {{ with $summary }}<summary>{{ . }}</summary>{{ end }}
+    {{ range .GetTerms "categories" }}<category term="{{ .LinkTitle }}"/>{{ end }}
+    {{ with $cover }}<media:thumbnail url="{{ . }}"/>{{ end }}
+    <content type="html">{{ partial "atom-entry.html" (dict "page" . "cover" $cover "summary" $summary) | transform.XMLEscape | safeHTML }}</content>
+  </entry>
+  {{ end }}
+</feed>

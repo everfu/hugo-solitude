@@ -20,7 +20,7 @@ Conserva el lenguaje visual, las tarjetas de contenido, las barras laterales, la
 
 - Diseños completos y adaptables para inicio, artículos, archivos, categorías, etiquetas, paginación y 404
 - Páginas especiales para About, Links, Equipment, Music, Message, Brevity y Recent Comments
-- RSS, sitemap, robots.txt, Related Content, tabla de contenido, recuento de palabras y tiempo de lectura nativos
+- Feed Atom (`/atom.xml`), sitemap, robots.txt, Related Content, tabla de contenido, recuento de palabras y tiempo de lectura
 - PJAX, modos claro y oscuro, búsqueda local, atajos de teclado, menú contextual, lightbox, música e integraciones de comentarios
 - Proveedores de comentarios Twikoo, Waline, Valine, Giscus y Artalk
 - Shortcodes de Hugo equivalentes a las funciones de `hexo-solitude-tag 2.0`

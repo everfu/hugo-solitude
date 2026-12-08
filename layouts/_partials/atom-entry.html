@@ -1,0 +1,3 @@
+{{- with .cover }}<img src="{{ . }}" alt="{{ $.page.Title }}">{{ end -}}
+{{- with .summary }}<p>{{ . }}</p>{{ end -}}
+<a href="{{ .page.Permalink }}">{{ i18n "startReading" }}</a>

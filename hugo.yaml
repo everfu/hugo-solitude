@@ -16,12 +16,17 @@ markup:
       unsafe: true
 
 mediaTypes:
+  application/atom+xml:
+    suffixes: [xml]
   application/x-solitude-search:
     suffixes: [xml]
   application/x-solitude-links:
     suffixes: [json]
 
 outputFormats:
+  RSS:
+    mediaType: application/atom+xml
+    baseName: atom
   Search:
     mediaType: application/x-solitude-search
     baseName: search
@@ -133,7 +138,7 @@ params:
       share:
         enable: false
         list: []
-      rss: /index.xml
+      rss: /atom.xml
       covercolor:
         enable: false
         mode: local
