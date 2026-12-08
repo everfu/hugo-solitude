@@ -1,8 +1,10 @@
-# Solitude for Hugo
+<img src="static/img/logo.png" align="right" height="160" alt="Logotipo de Solitude">
+
+# Solitude
 
 [简体中文](README.md) · [English](README_en-US.md) · [繁體中文](README_zh-Hant.md) · **Español**
 
-Solitude es un tema de Hugo para blogs, con una portada de tarjetas, búsqueda local y suscripción por Atom. Hugo lo compila sin Node.js.
+Solitude es un tema de Hugo para blogs. Hugo lo compila sin Node.js.
 
 [Demo en línea](https://hugo-solitude.efu.me/) · [Configuración de ejemplo](exampleSite/hugo.yaml) · [Shortcodes](exampleSite/content/posts/shortcodes.md) · [Migración desde Hexo](exampleSite/content/posts/legacy-url.md)
 

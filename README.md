@@ -1,8 +1,10 @@
-# Solitude for Hugo
+<img src="static/img/logo.png" align="right" height="160" alt="Solitude 标志">
+
+# Solitude
 
 **简体中文** · [English](README_en-US.md) · [繁體中文](README_zh-Hant.md) · [Español](README_es-ES.md)
 
-Solitude 是一款卡片式 Hugo 博客主题，内置本地搜索和 Atom 订阅，构建无需 Node.js。
+Solitude 是一款卡片式 Hugo 博客主题，构建无需 Node.js。
 
 [在线演示](https://hugo-solitude.efu.me/) · [配置示例](exampleSite/hugo.yaml) · [Shortcode 示例](exampleSite/content/posts/shortcodes.md) · [从 Hexo 迁移](exampleSite/content/posts/legacy-url.md)
 

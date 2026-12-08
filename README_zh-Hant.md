@@ -1,3 +1,5 @@
+<img src="static/img/logo.png" align="right" height="160" alt="Solitude 標誌">
+
 # Solitude for Hugo
 
 [简体中文](README.md) · [English](README_en-US.md) · **繁體中文** · [Español](README_es-ES.md)

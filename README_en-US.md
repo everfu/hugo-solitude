@@ -1,8 +1,10 @@
-# Solitude for Hugo
+<img src="static/img/logo.png" align="right" height="160" alt="Solitude logo">
+
+# Solitude
 
 [简体中文](README.md) · **English** · [繁體中文](README_zh-Hant.md) · [Español](README_es-ES.md)
 
-Solitude is a card-based Hugo blog theme with local search and an Atom feed. Hugo builds it without Node.js.
+Solitude is a card-based Hugo blog theme. Hugo builds it without Node.js.
 
 [Live demo](https://hugo-solitude.efu.me/) · [Example configuration](exampleSite/hugo.yaml) · [Shortcodes](exampleSite/content/posts/shortcodes.md) · [Hexo migration](exampleSite/content/posts/legacy-url.md)
 
