@@ -48,7 +48,9 @@
   mask-image: none;
 }
 
-.home-center-banner-item:focus-visible {
+.home-center-banner-item:focus-visible,
+.home-center-item:focus-visible,
+.home-center-indicator:focus-visible {
   outline: 2px solid var(--efu-white);
   outline-offset: -3px;
 }
@@ -102,7 +104,7 @@
   pointer-events: none;
 }
 
-.home-center-title a {
+.home-center-title-link {
   display: -webkit-box;
   overflow: hidden;
   color: var(--efu-white);
@@ -111,12 +113,7 @@
   line-height: 1.4;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  pointer-events: auto;
   transition: color 0.3s;
-}
-
-.home-center-title a:hover {
-  color: var(--efu-white);
 }
 
 .home-center-title-tag {
@@ -140,21 +137,30 @@
 }
 
 .home-center-indicator {
-  display: block;
-  width: 8px;
-  height: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.4);
+  border-radius: 6px;
+  background: transparent;
+  pointer-events: auto;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-.home-center-indicator.active {
-  width: 24px;
+.home-center-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
   border-radius: 4px;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.55);
+  transition: width 0.2s, background-color 0.2s;
+}
+
+.home-center-indicator.active::before {
+  width: 20px;
+  background: rgba(255,255,255,0.95);
 }
 
 .home-center-right {
@@ -228,10 +234,6 @@
 .home-center-item-title {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-}
-
-.home-center-item-title a {
   display: -webkit-box;
   overflow: hidden;
   color: var(--efu-white);
@@ -245,9 +247,9 @@
   transition: color 0.2s;
 }
 
-.home-center-item-title a:hover,
-.home-center-item-title a:focus-visible {
-  color: var(--efu-white);
+.home-center-item:hover .home-center-item-title,
+.home-center-item:focus-visible .home-center-item-title {
+  opacity: 1;
 }
 
 @media (max-width: 768px) {
@@ -295,28 +297,25 @@
     width: calc(100% - 32px);
     max-width: calc(100% - 32px);
   }
-  .home-center-title a {
+  .home-center-title-link {
     font-size: 18px;
-    pointer-events: none;
+  }
+  .home-center-left.has-indicators .home-center-title {
+    bottom: 36px;
   }
   .home-center-title-tag {
     display: none;
   }
-  .home-center-indicators {
+  #home_center[data-initialized="true"] .home-center-indicators {
+    position: absolute;
+    z-index: 10;
+    left: 12px;
+    bottom: 8px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 6px;
-    margin-top: 8px;
+    width: fit-content;
     pointer-events: none;
-  }
-  .home-center-indicator {
-    width: 6px;
-    height: 6px;
-    pointer-events: auto;
-  }
-  .home-center-indicator.active {
-    width: 20px;
   }
   .home-center-right {
     display: none;
@@ -326,7 +325,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home-center-content,
   .home-center-cover-img,
-  .home-center-indicator,
+  .home-center-indicator::before,
   .home-center-item {
     animation: none;
     transition: none;
@@ -387,12 +386,12 @@
 }
 
 .category-bar-item a:hover {
-  color: var(--efu-white);
+  color: var(--efu-nav-hover-text);
   background: var(--efu-main);
 }
 
 .category-bar-item.select a {
-  color: var(--efu-card-bg);
+  color: var(--efu-nav-hover-text);
   background: var(--efu-main);
   border-color: var(--efu-main);
   box-shadow: var(--efu-shadow-main);
@@ -438,6 +437,14 @@
   transition: 0.3s;
 }
 
+.category-bar-next[hidden] {
+  display: none;
+}
+
+.category-bar-next.at-end i {
+  transform: rotate(180deg);
+}
+
 .category-bar-next i {
   font-size: 14px;
 }
@@ -462,8 +469,13 @@
 
 .category-bar-next:hover,
 .category-bar-more:hover {
-  color: var(--efu-white);
+  color: var(--efu-nav-hover-text);
   background: var(--efu-main);
+}
+
+#category-bar :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 [data-theme='dark'] .home-category-bar .category-bar-item:not(.select) a::after,
@@ -518,7 +530,7 @@
     box-shadow: none;
   }
   .category-bar-item.select a {
-    color: var(--efu-white);
+    color: var(--efu-nav-hover-text);
     background: var(--efu-main);
     border-color: var(--efu-main);
     box-shadow: none;
