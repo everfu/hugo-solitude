@@ -40,6 +40,8 @@
 
 .code-block {
   --code-block-bg: #f1f2f4;
+  --code-language-opacity: 0.4;
+  --code-copy-opacity: 0;
   position: relative;
   contain: paint;
   max-width: 100%;
@@ -73,7 +75,7 @@
   color: inherit;
   font-size: 0.85em;
   line-height: 1.4;
-  opacity: 0.4;
+  opacity: var(--code-language-opacity);
   text-transform: lowercase;
   transform: translateY(0.2em);
   transition: opacity 0.2s ease;
@@ -92,7 +94,7 @@
   cursor: pointer;
   font: inherit;
   line-height: 1.4;
-  opacity: 0;
+  opacity: var(--code-copy-opacity);
   pointer-events: auto;
   transition: opacity 0.2s ease;
 }
@@ -103,20 +105,13 @@
   font-size: 0.75em;
 }
 
-.code-block:has(.code-block__copy:not([hidden])):is(:hover, :focus-within) .code-block__language {
-  opacity: 0;
+.code-block:where(:hover, :has(:focus-visible)):where(:has(.code-block__copy:not([hidden]))) {
+  --code-language-opacity: 0;
+  --code-copy-opacity: 0.55;
 }
 
-.code-block:hover .code-block__copy,
-.code-block:focus-within .code-block__copy,
-.code-block__copy:hover,
-.code-block__copy:focus-visible {
-  opacity: 0.55;
-}
-
-.code-block__copy:hover,
-.code-block__copy:focus-visible {
-  opacity: 1;
+.code-block:where(:has(.code-block__copy:is(:hover, :focus-visible))) {
+  --code-copy-opacity: 1;
 }
 
 .code-block__copy:focus-visible,
@@ -124,14 +119,6 @@
 .code-block :is(pre, code):focus-visible {
   outline: 2px solid var(--efu-main);
   outline-offset: -2px;
-}
-
-.code-block__copy[data-copy-state='success'] {
-  color: var(--efu-green);
-}
-
-.code-block__copy[data-copy-state='error'] {
-  color: var(--efu-red);
 }
 
 .code-block__viewport {
@@ -250,13 +237,25 @@
 }
 
 @media (hover: none) {
-  .code-block:has(.code-block__copy:not([hidden])) .code-block__language {
-    opacity: 0;
+  .code-block:where(:has(.code-block__copy:not([hidden]))) {
+    --code-language-opacity: 0;
+    --code-copy-opacity: 0.55;
   }
+}
 
-  .code-block__copy {
-    opacity: 0.55;
-  }
+.code-block.is-copied {
+  --code-language-opacity: 0;
+  --code-copy-opacity: 1;
+}
+
+.code-block.is-showing-language {
+  --code-language-opacity: 0.4;
+  --code-copy-opacity: 0;
+}
+
+.code-block.is-showing-language:has(.code-block__copy:focus-visible) {
+  outline: 2px solid var(--efu-main);
+  outline-offset: -2px;
 }
 
 @media (max-width: 768px) {

@@ -15,32 +15,40 @@ const fallbackCopy = (text: string) => {
   return copied;
 };
 
-const showCopyResult = (button: HTMLButtonElement, success: boolean) => {
-  button.dataset.copyState = success ? "success" : "error";
-  Solitude.snackbarShow(
-    Solitude.config.lang.copy[success ? "success" : "error"],
-    false,
-    2000
-  );
-  window.setTimeout(() => delete button.dataset.copyState, 2000);
-};
-
 const bindControls = (block: HTMLElement, signal: AbortSignal) => {
   const copyButton = block.querySelector<HTMLButtonElement>("[data-code-copy]");
-  if (copyButton) copyButton.hidden = false;
-  copyButton?.addEventListener("click", async () => {
-    const text = block.querySelector("pre code")?.textContent || "";
-    try {
-      if (navigator.clipboard?.writeText) {
+  if (copyButton) {
+    copyButton.hidden = false;
+    const label = copyButton.textContent;
+    let resetTimer: number | undefined;
+    const showCopyControl = () => block.classList.remove("is-showing-language");
+    block.addEventListener("pointerenter", showCopyControl, { signal });
+    copyButton.addEventListener("focus", showCopyControl, { signal });
+    copyButton.addEventListener("click", async () => {
+      const text = block.querySelector("pre code")?.textContent || "";
+      let copied = false;
+      try {
         await navigator.clipboard.writeText(text);
-        showCopyResult(copyButton, true);
-      } else {
-        showCopyResult(copyButton, fallbackCopy(text));
+        copied = true;
+      } catch {
+        copied = fallbackCopy(text);
       }
-    } catch {
-      showCopyResult(copyButton, fallbackCopy(text));
-    }
-  }, { signal });
+      if (signal.aborted) return;
+      window.clearTimeout(resetTimer);
+      showCopyControl();
+      block.classList.toggle("is-copied", copied);
+      if (copied) {
+        copyButton.textContent = copyButton.dataset.copied!;
+        resetTimer = window.setTimeout(() => {
+          copyButton.textContent = label;
+          block.classList.replace("is-copied", "is-showing-language");
+        }, 2000);
+      } else {
+        copyButton.textContent = label;
+        Solitude.snackbarShow(Solitude.config.lang.copy.error, false, 2000);
+      }
+    }, { signal });
+  }
 
   const expandButton = block.querySelector<HTMLButtonElement>("[data-code-expand]");
   expandButton?.addEventListener("click", () => {
