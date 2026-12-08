@@ -1,1 +1,15 @@
-<figure class="solitude-tag tag-gallery-group gallery-group">{{ with .Get "img" }}<img class="gallery-group-img no-lightbox" src="{{ . | safeURL }}" alt="Group Image Gallery">{{ end }}<figcaption><div class="gallery-group-name">{{ .Get "title" | default (.Get "name") }}</div><p>{{ .Inner | markdownify }}</p>{{ with .Get "url" }}<a href="{{ . | safeURL }}"></a>{{ end }}</figcaption></figure>
+{{ $title := .Get "title" | default (.Get "name") }}
+{{ $url := .Get "url" }}
+<figure class="solitude-tag tag-gallery-group gallery-group">
+  {{ with .Get "img" }}<img class="gallery-group-img no-lightbox" src="{{ . | safeURL }}" alt="" loading="lazy">{{ end }}
+  <figcaption>
+    {{ if $url }}
+      <a class="gallery-group-name gallery-group-link" href="{{ $url | safeURL }}">
+        {{ $title | default $url }}<i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    {{ else if $title }}
+      <div class="gallery-group-name">{{ $title }}</div>
+    {{ end }}
+    {{ with strings.TrimSpace .Inner }}<div class="gallery-group-description">{{ . | markdownify }}</div>{{ end }}
+  </figcaption>
+</figure>

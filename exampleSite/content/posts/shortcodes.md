@@ -335,15 +335,21 @@ C D E F|G A B c|
 {{</* /gallery */>}}
 ```
 
-{{< gallery columns="2" >}}
-{{< galleryItem src="/img/demo/about/music-listening-v2.webp" alt="音乐主题示例图片" >}}
-{{< galleryItem src="/img/demo/generated/solitude-crystal-orbit.png" alt="Solitude 水晶轨道" >}}
-{{< galleryItem src="/img/demo/about/personality-enfj-v2.png" alt="ENFJ 性格主题图片" >}}
-{{< galleryItem src="/img/solitude/tidal-studio.webp" alt="窗台上的写作本与窗外的潮沟、岩岛" >}}
-{{< galleryItem src="/img/demo/about/game-apex-v1.webp" alt="游戏主题示例图片" >}}
+{{< gallery columns="3" >}}
+{{< galleryItem src="/img/demo/about/game-aram-v2.webp" alt="蓝色雾气中的峡谷" >}}
+{{< galleryItem src="/img/demo/about/hero-mel-v2.webp" alt="金色光影中的梅尔" >}}
+{{< galleryItem src="/img/demo/about/hero-aurelion-sol-v2.webp" alt="群星中的奥瑞利安·索尔" >}}
+{{< galleryItem src="/img/demo/about/hero-neeko-v2.webp" alt="林间的妮蔻" >}}
+{{< galleryItem src="/img/demo/about/game-apex-v1.webp" alt="岩壁之间的游戏场景" >}}
+{{< galleryItem src="/img/demo/about/hero-smolder-v2.webp" alt="火光中的斯莫德" >}}
 {{< /gallery >}}
 
-{{< galleryGroup title="图库分组" img="/img/posts/shortcodes.webp" url="/" >}}用于聚合同一主题下的一组图片。{{< /galleryGroup >}}
+可以把多个 `galleryGroup` 放进同一个 `gallery`，并排展示相册入口。
+
+{{< gallery columns="2" >}}
+{{< galleryGroup title="音乐手记" img="/img/demo/about/music-listening-v2.webp" url="/music/" >}}边听边记，收藏喜欢的旋律。{{< /galleryGroup >}}
+{{< galleryGroup title="工作室日常" img="/img/solitude/tidal-studio.webp" url="/about/" >}}沿着窗边的风景，走进创作空间。{{< /galleryGroup >}}
+{{< /gallery >}}
 
 ### 标签页
 

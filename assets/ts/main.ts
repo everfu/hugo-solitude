@@ -1716,27 +1716,18 @@ const initGalleryMasonry = () => {
 
   galleries.forEach((gallery) => {
     const items = [...gallery.children].filter((item) =>
-      item.classList.contains("gallery-item")
+      item.matches(".gallery-item, .tag-gallery-group")
     );
     if (!items.length) return;
 
     const layout = () => {
       if (!gallery.isConnected) return;
-      const style = window.getComputedStyle(gallery);
-      const rowHeight = Number.parseFloat(style.gridAutoRows) || 1;
-      const rowGap = Number.parseFloat(style.rowGap) || 0;
-
-      items.forEach((item) => {
-        item.style.gridRowEnd = "auto";
-      });
       gallery.classList.add("is-masonry-ready");
-      items.forEach((item) => {
-        const itemHeight = item.getBoundingClientRect().height;
-        const span = Math.max(
-          1,
-          Math.ceil((itemHeight + rowGap) / (rowHeight + rowGap))
-        );
-        item.style.gridRowEnd = `span ${span}`;
+      const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
+      // One-pixel rows let each item reserve its exact height plus the gutter.
+      const spans = items.map(item => Math.ceil(item.getBoundingClientRect().height + gap));
+      items.forEach((item, index) => {
+        item.style.gridRowEnd = `span ${Math.max(1, spans[index])}`;
       });
     };
 

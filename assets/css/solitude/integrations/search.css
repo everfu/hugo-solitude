@@ -267,7 +267,7 @@
   }
 }
 
-.article-container figure.gallery-group {
+.article-container figure.gallery-group:not(.tag-gallery-group) {
   position: relative;
   overflow: hidden;
   margin: 0;
@@ -279,26 +279,26 @@
 }
 
 @media screen and (max-width: 600px) {
-  .article-container figure.gallery-group {
+  .article-container figure.gallery-group:not(.tag-gallery-group) {
     width: calc(100% - 8px);
   }
 }
 
-.article-container figure.gallery-group:hover img {
+.article-container figure.gallery-group:not(.tag-gallery-group):hover img {
   opacity: 0.4;
   transform: translate3d(0, 0, 0);
 }
 
-.article-container figure.gallery-group:hover .gallery-group-name::after {
+.article-container figure.gallery-group:not(.tag-gallery-group):hover .gallery-group-name::after {
   transform: translate3d(0, 0, 0);
 }
 
-.article-container figure.gallery-group:hover p {
+.article-container figure.gallery-group:not(.tag-gallery-group):hover p {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-.article-container figure.gallery-group img {
+.article-container figure.gallery-group:not(.tag-gallery-group) img {
   position: relative;
   margin: 0;
   max-width: none;
@@ -312,7 +312,7 @@
   border: none;
 }
 
-.article-container figure.gallery-group figcaption {
+.article-container figure.gallery-group:not(.tag-gallery-group) figcaption {
   position: absolute;
   top: 0;
   left: 0;
@@ -324,7 +324,7 @@
   backface-visibility: hidden;
 }
 
-.article-container figure.gallery-group figcaption > a {
+.article-container figure.gallery-group:not(.tag-gallery-group) figcaption > a {
   position: absolute;
   top: 0;
   right: 0;
@@ -334,7 +334,7 @@
   opacity: 0;
 }
 
-.article-container figure.gallery-group p {
+.article-container figure.gallery-group:not(.tag-gallery-group) p {
   margin: 0;
   padding: 8px 0 0;
   letter-spacing: 1px;
@@ -346,7 +346,7 @@
   -webkit-line-clamp: 4;
 }
 
-.article-container figure.gallery-group .gallery-group-name {
+.article-container figure.gallery-group:not(.tag-gallery-group) .gallery-group-name {
   position: relative;
   margin: 0;
   padding: 8px 0;
@@ -356,7 +356,7 @@
   -webkit-line-clamp: 2;
 }
 
-.article-container figure.gallery-group .gallery-group-name:after {
+.article-container figure.gallery-group:not(.tag-gallery-group) .gallery-group-name:after {
   position: absolute;
   bottom: 0;
   left: 0;

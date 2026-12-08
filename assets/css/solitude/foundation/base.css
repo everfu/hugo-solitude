@@ -58,8 +58,8 @@
 }
 
 .limit-more-line,
-.article-container figure.gallery-group p,
-.article-container figure.gallery-group .gallery-group-name {
+.article-container figure.gallery-group:not(.tag-gallery-group) p,
+.article-container figure.gallery-group:not(.tag-gallery-group) .gallery-group-name {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
