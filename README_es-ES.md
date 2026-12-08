@@ -41,4 +41,10 @@ cd solitude
 hugo server --source exampleSite --themesDir ../.. --theme solitude
 ```
 
-[Guía de contribución](CONTRIBUTING.md) · [Licencia Apache-2.0](LICENSE) · Diseño del tema autorizado por [@张洪 Heo](https://github.com/zhheo).
+[Guía de contribución](CONTRIBUTING.md)
+
+## Derechos de autor
+
+Copyright 2026 - Present everfu
+
+Solitude se distribuye bajo la [licencia Apache 2.0](LICENSE). El diseño del tema se utiliza con el permiso de [@张洪 Heo](https://github.com/zhheo).
