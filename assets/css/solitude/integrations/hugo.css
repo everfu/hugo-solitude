@@ -12,27 +12,17 @@
   margin-bottom: 0.5rem;
 }
 
-.solitude-tag.tag-image-wrap {
-  margin: 1rem 0;
-}
-
-.solitude-tag.tag-image-wrap figcaption {
-  color: var(--efu-secondtext);
-  font-size: 12px;
-  text-align: center;
-}
-
-.gallery-container[data-columns="2"] {
+.gallery-container:not(.tag-gallery)[data-columns="2"] {
   column-count: 2;
   column-gap: 0.75rem;
 }
 
-.gallery-container[data-columns="3"] {
+.gallery-container:not(.tag-gallery)[data-columns="3"] {
   column-count: 3;
   column-gap: 0.75rem;
 }
 
-.chartjs-container .chartjs-wrap {
+.chartjs-container:not(.tag-chart) .chartjs-wrap {
   min-height: 18rem;
   max-width: 100%;
   margin-inline: auto;
@@ -49,25 +39,19 @@
 }
 
 .code-block {
-  --code-block-bg: var(--code-block-light-theme-bg, var(--efu-hl-bg));
+  --code-block-bg: #f1f2f4;
   position: relative;
   contain: paint;
+  max-width: 100%;
   margin: 0.5em 0;
+  overflow: hidden;
   border: 0;
   border-radius: 0.5em;
   background: var(--code-block-bg);
   color: var(--efu-fontcolor);
 }
 
-:root:not([data-theme='dark']) .code-block[data-code-light-theme='github-light'] {
-  --code-block-bg: #f1f2f4;
-}
-
 [data-theme='dark'] .code-block {
-  --code-block-bg: var(--code-block-dark-theme-bg, var(--efu-hl-bg));
-}
-
-[data-theme='dark'] .code-block[data-code-dark-theme='github-dark'] {
   --code-block-bg: #202327;
 }
 
@@ -113,8 +97,13 @@
   transition: opacity 0.2s ease;
 }
 
-.code-block:hover .code-block__language,
-.code-block:focus-within .code-block__language {
+.code-block__copy:lang(zh) {
+  min-width: 64px;
+  min-height: 29px;
+  font-size: 0.75em;
+}
+
+.code-block:has(.code-block__copy:not([hidden])):is(:hover, :focus-within) .code-block__language {
   opacity: 0;
 }
 
@@ -147,102 +136,53 @@
 
 .code-block__viewport {
   min-width: 0;
+  max-height: var(--code-block-max-height, none);
+  overflow: auto;
   background: var(--code-block-bg);
 }
 
 .article-container .code-block pre {
-  font-family: var(--efu-code-font-family);
-  font-size: 0.85em;
-  line-height: 1.4;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: var(--code-block-bg);
+  color: var(--efu-fontcolor);
+  font: 0.85em/1.4 var(--efu-code-font-family);
   tab-size: 3;
+  white-space: pre;
 }
 
 .article-container .code-block code {
-  font: inherit;
+  display: block;
+  width: max-content;
+  min-width: 100%;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: inherit;
-}
-
-.code-block pre {
-  width: 100%;
-  margin: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: 0;
-}
-
-.code-block__fallback {
-  box-sizing: border-box;
-  padding: 16px;
-  background: var(--code-block-bg);
-  color: var(--efu-fontcolor);
-  white-space: pre;
-}
-
-.code-block__fallback code {
-  display: block;
-  width: max-content;
-  min-width: 100%;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-}
-
-.code-block .shiki {
-  box-sizing: border-box;
-  padding: 16px;
-  background-color: var(--code-block-bg, var(--shiki-light-bg, var(--efu-hl-bg))) !important;
-  color: var(--shiki-light, var(--efu-fontcolor));
-}
-
-.code-block .shiki code {
-  display: block;
-  width: max-content;
-  min-width: 100%;
-}
-
-.code-block .shiki .line {
-  display: inline;
-  padding: 0;
-}
-
-[data-theme='dark'] .code-block .shiki,
-[data-theme='dark'] .code-block .shiki span {
-  color: var(--shiki-dark, inherit);
-  font-style: var(--shiki-dark-font-style, inherit);
-  font-weight: var(--shiki-dark-font-weight, inherit);
-  text-decoration: var(--shiki-dark-text-decoration, inherit);
-}
-
-[data-theme='dark'] .code-block .shiki {
-  background-color: var(--code-block-bg, var(--shiki-dark-bg, var(--efu-hl-bg))) !important;
-}
-
-[data-theme='dark'] .code-block .shiki span {
-  background-color: transparent !important;
-}
-
-.code-block--line-numbers .shiki code {
+  font: inherit;
   counter-reset: code-line;
 }
 
-.code-block--line-numbers .shiki {
-  padding-right: 16px;
-  padding-left: 4em;
+.article-container .code-block--line-numbers pre {
+  padding-left: 0;
 }
 
-.code-block--line-numbers .shiki .line::before {
-  position: fixed;
+.code-block--line-numbers .line::before {
+  position: sticky;
   left: 0;
-  z-index: 1;
+  display: inline-block;
   box-sizing: border-box;
   width: 4em;
+  flex-shrink: 0;
   padding-right: 1em;
-  background-color: var(--code-block-bg, var(--shiki-light-bg, var(--efu-hl-bg)));
+  background: var(--code-block-bg);
   color: var(--efu-secondtext);
   content: counter(code-line);
   counter-increment: code-line;
@@ -250,17 +190,12 @@
   user-select: none;
 }
 
-.code-block--line-numbers .shiki .line {
-  padding: 0;
-}
-
-[data-theme='dark'] .code-block--line-numbers .shiki .line::before {
-  background-color: var(--code-block-bg, var(--shiki-dark-bg, var(--efu-hl-bg)));
-}
-
 .code-block.is-collapsible:not(.is-expanded) .code-block__viewport {
-  max-height: var(--code-block-max-height, 360px);
   overflow: hidden;
+}
+
+.code-block.is-expanded .code-block__viewport {
+  max-height: none;
 }
 
 .code-block__expand {
@@ -295,30 +230,27 @@
   text-underline-offset: 3px;
 }
 
-@media (max-width: 768px) {
-  .code-block {
-    max-width: 100%;
-  }
+.code-block.is-expanded .code-block__expand {
+  position: static;
+  height: auto;
+  background: var(--code-block-bg);
+}
 
+@media (max-width: 768px) {
   .code-block__copy {
     min-width: 44px;
     min-height: 36px;
-    padding-right: 12px;
-    padding-left: 12px;
+    padding-inline: 12px;
   }
 
-  .code-block .shiki {
-    padding-right: 12px;
-  }
-
-  .code-block__fallback {
-    padding-right: 12px;
-    padding-left: 12px;
+  .code-block__copy:lang(zh) {
+    min-width: 56px;
+    min-height: 36px;
   }
 }
 
 @media (hover: none) {
-  .code-block__language {
+  .code-block:has(.code-block__copy:not([hidden])) .code-block__language {
     opacity: 0;
   }
 
@@ -329,11 +261,11 @@
 
 @media (max-width: 768px) {
 
-  .gallery-container[data-columns] {
+  .gallery-container:not(.tag-gallery)[data-columns] {
     column-count: 1;
   }
 
-  .chartjs-container .chartjs-wrap {
+  .chartjs-container:not(.tag-chart) .chartjs-wrap {
     min-height: 14rem;
   }
 }
