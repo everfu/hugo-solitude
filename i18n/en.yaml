@@ -116,6 +116,7 @@ copyArticleSuccess: {other: "Copied. Please include the article link when sharin
 copySuccess: {other: Copied}
 copyError: {other: Copy failed}
 codeCopy: {other: Copy}
+codeCopied: {other: Copied}
 codeExpand: {other: Expand all}
 codeCollapse: {other: Collapse}
 timeDay: {other: days ago}

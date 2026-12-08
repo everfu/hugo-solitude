@@ -116,6 +116,7 @@ copyArticleSuccess: {other: "Copiado. Incluye el enlace al artículo al comparti
 copySuccess: {other: Copiado}
 copyError: {other: Error al copiar}
 codeCopy: {other: Copiar}
+codeCopied: {other: Copiado}
 codeExpand: {other: Expandir todo}
 codeCollapse: {other: Contraer}
 timeDay: {other: días}

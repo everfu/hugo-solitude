@@ -8,7 +8,7 @@
   <figcaption class="code-block__toolbar">
     <span class="code-block__language">{{ $language }}</span>
     {{- if ne $highlight.copy false }}
-      <button class="code-block__copy" type="button" data-code-copy hidden>{{ i18n "codeCopy" }}</button>
+      <button class="code-block__copy" type="button" data-code-copy data-copied="{{ i18n "codeCopied" }}" aria-live="polite" hidden>{{ i18n "codeCopy" }}</button>
     {{- end }}
   </figcaption>
   <div class="code-block__viewport">
