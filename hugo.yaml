@@ -258,9 +258,6 @@ params:
       field: site
       placeholder: ""
       errorimg: /img/error_load.avif
-    loading:
-      fullpage: false
-      pace: true
     highlight:
       _merge: shallow
       enable: true

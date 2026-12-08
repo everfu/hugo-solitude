@@ -1,7 +1,6 @@
 import { Solitude } from "./core/api";
 import { initActionDelegation } from "./core/actions";
 import { lifecycle } from "./core/lifecycle";
-import { initPreloader } from "./core/preloader";
 
 let coverColor = () => {};
 let initializeMusicPlayer = () => {};
@@ -1836,7 +1835,6 @@ Solitude.refresh = async () => {
 
 const initializeApp = async () => {
   initActionDelegation(Solitude);
-  initPreloader(Solitude);
   addCopyright();
   await Solitude.refresh();
   asideStatus();
