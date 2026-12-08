@@ -74,8 +74,8 @@ links:
     link_list:
       - name: Solitude Docs
         link: https://solitude.js.org/
-        avatar: /img/logo.png
-        topimg: /img/demo/cover-getting-started-v2.webp
+        avatar: /img/solitude/logo-tile.svg
+        topimg: /img/solitude/tidal-studio.webp
         descr: Solitude 的安装、配置与迁移文档
 ```
 

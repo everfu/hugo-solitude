@@ -1,4 +1,7 @@
-<img src="static/img/logo.png" align="right" height="160" alt="Solitude 标志">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/img/solitude/logo-reverse.svg">
+  <img src="static/img/solitude/logo-duotone.svg" align="right" height="160" alt="Solitude 标志">
+</picture>
 
 # Solitude
 

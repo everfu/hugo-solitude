@@ -82,17 +82,17 @@ params:
   solitude:
     site:
       name:
-        class: text
-        custom: Solitude
+        class: img
+        custom: /img/solitude/logo-horizontal.svg
     nav:
       group:
         项目:
           - name: Solitude
             url: https://github.com/everfu/hugo-solitude
-            icon: /img/logo.png
+            icon: /img/solitude/logo-duotone.svg
           - name: 官方文档
             url: https://solitude.js.org/
-            icon: /img/logo.png
+            icon: /img/solitude/logo-duotone.svg
     hometop:
       banner:
         title: 用 Solitude<br>记录与创造
@@ -151,7 +151,7 @@ params:
         list: []
     footer:
       information:
-        author: /img/logo.png
+        author: /img/solitude/logo-duotone.svg
         left:
           - name: GitHub
             url: https://github.com/everfu/hugo-solitude

@@ -51,7 +51,7 @@ params:
       name:
         class: text
         custom: Solitude
-      icon: /img/logo.png
+      icon: /img/solitude/icon-180.png
     nav:
       group: {}
       right:
@@ -78,7 +78,7 @@ params:
         Sticky: newestPost,allInfo
       my_card:
         author:
-          img: /img/logo.png
+          img: /img/solitude/logo-tile.svg
           emoji:
           sticker: 
         description: A Hugo theme for expressive personal sites.
@@ -120,7 +120,7 @@ params:
         locate: China
         copyright:
           enable: true
-          author: /img/logo.png
+          author: /img/solitude/logo-tile.svg
           author_background: ""
           license: CC BY-NC-SA 4.0
           licenurl: https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -223,7 +223,7 @@ params:
     footer:
       randomlink: false
       information:
-        author: /img/logo.png
+        author: /img/solitude/logo-duotone.svg
         left: []
         right: []
       group: {}
@@ -281,11 +281,11 @@ params:
       enable: false
       manifest: /manifest.json
       theme_color: "#425aef"
-      mask_icon: /img/pwa/favicon.png
-      apple_touch_icon: /img/pwa/favicon.png
-      favicon_32_32: /img/pwa/favicon_32.png
-      favicon_16_16: /img/pwa/favicon_16.png
-      bookmark_icon: /img/pwa/favicon.png
+      mask_icon: /img/solitude/mask.svg
+      apple_touch_icon: /img/solitude/icon-180.png
+      favicon_32_32: /img/solitude/icon-32.png
+      favicon_16_16: /img/solitude/icon-16.png
+      bookmark_icon: /img/solitude/icon-180.png
     comment:
       use: ""
       commentBarrage: false

@@ -146,12 +146,12 @@ Shortcode 名称和参数区分大小写。块级组件还要成对书写结束�
 
 ```go-html-template
 {{</* img src="/img/default.avif" alt="示例图片" caption="主题默认封面" */>}}
-{{</* inlineImg src="/img/logo.png" alt="Logo" height="24px" */>}}
+{{</* inlineImg src="/img/solitude/logo.svg" alt="Logo" height="24px" */>}}
 ```
 
 {{< img src="/img/posts/shortcodes.webp" alt="Solitude Shortcode 示例封面" caption="本地 Shortcode 示例素材" >}}
 
-Solitude {{< inlineImg src="/img/logo.png" alt="Solitude Logo" height="24px" >}} 与 Hugo 可以出现在同一行文字中。
+Solitude {{< inlineImg src="/img/solitude/logo.svg" alt="Solitude Logo" height="24px" >}} 与 Hugo 可以出现在同一行文字中。
 
 ### 视频与音频
 
@@ -339,7 +339,7 @@ C D E F|G A B c|
 {{< galleryItem src="/img/demo/about/music-listening-v2.webp" alt="音乐主题示例图片" >}}
 {{< galleryItem src="/img/demo/generated/solitude-crystal-orbit.png" alt="Solitude 水晶轨道" >}}
 {{< galleryItem src="/img/demo/about/personality-enfj-v2.png" alt="ENFJ 性格主题图片" >}}
-{{< galleryItem src="/img/brand/creative-space.webp" alt="纸雕创作空间插画" >}}
+{{< galleryItem src="/img/solitude/tidal-studio.webp" alt="窗台上的写作本与窗外的潮沟、岩岛" >}}
 {{< galleryItem src="/img/demo/about/game-apex-v1.webp" alt="游戏主题示例图片" >}}
 {{< /gallery >}}
 
