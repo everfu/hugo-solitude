@@ -481,19 +481,12 @@ import { Solitude } from "./core/api";
       );
       if (!links.length) throw new Error("No friend links available");
       const link = links[Solitude.randomNum(links.length)];
-      Snackbar.show({
-        text: config.random.replace(/\$\{name}/, link.name),
-        duration: 8000,
-        pos: "top-center",
-        actionText: config.to,
-        onActionClick: (element) => {
-          element.style.opacity = 0;
-          window.open(resolveSiteUrl(link.link), "_blank");
-        },
+      Solitude.snackbarShow(config.random.replace(/\$\{name}/, link.name), config.to, 8000, () => {
+        window.open(resolveSiteUrl(link.link), "_blank");
       });
     } catch (error) {
       console.error("Unable to select a random friend link:", error);
-      Snackbar.show({ text: config.error, duration: 3000, pos: "top-center" });
+      Solitude.snackbarShow(config.error, true, 3000);
     }
   };
 

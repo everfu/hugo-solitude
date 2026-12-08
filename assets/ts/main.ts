@@ -1,6 +1,7 @@
 import { Solitude } from "./core/api";
 import { initActionDelegation } from "./core/actions";
 import { lifecycle } from "./core/lifecycle";
+import { initNotice } from "./core/notice";
 
 let coverColor = () => {};
 let initializeMusicPlayer = () => {};
@@ -1832,6 +1833,8 @@ Solitude.refresh = async () => {
   initAboutPage();
   forPostFn();
 };
+
+initNotice(Solitude);
 
 const initializeApp = async () => {
   initActionDelegation(Solitude);

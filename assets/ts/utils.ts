@@ -32,9 +32,6 @@
       ele.addEventListener("animationend", resetStyles);
       ele.style.animation = `to_hide ${time}s`;
     },
-    snackbarShow: (text, showAction = false, duration = 5000) => {
-      Snackbar.show({ text, showAction, duration, pos: "top-center" });
-    },
     copy: async (text) => {
       const message = await navigator.clipboard
         .writeText(text)

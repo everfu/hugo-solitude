@@ -297,15 +297,6 @@
   }
 }
 
-@keyframes snackbar-progress {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
 @keyframes move-forever {
   0% {
     transform: translate3d(-90px, 0, 0);

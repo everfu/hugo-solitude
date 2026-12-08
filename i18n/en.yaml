@@ -111,6 +111,7 @@ frameworkBy: {other: "Framework:"}
 themeBy: {other: "Theme:"}
 themeDark: {other: Dark mode enabled}
 themeLight: {other: Light mode enabled}
+dismissNotification: {other: Dismiss}
 copySuccess: {other: Copied}
 copyError: {other: Copy failed}
 codeCopy: {other: Copy}

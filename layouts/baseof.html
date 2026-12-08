@@ -6,6 +6,11 @@
   {{ $isPost := and .IsPage (eq .Section "posts") }}
   {{ $pageType := cond .IsHome "solitude" (cond $isPost "post" (or .Params.type .Kind)) }}
   <body id="body" data-type="{{ $pageType }}" data-search="{{ site.Params.solitude.search.type }}" data-aside-position="{{ site.Params.solitude.aside.position }}" data-index-layout="{{ site.Params.solitude.index_post_list.direction }}">
+    <div id="site-notice" inert>
+      <span class="notice-timer" aria-hidden="true"></span>
+      <span class="notice-message" role="status" aria-atomic="true"></span>
+      <button type="button" hidden>{{ i18n "dismissNotification" }}</button>
+    </div>
     {{ partial "console.html" . }}
     {{ partial "keyboard.html" . }}
     {{ partial "sidebar.html" . }}

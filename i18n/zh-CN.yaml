@@ -111,6 +111,7 @@ frameworkBy: {other: "框架："}
 themeBy: {other: "主题："}
 themeDark: {other: 已切换至深色模式}
 themeLight: {other: 已切换至浅色模式}
+dismissNotification: {other: 关闭通知}
 copySuccess: {other: 复制成功}
 copyError: {other: 复制失败}
 codeCopy: {other: 复制}
