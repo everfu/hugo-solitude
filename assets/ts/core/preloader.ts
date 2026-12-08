@@ -27,7 +27,8 @@ export const initPreloader = (api) => {
 
   api.endLoading = end;
   window.addEventListener("load", end, { once: true });
-  window.addEventListener("pjax:send", start);
+  document.addEventListener("pjax:send", start);
+  document.addEventListener("pjax:error", end);
   document.addEventListener("pjax:complete", end);
   fallbackTimer = setTimeout(end, 5000);
   if (document.readyState === "complete") end();

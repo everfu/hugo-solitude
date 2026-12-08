@@ -170,45 +170,47 @@
 }
 
 .pace {
-  pointer-events: none;
-  user-select: none;
-  z-index: 2000;
   position: fixed;
-  margin: auto;
-  top: 4px;
-  left: 0;
-  right: 0;
-  height: 8px;
-  border-radius: 8px;
-  width: 4rem;
-  background: var(--efu-secondbg);
-  border: var(--style-border);
-  overflow: hidden;
-}
-
-.pace.pace-inactive {
-  opacity: 0;
-  transition: 0.3s;
-  top: -8px;
-}
-
-.pace.pace-inactive .pace-progress {
-  opacity: 0;
-  transition: 0.3s ease-in;
-}
-
-.pace .pace-progress {
-  box-sizing: border-box;
-  transform: translate3d(0, 0, 0);
-  max-width: 200px;
   z-index: 2000;
+  top: calc(env(safe-area-inset-top, 0px) + 4px);
+  inset-inline: 0;
+  width: 4rem;
+  height: 8px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--style-border);
+  border-radius: 999px;
+  background: var(--efu-secondbg);
+  pointer-events: none;
+}
+
+.pace-done > .pace {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .18s ease, visibility 0s .18s;
+}
+
+.pace-progress {
   display: block;
-  position: absolute;
-  top: 0;
-  right: 100%;
+  width: 50%;
   height: 100%;
-  width: 100%;
+  border-radius: inherit;
   background: var(--efu-logo-color);
-  animation: gradient 2s ease infinite;
-  background-size: 200%;
+  animation: pace-slide .85s ease-in-out infinite alternate;
+}
+
+.pace-done > .pace .pace-progress {
+  animation-play-state: paused;
+}
+
+@keyframes pace-slide {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pace-progress { width: 100%; animation: none; }
+}
+
+@media (scripting: none) {
+  .pace { display: none; }
 }

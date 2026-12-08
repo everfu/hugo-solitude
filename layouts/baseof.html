@@ -6,6 +6,7 @@
   {{ $isPost := and .IsPage (eq .Section "posts") }}
   {{ $pageType := cond .IsHome "solitude" (cond $isPost "post" (or .Params.type .Kind)) }}
   <body id="body" data-type="{{ $pageType }}" data-search="{{ site.Params.solitude.search.type }}" data-aside-position="{{ site.Params.solitude.aside.position }}" data-index-layout="{{ site.Params.solitude.index_post_list.direction }}">
+    {{ if site.Params.solitude.loading.pace }}<div class="pace" aria-hidden="true"><span class="pace-progress"></span></div>{{ end }}
     {{ partial "console.html" . }}
     {{ partial "keyboard.html" . }}
     {{ partial "sidebar.html" . }}
