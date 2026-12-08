@@ -218,14 +218,12 @@ const initHomeCenter = () => {
   if (!container || container.dataset.initialized === "true") return;
   container.dataset.initialized = "true";
 
-  const banners = [...container.querySelectorAll(".home-center-banner-item")];
-  const items = [...container.querySelectorAll(".home-center-item")];
+  const banners = [...container.querySelectorAll<HTMLAnchorElement>(".home-center-banner-item")];
+  const items = [...container.querySelectorAll<HTMLAnchorElement>(".home-center-item")];
   const indicators = [
-    ...container.querySelectorAll(".home-center-indicator"),
+    ...container.querySelectorAll<HTMLButtonElement>(".home-center-indicator"),
   ];
-  const banner = container.querySelector(".home-center-banner");
-  const titleLink = container.querySelector(".home-center-title-link");
-  const titleTag = container.querySelector(".home-center-title-tag span");
+  const banner = container.querySelector<HTMLElement>(".home-center-banner");
   const categoryBar = document.getElementById("category-bar");
   const profileCard = document.querySelector<HTMLElement>(
     "#aside-content .card-info"
@@ -370,17 +368,6 @@ const initHomeCenter = () => {
     image.src = src;
   };
 
-  const navigate = (link, event) => {
-    if (!link) return;
-    if (event?.metaKey || event?.ctrlKey) {
-      window.open(link, "_blank");
-    } else if (Solitude.pjax?.loadUrl) {
-      Solitude.navigate(link);
-    } else {
-      window.location.href = link;
-    }
-  };
-
   const select = (index) => {
     if (!banners[index]) return;
     activeIndex = index;
@@ -395,9 +382,11 @@ const initHomeCenter = () => {
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-current", String(isActive));
     });
-    indicators.forEach((indicator, indicatorIndex) =>
-      indicator.classList.toggle("active", indicatorIndex === index)
-    );
+    indicators.forEach((indicator, indicatorIndex) => {
+      const isActive = indicatorIndex === index;
+      indicator.classList.toggle("active", isActive);
+      indicator.setAttribute("aria-current", String(isActive));
+    });
     const selected = banners[index];
     const selectedStyle = getComputedStyle(selected);
     const color = selectedStyle.getPropertyValue("--home-center-theme").trim();
@@ -407,9 +396,6 @@ const initHomeCenter = () => {
     const colorDeep = selectedStyle
       .getPropertyValue("--home-center-theme-op-deep")
       .trim();
-    titleLink.textContent = selected.dataset.title;
-    titleLink.href = selected.dataset.link;
-    titleTag.textContent = selected.dataset.label;
     container.style.setProperty("--current-theme", color);
     container.style.setProperty("--current-theme-op", colorOp);
     container.style.setProperty("--current-theme-op-deep", colorDeep);
@@ -431,44 +417,34 @@ const initHomeCenter = () => {
     item.addEventListener("mouseenter", () => select(index));
     item.addEventListener("focusin", () => select(index));
   });
-  banners.forEach((item, index) => {
-    let pointerType = "";
-    item.addEventListener(
-      "pointerdown",
-      (event) => (pointerType = event.pointerType),
-      true
-    );
-    item.addEventListener("click", (event) => {
-      if (pointerType === "touch" && window.innerWidth <= 768) {
-        event.preventDefault();
-        select(index);
-      } else {
-        navigate(item.dataset.link, event);
-      }
-      pointerType = "";
-    });
-    item.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        navigate(item.dataset.link, event);
-      }
-    });
-  });
+  const mobile = window.matchMedia("(max-width: 768px)");
+  const moveTo = (index: number) => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    banner.scrollTo({ left: banner.clientWidth * index, behavior });
+  };
   indicators.forEach((indicator, index) => {
-    indicator.addEventListener("click", (event) => {
+    indicator.addEventListener("click", () => moveTo(index));
+    indicator.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      select(index);
-      banner.scrollTo({ left: banner.clientWidth * index, behavior: "smooth" });
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      const next = (index + step + indicators.length) % indicators.length;
+      indicators[next].focus({ preventScroll: true });
+      moveTo(next);
     });
   });
   banner.addEventListener("scroll", () => {
     cancelAnimationFrame(scrollFrame);
     scrollFrame = requestAnimationFrame(() => {
-      if (window.innerWidth > 768 || !banner.clientWidth) return;
-      select(Math.round(banner.scrollLeft / banner.clientWidth));
+      if (!mobile.matches || !banner.clientWidth) return;
+      const index = Math.round(banner.scrollLeft / banner.clientWidth);
+      if (activeIndex !== index) select(index);
     });
+  }, { passive: true });
+  lifecycle.listen(mobile, "change", () => {
+    if (mobile.matches) banner.scrollLeft = banner.clientWidth * activeIndex;
   });
-  select(0);
+  select(mobile.matches && banner.clientWidth ? Math.round(banner.scrollLeft / banner.clientWidth) : 0);
   banners.forEach((item, index) => {
     const configuredColor = item.dataset.color?.trim();
     if (configuredColor) {
@@ -485,6 +461,29 @@ const initHomeCenter = () => {
       });
     }
   });
+};
+
+const initCategoryBar = () => {
+  const bar = document.getElementById("category-bar");
+  const list = document.getElementById("category-bar-items");
+  const button = document.querySelector<HTMLButtonElement>("#category-bar-next");
+  const more = bar?.querySelector<HTMLElement>(".category-bar-more");
+  if (!bar || !list || !button) return;
+
+  const updateButton = () => {
+    // Test against the space available without the button so showing it cannot keep it visible.
+    const available = bar.clientWidth - (more?.offsetWidth ?? 0);
+    button.hidden = list.scrollWidth <= available + 1;
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+    button.classList.toggle("at-end", atEnd);
+    button.setAttribute("aria-label", atEnd ? button.dataset.startLabel : button.dataset.nextLabel);
+  };
+  const observer = new ResizeObserver(updateButton);
+  observer.observe(bar);
+  observer.observe(list);
+  lifecycle.add(() => observer.disconnect());
+  lifecycle.listen(list, "scroll", updateButton, { passive: true });
+  updateButton();
 };
 
 const initTooltip = () => {
@@ -625,7 +624,9 @@ const actions = {
     Solitude.navigate(posts[Solitude.randomNum(posts.length)]);
   },
   noop() {},
-  navigateTo(url) {
+  navigateTo(url, event?, element?) {
+    // Links inside a clickable card keep their native navigation and modifier keys.
+    if (element?.tagName !== "A" && event?.target?.closest?.("a[href]")) return;
     Solitude.navigate(url);
   },
   openExternal(url) {
@@ -1244,50 +1245,12 @@ const actions = {
       }
     }
   },
-  categoriesBarActive() {
-    const categoryBar = document.querySelector("#category-bar");
-    const currentPath = decodeURIComponent(window.location.pathname);
-    const isHomePage = currentPath === Solitude.config.root;
-    if (categoryBar) {
-      const categoryItems = categoryBar.querySelectorAll(".category-bar-item");
-      categoryItems.forEach((item) => item.classList.remove("select"));
-      const activeItemId = isHomePage
-        ? "category-bar-home"
-        : currentPath.split("/").slice(-2, -1)[0];
-      const activeItem = document.getElementById(activeItemId);
-      if (activeItem) {
-        activeItem.classList.add("select");
-      }
-    }
-  },
   scrollCategoryBarToRight() {
-    const scrollBar = document.getElementById("category-bar-items");
-    const nextElement = document.getElementById("category-bar-next");
-    if (scrollBar) {
-      const isScrollBarAtEnd = () =>
-        scrollBar.scrollLeft + scrollBar.clientWidth >=
-        scrollBar.scrollWidth - 8;
-      const scroll = () => {
-        scrollBar.scroll({
-          left: isScrollBarAtEnd() ? 0 : scrollBar.clientWidth,
-          behavior: "smooth",
-        });
-      };
-      if (scrollBar.dataset.solitudeScrollBound !== "true") {
-        scrollBar.dataset.solitudeScrollBound = "true";
-        lifecycle.listen(scrollBar, "scroll", () => {
-          clearTimeout(this.timeoutId);
-          this.timeoutId = setTimeout(() => {
-            if (nextElement) {
-              nextElement.style.transform = isScrollBarAtEnd()
-                ? "rotate(180deg)"
-                : "";
-            }
-          }, 150);
-        }, { passive: true });
-      }
-      scroll();
-    }
+    const list = document.getElementById("category-bar-items");
+    if (!list) return;
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    list.scrollTo({ left: atEnd ? 0 : list.scrollLeft + list.clientWidth, behavior });
   },
   openAllTags() {
     document
@@ -1824,7 +1787,7 @@ Solitude.refresh = async () => {
     () => Solitude.addPhotoFigcaption(),
     () => Solitude.setTimeState(),
     () => Solitude.tagPageActive(),
-    () => Solitude.categoriesBarActive(),
+    initCategoryBar,
     () => Solitude.listenToPageInputPress(),
     () => Solitude.musicScrubberBind(),
     () => Solitude.musicBind(),

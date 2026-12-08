@@ -26,7 +26,7 @@ export const initActionDelegation = (api) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     if (!(event.target instanceof Element)) return;
     const element = event.target.closest("[data-solitude-action]");
-    if (!element || /^(A|BUTTON|INPUT)$/.test(element.tagName)) return;
+    if (!element || event.target.closest("a[href], button, input")) return;
     event.preventDefault();
     element.click();
   });

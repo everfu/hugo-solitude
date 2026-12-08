@@ -25,6 +25,12 @@
   color: var(--efu-theme);
 }
 
+.recent-post-item a:focus-visible {
+  outline: 2px solid var(--efu-fontcolor);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
 .recent-post-item .post_cover {
   position: relative;
   transition: 1s;
