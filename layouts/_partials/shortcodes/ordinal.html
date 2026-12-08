@@ -1,0 +1,7 @@
+{{- /* Ordinals restart in each parent. Keep generated control IDs unique
+       when tabs, charts or disclosures appear in different panels. */ -}}
+{{- $path := string .Ordinal -}}
+{{- with .Parent -}}
+  {{- $path = printf "%s-%s" (partial "shortcodes/ordinal.html" .) $path -}}
+{{- end -}}
+{{- return $path -}}

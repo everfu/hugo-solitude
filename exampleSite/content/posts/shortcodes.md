@@ -99,7 +99,7 @@ Shortcode 名称和参数区分大小写。块级组件还要成对书写结束�
 {{</* radio checked=false */>}}未选择事项{{</* /radio */>}}
 {{</* keyboard */>}}⌘ K{{</* /keyboard */>}}
 {{</* spoiler */>}}移入或聚焦后显示{{</* /spoiler */>}}
-{{</* bubble position="left" */>}}气泡消息{{</* /bubble */>}}
+{{</* bubble notation="这里可以补充术语的含义。" */>}}气泡消息{{</* /bubble */>}}
 ```
 
 {{< checkbox checked=true >}}已完成事项{{< /checkbox >}}
@@ -107,7 +107,7 @@ Shortcode 名称和参数区分大小写。块级组件还要成对书写结束�
 {{< radio checked=true >}}已选择事项{{< /radio >}}
 {{< checkbox checked=true style="plus" >}}新增检查项{{< /checkbox >}}
 
-按下 {{< keyboard >}}⌘ K{{< /keyboard >}} 打开搜索；答案是 {{< spoiler >}}隐藏内容{{< /spoiler >}}。{{< bubble position="left" >}}气泡消息{{< /bubble >}}
+按下 {{< keyboard >}}⌘ K{{< /keyboard >}} 打开搜索；答案是 {{< spoiler >}}隐藏内容{{< /spoiler >}}。{{< bubble notation="这里可以补充术语的含义。" >}}气泡消息{{< /bubble >}}
 
 ## 链接、按钮与媒体
 
@@ -138,7 +138,7 @@ Shortcode 名称和参数区分大小写。块级组件还要成对书写结束�
 {{< button url="/" text="适合移动端换行的整行按钮" icon="fas fa-arrow-right" option="block" >}}
 
 {{< link url="https://gohugo.io/" title="Hugo" desc="The world’s fastest framework for building websites" >}}
-{{< link url="/" title="站内链接与超长标题在窄屏下的截断和换行验证" desc="返回示例站首页，检查移动端触控面积与键盘焦点状态。" >}}
+{{< link url="/" title="站内链接与超长标题在窄屏下的换行示例" desc="返回示例站首页，检查移动端触控面积与键盘焦点状态。" >}}
 
 ### 图片
 
@@ -183,7 +183,7 @@ YouTube、哔哩哔哩、原生音频和原生视频分别使用独立组件。�
 
 {{< fold title="展开内容" >}}折叠区域内支持 **Markdown**。{{< /fold >}}
 
-{{< fold title="默认展开的长标题折叠面板，用于检查移动端省略和多行正文布局" open=true >}}
+{{< fold title="默认展开的长标题折叠面板，用于检查移动端标题换行和多行正文布局" open=true >}}
 展开状态同样使用柔和表面、清晰分隔和可见的键盘焦点，不依赖鼠标悬停。
 {{< /fold >}}
 

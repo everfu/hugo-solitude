@@ -25,12 +25,12 @@
 @import "./pages/post.css" layer(solitude.pages);
 @import "./pages/about.css" layer(solitude.pages);
 
+@import "./shortcodes/base.css" layer(solitude.shortcodes);
 @import "./shortcodes/text-status.css" layer(solitude.shortcodes);
 @import "./shortcodes/disclosure.css" layer(solitude.shortcodes);
 @import "./shortcodes/actions.css" layer(solitude.shortcodes);
 @import "./shortcodes/media.css" layer(solitude.shortcodes);
 @import "./shortcodes/collections.css" layer(solitude.shortcodes);
-@import "./shortcodes/responsive.css" layer(solitude.shortcodes);
 @import "./integrations/hugo.css" layer(solitude.integrations);
 @import "./integrations/syntax.css" layer(solitude.integrations);
 @import "./integrations/search.css" layer(solitude.integrations);

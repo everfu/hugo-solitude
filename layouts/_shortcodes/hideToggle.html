@@ -1,1 +1,6 @@
-{{ $id := printf "tag-hide-content-%d" .Ordinal }}{{ $text := .Get "title" | default (.Get "text") | default "Click" }}<div class="solitude-tag tag-hide tag-hide-toggle"><button type="button" class="tag-hide-button" aria-expanded="false" aria-controls="{{ $id }}">{{ $text }}</button><div id="{{ $id }}" class="tag-hide-content" hidden>{{ .Inner | markdownify }}</div></div>
+{{- $id := printf "tag-hide-content-%s" (partial "shortcodes/ordinal.html" .) -}}
+{{- $text := .Get "title" | default (.Get "text") | default "Click" -}}
+<div class="solitude-tag tag-hide tag-hide-toggle">
+  <button type="button" class="tag-hide-button" aria-expanded="false" aria-controls="{{ $id }}">{{ $text }}</button>
+  <div class="tag-hide-content" id="{{ $id }}" hidden>{{ .Inner | markdownify }}</div>
+</div>

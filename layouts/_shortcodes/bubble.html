@@ -1,1 +1,3 @@
-{{ $color := .Get "color" | default "blue" }}<span class="solitude-tag bubble tag-bubble"><span class="bubble-content" tabindex="0">{{ .Inner | plainify | default (.Get "text") }}</span><span class="bubble-notation bg-{{ $color }}">{{ .Get "notation" | default (.Get "position") }}</span></span>
+{{- $color := .Get "color" | default "blue" -}}
+{{- $notation := .Get "notation" | default (.Get "position") -}}
+<span class="solitude-tag bubble tag-bubble {{ $color }}"><span class="bubble-content" tabindex="0" {{ with $notation }}aria-description="{{ . }}"{{ end }}>{{ .Inner | plainify | default (.Get "text") }}</span>{{ with $notation }}<span class="bubble-notation bg-{{ $color }}" aria-hidden="true">{{ . }}</span>{{ end }}</span>

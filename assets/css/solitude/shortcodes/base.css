@@ -1,0 +1,63 @@
+/* Article shortcodes share the site's palette and resolve their own variant,
+   including when one shortcode is nested inside another. */
+.article-container .solitude-tag {
+  --sc-accent: var(--efu-theme);
+  --sc-ink: color-mix(in srgb, var(--sc-accent) 54%, var(--efu-fontcolor));
+  --sc-surface: var(--efu-card-bg);
+  --sc-tint: color-mix(in srgb, var(--sc-accent) 7%, var(--sc-surface));
+  --sc-line: var(--efu-card-border);
+  --sc-radius: var(--efu-radius-md);
+  color: var(--efu-fontcolor);
+  font-family: inherit;
+  overflow-wrap: anywhere;
+}
+
+.article-container .solitude-tag:is(.blue, .info) { --sc-accent: var(--efu-blue); }
+.article-container .solitude-tag:is(.green, .success) { --sc-accent: var(--efu-green); }
+.article-container .solitude-tag:is(.red, .danger) { --sc-accent: var(--efu-red); }
+.article-container .solitude-tag:is(.purple, .primary) { --sc-accent: var(--efu-purple); }
+.article-container .solitude-tag:is(.yellow, .warning) { --sc-accent: var(--efu-yellow); }
+.article-container .solitude-tag.orange { --sc-accent: var(--efu-orange); }
+.article-container .solitude-tag.pink { --sc-accent: var(--efu-pink); }
+.article-container .solitude-tag.cyan { --sc-accent: var(--efu-cyan); }
+
+.article-container .solitude-tag,
+.article-container .solitude-tag *,
+.article-container .solitude-tag::before,
+.article-container .solitude-tag::after,
+.article-container .solitude-tag *::before,
+.article-container .solitude-tag *::after {
+  box-sizing: border-box;
+}
+
+.article-container .solitude-tag:focus-visible,
+.article-container .solitude-tag :where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 2px;
+}
+
+.article-container .tag-plugin-error {
+  border-color: var(--efu-red);
+}
+
+.article-container .tag-plugin-error[role='alert'] {
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border: 1px solid var(--efu-red);
+  border-radius: var(--efu-radius-md);
+  background: color-mix(in srgb, var(--efu-red) 7%, var(--efu-card-bg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-container .solitude-tag,
+  .article-container .solitude-tag *,
+  .article-container .solitude-tag::before,
+  .article-container .solitude-tag::after,
+  .article-container .solitude-tag *::before,
+  .article-container .solitude-tag *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

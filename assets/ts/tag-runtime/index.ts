@@ -256,6 +256,12 @@
         if (!panel.id) panel.id = `${container.id || 'tabs'}-panel-${index}`;
         button.type = 'button';
         button.textContent = panel.dataset.tabTitle || `Tab ${index + 1}`;
+        if (panel.dataset.tabIcon) {
+          const icon = document.createElement('i');
+          icon.className = panel.dataset.tabIcon;
+          icon.setAttribute('aria-hidden', 'true');
+          button.prepend(icon);
+        }
         button.id = `${container.id || 'tabs'}-tab-${index}`;
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-controls', panel.id);
@@ -277,6 +283,7 @@
         nav.appendChild(item);
         panel.setAttribute('role', 'tabpanel');
         panel.setAttribute('aria-labelledby', button.id);
+        panel.tabIndex = 0;
       });
       container.prepend(nav);
       activateTab(0);
@@ -285,6 +292,7 @@
   };
 
   const renderTypeit = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.querySelectorAll('[data-typeit]:not([data-typeit-ready="true"])').forEach(element => {
       const TypeIt = window.TypeIt;
       if (typeof TypeIt !== 'function') return;
