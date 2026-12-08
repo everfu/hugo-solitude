@@ -100,12 +100,12 @@ params:
       recommendList:
         - title: 开始使用 Solitude Hugo
           url: /p/getting-started.html
-          cover: /img/demo/cover-getting-started-v2.webp
-          label: 迁移指南
+          cover: /img/posts/getting-started.webp
+          label: 快速开始
           color: "#3b82f6"
         - title: 配置首页推荐与侧栏组合
           url: /p/homepage-and-aside.html
-          cover: /img/demo/cover-pagination-v2.webp
+          cover: /img/posts/homepage-and-aside.webp
           label: 配置指南
           color: "#16a34a"
     aside:

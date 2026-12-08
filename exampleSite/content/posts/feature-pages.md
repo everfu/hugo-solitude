@@ -6,7 +6,8 @@ slug: feature-pages
 aliases:
   - /p/pagination-five.html
 description: 用 Hugo 数据文件维护关于、友链、装备和即刻短文页面，让内容与模板保持分离。
-cover: /img/demo/cover-pagination-page-two-v2.webp
+cover: /img/posts/feature-pages.webp
+cover_mobile: /img/posts/feature-pages-mobile.webp
 categories: [配置指南]
 tags: [数据文件, 特色页面, Hugo]
 series: [官方示例]

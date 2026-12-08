@@ -5,7 +5,8 @@ lastmod: 2026-08-25T10:00:00+08:00
 slug: getting-started
 abbrlink: 10001
 description: 从安装主题到完成第一次生产构建，建立一个可继续扩展的 Solitude Hugo 站点。
-cover: /img/demo/cover-getting-started-v2.webp
+cover: /img/posts/getting-started.webp
+cover_mobile: /img/posts/getting-started-mobile.webp
 categories: [快速开始]
 tags: [Hugo, Solitude]
 series: [官方示例]

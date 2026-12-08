@@ -6,7 +6,8 @@ slug: homepage-and-aside
 aliases:
   - /p/pagination-four.html
 description: 使用现有配置完成首页推荐、作者信息、最新文章、目录和站点统计，不引入额外插件。
-cover: /img/demo/cover-pagination-v2.webp
+cover: /img/posts/homepage-and-aside.webp
+cover_mobile: /img/posts/homepage-and-aside-mobile.webp
 categories: [配置指南]
 tags: [首页, 侧栏, Hugo]
 series: [官方示例]
@@ -33,12 +34,12 @@ params:
       recommendList:
         - title: 开始使用 Solitude Hugo
           url: /p/getting-started.html
-          cover: /img/demo/cover-getting-started-v2.webp
+          cover: /img/posts/getting-started.webp
           label: 快速开始
           color: "#3b82f6"
         - title: 配置首页推荐与侧栏组合
           url: /p/homepage-and-aside.html
-          cover: /img/demo/cover-pagination-v2.webp
+          cover: /img/posts/homepage-and-aside.webp
           label: 配置指南
           color: "#16a34a"
 ```

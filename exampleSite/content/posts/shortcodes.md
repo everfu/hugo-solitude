@@ -4,7 +4,8 @@ date: 2026-08-22T10:00:00+08:00
 lastmod: 2026-08-25T10:00:00+08:00
 slug: shortcode-showcase
 description: 从基本写法、参数说明到实际效果，系统了解 Solitude Hugo 内置 shortcode。
-cover: /img/demo/cover-shortcodes-v2.webp
+cover: /img/posts/shortcodes.webp
+cover_mobile: /img/posts/shortcodes-mobile.webp
 categories: [内容组件]
 tags: [Shortcode, Markdown, Hugo]
 series: [官方示例]
@@ -148,7 +149,7 @@ Shortcode 名称和参数区分大小写。块级组件还要成对书写结束�
 {{</* inlineImg src="/img/logo.png" alt="Logo" height="24px" */>}}
 ```
 
-{{< img src="/img/demo/cover-shortcodes-v2.webp" alt="Solitude Shortcode 示例封面" caption="本地 Shortcode 示例素材" >}}
+{{< img src="/img/posts/shortcodes.webp" alt="Solitude Shortcode 示例封面" caption="本地 Shortcode 示例素材" >}}
 
 Solitude {{< inlineImg src="/img/logo.png" alt="Solitude Logo" height="24px" >}} 与 Hugo 可以出现在同一行文字中。
 
@@ -166,7 +167,7 @@ YouTube、哔哩哔哩、原生音频和原生视频分别使用独立组件。�
 {{< youtube id="dQw4w9WgXcQ" >}}
 {{< bvideo bvid="BV1xx411c7mD" >}}
 {{< audio url="/media/shortcodes/t-rex-roar.mp3" name="本地示例音频" >}}
-{{< video url="/media/shortcodes/flower.mp4" poster="/img/demo/cover-shortcodes-v2.webp" >}}
+{{< video url="/media/shortcodes/flower.mp4" poster="/img/posts/shortcodes.webp" >}}
 
 ## 折叠、隐藏与卡片
 
@@ -220,7 +221,7 @@ YouTube、哔哩哔哩、原生音频和原生视频分别使用独立组件。�
 | `tag` / `star` | 分类标签与评分 |
 | `width` / `height` | 可选尺寸，建议优先沿用默认响应式宽度 |
 
-{{< card title="Hugo 卡片" url="https://gohugo.io/" cover="/img/demo/cover-shortcodes-v2.webp" tag="封面卡片" star="5" >}}展示主题与重点内容{{< /card >}}
+{{< card title="Hugo 卡片" url="https://gohugo.io/" cover="/img/posts/shortcodes.webp" tag="封面卡片" star="5" >}}展示主题与重点内容{{< /card >}}
 {{< card title="无封面卡片" url="https://gohugo.io/" tag="纯内容" star="4" >}}简洁，也保持完整层级{{< /card >}}
 
 ## 数据与可视化
@@ -342,7 +343,7 @@ C D E F|G A B c|
 {{< galleryItem src="/img/demo/about/game-apex-v1.webp" alt="游戏主题示例图片" >}}
 {{< /gallery >}}
 
-{{< galleryGroup title="图库分组" img="/img/demo/cover-shortcodes-v2.webp" url="/" >}}用于聚合同一主题下的一组图片。{{< /galleryGroup >}}
+{{< galleryGroup title="图库分组" img="/img/posts/shortcodes.webp" url="/" >}}用于聚合同一主题下的一组图片。{{< /galleryGroup >}}
 
 ### 标签页
 

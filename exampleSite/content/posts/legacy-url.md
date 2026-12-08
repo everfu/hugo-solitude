@@ -7,7 +7,8 @@ abbrlink: "20260818"
 aliases:
   - /archives/2026/08/18/legacy-url/
 description: 将 Hexo 的文章元数据和 abbrlink 地址迁移到 Hugo，并为历史链接保留兼容入口。
-cover: /img/demo/cover-legacy-url-v2.webp
+cover: /img/posts/legacy-url.webp
+cover_mobile: /img/posts/legacy-url-mobile.webp
 categories: [迁移指南]
 tags: [Hexo, Hugo, URL]
 series: [官方示例]
