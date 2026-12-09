@@ -1,8 +1,8 @@
 {{ $cfg := site.Params.solitude }}
 {{ $enabled := and $cfg.comment.use (ne .Params.comment false) }}
 {{ if $enabled }}
-  <section id="post-comment">
-    <div class="comment-head"><div class="comment-headline"><i class="solitude fas fa-comments"></i><span>{{ i18n "comments" }}</span></div></div>
+  <section id="post-comment" aria-labelledby="comment-title">
+    <h2 class="comment-head" id="comment-title"><i class="solitude fas fa-comments" aria-hidden="true"></i>{{ i18n "comments" }}</h2>
     <div class="comment-wrap">
       {{ range split $cfg.comment.use "," }}
         {{ $name := lower (strings.TrimSpace .) }}

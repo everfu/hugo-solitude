@@ -300,15 +300,19 @@ const initHomeCenter = () => {
       .join("")}`;
   };
 
-  const getReadableProfileTextColor = (value) => {
-    const match = value?.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-    if (!match) return "";
-    const hex = match[1].length === 3
-      ? [...match[1]].map((channel) => channel.repeat(2)).join("")
-      : match[1];
-    const channels = [0, 2, 4].map((offset) =>
-      parseInt(hex.slice(offset, offset + 2), 16) / 255
-    );
+  // Older browsers lack contrast-color(). Sample the resolved CSS surface in sRGB
+  // so configured colors, CSS variables and extracted colors follow the same path.
+  const sampler = profileCard && !CSS.supports("color", "contrast-color(red)")
+    ? document.createElement("canvas").getContext("2d", { willReadFrequently: true })
+    : null;
+  const syncProfileContrast = () => {
+    if (!sampler || !profileCard) return;
+    sampler.fillStyle = getComputedStyle(profileCard).backgroundColor;
+    sampler.fillRect(0, 0, 1, 1);
+    sampler.fillStyle = getComputedStyle(profileCard, "::before").backgroundColor;
+    sampler.fillRect(0, 0, 1, 1);
+    const channels = Array.from(sampler.getImageData(0, 0, 1, 1).data.slice(0, 3),
+      channel => channel / 255);
     const luminance = channels
       .map((channel) =>
         channel <= 0.04045
@@ -321,9 +325,29 @@ const initHomeCenter = () => {
       );
     const whiteContrast = 1.05 / (luminance + 0.05);
     const blackContrast = (luminance + 0.05) / 0.05;
-    return whiteContrast >= blackContrast
-      ? "var(--efu-white)"
-      : "var(--efu-black)";
+    profileCard.style.setProperty("--profile-card-text-color",
+      whiteContrast >= blackContrast ? "#fff" : "#000");
+  };
+
+  const syncBannerColors = (index) => {
+    const selected = banners[index];
+    const selectedStyle = getComputedStyle(selected);
+    const color = selectedStyle.getPropertyValue("--home-center-theme").trim();
+    const colorOp = selectedStyle
+      .getPropertyValue("--home-center-theme-op")
+      .trim();
+    const colorDeep = selectedStyle
+      .getPropertyValue("--home-center-theme-op-deep")
+      .trim();
+    container.style.setProperty("--current-theme", color);
+    container.style.setProperty("--current-theme-op", colorOp);
+    container.style.setProperty("--current-theme-op-deep", colorDeep);
+    [categoryBar, profileCard].forEach((target) => {
+      target?.style.setProperty("--current-banner-theme", color);
+      target?.style.setProperty("--current-banner-theme-op", colorOp);
+      target?.style.setProperty("--current-banner-theme-op-deep", colorDeep);
+    });
+    syncProfileContrast();
   };
 
   const applyItemColor = (index, color) => {
@@ -336,7 +360,7 @@ const initHomeCenter = () => {
     items[index]?.style.setProperty("--item-theme", color);
     items[index]?.style.setProperty("--item-theme-op", colorOp);
     items[index]?.style.setProperty("--item-theme-op-deep", colorDeep);
-    if (activeIndex === index) select(index);
+    if (activeIndex === index) syncBannerColors(index);
   };
 
   const extractItemColor = (index, sourceImage) => {
@@ -387,32 +411,10 @@ const initHomeCenter = () => {
       indicator.classList.toggle("active", isActive);
       indicator.setAttribute("aria-current", String(isActive));
     });
-    const selected = banners[index];
-    const selectedStyle = getComputedStyle(selected);
-    const color = selectedStyle.getPropertyValue("--home-center-theme").trim();
-    const colorOp = selectedStyle
-      .getPropertyValue("--home-center-theme-op")
-      .trim();
-    const colorDeep = selectedStyle
-      .getPropertyValue("--home-center-theme-op-deep")
-      .trim();
-    container.style.setProperty("--current-theme", color);
-    container.style.setProperty("--current-theme-op", colorOp);
-    container.style.setProperty("--current-theme-op-deep", colorDeep);
-    [categoryBar, profileCard].forEach((target) => {
-      target?.style.setProperty("--current-banner-theme", color);
-      target?.style.setProperty("--current-banner-theme-op", colorOp);
-      target?.style.setProperty("--current-banner-theme-op-deep", colorDeep);
-    });
-    const profileTextColor = getReadableProfileTextColor(color);
-    if (profileTextColor) {
-      profileCard?.style.setProperty(
-        "--profile-card-text-color",
-        profileTextColor
-      );
-    }
+    syncBannerColors(index);
   };
 
+  lifecycle.listen(document, "solitude:themeChange", () => syncBannerColors(activeIndex));
   items.forEach((item, index) => {
     item.addEventListener("mouseenter", () => select(index));
     item.addEventListener("focusin", () => select(index));

@@ -29,6 +29,7 @@ interface CommentRuntimeConfiguration {
   envelope_script?: string;
 }
 
+const valineObjectId = /^[0-9a-f]{24}$/i;
 const routeChunkSize = 40;
 const postCardPageSize = 1000;
 const postCardAvatarLimit = 5;
@@ -490,6 +491,12 @@ const refreshTimes = (container: Element) => {
   Solitude.pjax?.refresh?.();
 };
 
+const commentPermalink = (comment: NormalizedComment) => {
+  const link = new URL(comment.url, location.href);
+  link.hash = valineObjectId.test(comment.id) ? comment.id : "post-comment";
+  return link.href;
+};
+
 const renderAside = (container: Element, comments: NormalizedComment[]) => {
   const limit = Number(Solitude.config.comment?.newest_comment?.limit || 5);
   const items = comments.slice(0, limit);
@@ -502,7 +509,7 @@ const renderAside = (container: Element, comments: NormalizedComment[]) => {
   items.forEach((comment) => {
     const item = document.createElement("a");
     item.className = "aside-list-item";
-    item.href = comment.url;
+    item.href = commentPermalink(comment);
     item.title = comment.title;
     const thumbnail = document.createElement("div");
     thumbnail.className = "thumbnail";
@@ -540,11 +547,10 @@ const renderAside = (container: Element, comments: NormalizedComment[]) => {
 };
 
 const createCommentCard = (comment: NormalizedComment) => {
-  const card = document.createElement("div");
+  const card = document.createElement("a");
   card.className = "comment-card";
   card.title = comment.title;
-  card.dataset.solitudeAction = "navigateTo";
-  card.dataset.solitudeUrl = comment.url;
+  card.href = commentPermalink(comment);
   const info = document.createElement("div");
   info.className = "comment-info";
   info.append(createAvatar(comment));
@@ -711,6 +717,7 @@ const mountValine = async (mount: HTMLElement) => {
   mount.dataset.initialized = "true";
   try {
     await Solitude.loadScript(Solitude.config.cdn.valine);
+    if (!mount.isConnected) return;
     const Valine = (window as any).Valine;
     if (typeof Valine !== "function") throw new Error("Valine is unavailable");
     const config = valineConfig();
@@ -742,6 +749,50 @@ const mountValine = async (mount: HTMLElement) => {
 const initializeValine = () => {
   const mount = document.getElementById("vcomment");
   if (!mount) return;
+  let anchorObserver: MutationObserver | undefined;
+  let timeout: number | undefined;
+  const stopLooking = () => {
+    anchorObserver?.disconnect();
+    window.clearTimeout(timeout);
+  };
+  const followComment = () => {
+    stopLooking();
+    mount.querySelector("[data-comment-target]")?.removeAttribute("data-comment-target");
+    const id = location.hash.slice(1);
+    if (!valineObjectId.test(id)) return;
+
+    let loadedRoots = -1;
+    const locate = () => {
+      const target = document.getElementById(id);
+      if (target?.matches(".vcard") && mount.contains(target)) {
+        stopLooking();
+        target.setAttribute("data-comment-target", "");
+        target.scrollIntoView({ block: "start" });
+        return true;
+      }
+      // Valine loads replies asynchronously and exposes paging through this button.
+      const more = mount.querySelector<HTMLButtonElement>(".vpage .vmore");
+      const roots = mount.querySelectorAll(".vcards > .vcard").length;
+      if (more?.getClientRects().length && roots > loadedRoots) {
+        loadedRoots = roots;
+        more.click();
+      }
+      return false;
+    };
+
+    if (locate()) return;
+    document.getElementById("post-comment")?.scrollIntoView();
+    anchorObserver = new MutationObserver(locate);
+    anchorObserver.observe(mount, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+    timeout = window.setTimeout(stopLooking, 30000);
+    void mountValine(mount);
+  };
+  window.addEventListener("hashchange", followComment);
+  Solitude.onPageCleanup?.(() => {
+    stopLooking();
+    window.removeEventListener("hashchange", followComment);
+  });
+  followComment();
   if (!Solitude.config.comment?.lazyload || !("IntersectionObserver" in window)) {
     void mountValine(mount);
     return;
