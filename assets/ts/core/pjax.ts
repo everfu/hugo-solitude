@@ -29,6 +29,7 @@ const initPjax = () => {
     elements: 'a:not([target="_blank"]):not([data-no-pjax])',
     selectors: [
       "title",
+      "[data-solitude-style]",
       "#body-wrap",
       "#site-config",
       'meta[name="description"]',
@@ -41,6 +42,25 @@ const initPjax = () => {
       ".rs_show",
       ".rs_hide",
     ],
+    switches: {
+      "[data-solitude-style]": function (current: Element, incoming: Element, options: unknown) {
+        if (current.isEqualNode(incoming) && (!(current instanceof HTMLLinkElement) || current.sheet)) {
+          this.onSwitch();
+          return;
+        }
+        const next = document.importNode(incoming, true);
+        if (next instanceof HTMLLinkElement) {
+          // Finish navigation after page measurements can use the new styles.
+          const settled = () => {
+            if (this.state.options === options) this.onSwitch();
+          };
+          next.addEventListener("load", settled, { once: true });
+          next.addEventListener("error", settled, { once: true });
+        }
+        current.replaceWith(next);
+        if (!(next instanceof HTMLLinkElement)) this.onSwitch();
+      },
+    },
     cacheBust: false,
     analytics: false,
     scrollRestoration: false,

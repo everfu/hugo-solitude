@@ -1,0 +1,203 @@
+/* Hide only later siblings. Editors, pagination, and content-length controls
+   inside each reply remain under the provider's control. */
+#post-comment [data-replies-folded] > :is(.tk-comment, .wl-card-item, .atk-comment-wrap)
+  ~ :is(.tk-comment, .wl-card-item, .atk-comment-wrap) { display: none; }
+
+/* Replace the clients' height-based clipping on reply lists only. */
+#post-comment .tk-main > .tk-replies { max-height: none; overflow: visible; }
+#post-comment .tk-replies ~ :is(.tk-expand-wrap, .tk-collapse-wrap),
+#post-comment .atk-comment-children > .atk-height-limit-btn,
+#post-comment .atk-comment-children.atk-height-limit::after { display: none; }
+#post-comment .atk-comment-children:is(.atk-height-limit, .atk-height-limit-scroll) {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Scoped to themed mounts so late-loading client styles and the Twikoo opt-out coexist. */
+#post-comment .comment-theme {
+  min-inline-size: 0;
+  --waline-theme-color: var(--comment-accent);
+  --waline-active-color: var(--efu-lighttext);
+  --waline-color: var(--efu-fontcolor);
+  --waline-bg-color: var(--efu-card-bg);
+  --waline-bg-color-light: var(--efu-secondbg);
+  --waline-border-color: var(--efu-card-border);
+  --waline-info-color: var(--efu-secondtext);
+  --waline-avatar-size: 40px;
+  --waline-m-avatar-size: 26px;
+  --at-color-main: var(--comment-accent);
+  --at-color-font: var(--efu-fontcolor);
+  --at-color-deep: var(--efu-fontcolor);
+  --at-color-meta: var(--efu-secondtext);
+  --at-color-bg: var(--efu-card-bg);
+  --at-color-bg-grey: var(--efu-secondbg);
+  --at-color-border: var(--efu-card-border);
+
+  & :is(.tk-comments-container > .tk-comment, .wl-cards > .wl-card-item, .atk-list-comments-wrap > .atk-comment-wrap) {
+    box-sizing: border-box;
+    padding: clamp(12px, 3vw, 20px);
+    margin: 0 0 12px;
+    border: var(--comment-line);
+    border-radius: 12px;
+    background: var(--efu-secondbg);
+    box-shadow: var(--comment-shadow);
+  }
+
+  & :is(.tk-main, .tk-col, .atk-main, .wl-panel) { min-inline-size: 0; }
+  & .atk-comment { padding: 0; }
+  & .wl-card { border-bottom: 0; }
+
+  & :is(.tk-replies, .wl-quote, .atk-comment-children):not(:empty) {
+    margin-block-start: 12px;
+    padding-inline-start: clamp(6px, 2vw, 12px);
+    border-inline-start: 1px dashed var(--efu-card-border);
+  }
+  & :is(.tk-replies > .tk-comment, .wl-quote > .wl-card-item, .atk-comment-children > .atk-comment-wrap) {
+    margin: 0;
+    padding: 12px 0 0;
+    border: 0;
+    border-block-start: 1px dashed var(--efu-card-border);
+  }
+  & :is(.tk-comment, .wl-card-item, .atk-comment-wrap)[id] { scroll-margin-top: 5rem; }
+
+  & :is(.tk-comment > .tk-avatar, .atk-comment > .atk-avatar img) {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  & .wl-user { --avatar-size: 40px; }
+  & :is(.tk-replies .tk-avatar, .atk-comment-children .atk-avatar img) { width: 26px; height: 26px; }
+  & .wl-quote .wl-user { --avatar-size: 26px; }
+  & .atk-comment > .atk-main { margin-inline-start: 48px; }
+  & .atk-comment-children .atk-comment > .atk-main { margin-inline-start: 34px; }
+
+  & :is(.tk-content, .wl-content, .atk-comment .atk-content) {
+    color: var(--efu-fontcolor);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  & :is(.tk-input textarea, .wl-panel, .atk-main-editor) {
+    border: var(--comment-line);
+    border-radius: 16px;
+    color: var(--efu-fontcolor);
+    background-color: var(--efu-secondbg);
+    box-shadow: none;
+  }
+  & :is(.tk-input textarea:focus, .wl-panel:focus-within, .atk-main-editor:focus-within) { border-color: var(--efu-lighttext); }
+  & :is(.tk-input textarea, .wl-editor, .atk-textarea) { min-height: 100px; font-size: 16px; }
+  & :is(.tk-meta-input input, .wl-header input, .atk-main-editor > .atk-header input) { min-width: 0; color: inherit; }
+  & .tk-input textarea { padding: 12px; }
+  & .tk-input .el-input__count { background: transparent; }
+  & .tk-submit-action-icon.__markdown { display: none; }
+  & .tk-main > .tk-submit, & .wl-card .wl-panel, & .atk-main-editor.editor-traveling {
+    padding: 12px;
+    border: var(--comment-line);
+    border-radius: 16px;
+    background: var(--efu-card-bg);
+  }
+
+  & :is(.tk-action-link, .wl-comment-actions .wl-reply, .atk-actions > span:not([class])) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    min-width: 34px;
+    padding: 0 8px;
+    border: var(--comment-line);
+    border-radius: 999px;
+    background: var(--efu-card-bg);
+    color: var(--efu-lighttext);
+  }
+  & :is(.tk-actions, .tk-row.actions) { flex-wrap: wrap; }
+  & :is(.tk-send, .wl-btn.primary, .atk-send-btn) {
+    min-height: 32px;
+    padding-inline: 16px;
+    border-radius: 999px;
+  }
+  & :is(.tk-send:not(:disabled), .wl-btn.primary:not(:disabled), .atk-send-btn:not(:disabled)) {
+    border-color: var(--comment-accent);
+    background: var(--comment-accent);
+    color: white;
+  }
+
+  & :is(.tk-extra, .wl-meta > span:not(:empty), .atk-ua-wrap > span) {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: var(--comment-line);
+    border-radius: 999px;
+    background: var(--efu-card-bg);
+    color: var(--efu-secondtext);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  & :is(.tk-extras, .atk-ua-wrap) { display: flex; gap: 4px; flex-wrap: wrap; }
+  & .comment-brand-icon { margin-inline-end: 4px; }
+  & .tk-extra:has(.comment-brand-icon) > .tk-icon { display: none; }
+
+  & :is(.tk-footer, .wl-power, .atk-copyright) {
+    padding: 6px 0;
+    font-size: 12px;
+    color: var(--efu-secondtext);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  & .giscus-frame { display: block; width: 100%; border: 0; border-radius: 16px; }
+
+  & :is([data-waline], .atk-list, .twikoo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+  }
+  & :is([data-waline], .atk-list, .twikoo) > * { grid-column: 1 / -1; min-width: 0; }
+  & :is(.wl-meta-head, .atk-list-header) {
+    grid-column: 1;
+    order: 1;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  & :is(.wl-power, .atk-list-footer) { grid-column: 2; order: 1; }
+  & .wl-sort { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+  & .wl-sort li + li { margin-inline-start: .5em; }
+
+  @supports (grid-template-columns: subgrid) {
+    & .tk-comments { display: contents; }
+    & .tk-comments > .tk-submit { grid-column: 1 / -1; }
+    & .tk-comments-container {
+      display: grid;
+      grid-area: 2 / 1 / 3 / -1;
+      grid-template-columns: subgrid;
+    }
+    & .tk-comments-container > * { grid-column: 1 / -1; }
+    & .tk-comments-title {
+      grid-column: 1;
+      order: 1;
+      align-items: center;
+      min-height: 32px;
+      margin: 0;
+      color: var(--efu-secondtext);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    & .tk-footer { grid-area: 2 / 2; align-self: end; margin: 0; line-height: 20px; }
+  }
+}
+
+@media (max-width: 600px) {
+  #post-comment .comment-theme {
+    & .tk-submit > .tk-row > .tk-avatar { display: none; }
+    & .tk-submit > .tk-row.actions { width: 100%; margin-inline: 0; }
+    & .tk-meta-input { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    & .tk-meta-input > .el-input { width: 100%; min-width: 0; margin: 0; }
+    & .tk-meta-input > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    & .tk-meta-input .el-input-group__prepend { padding-inline: 8px; }
+    & :is(.tk-meta-input input, .wl-header input, .atk-main-editor > .atk-header input) { font-size: 16px; }
+    & .wl-quote, & .atk-comment-children { margin-inline-start: -26px; }
+  }
+}

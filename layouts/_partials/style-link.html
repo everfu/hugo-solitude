@@ -1,0 +1,14 @@
+{{- with .asset -}}
+  {{- $asset := . -}}
+  {{- $href := "" -}}
+  {{- if hugo.IsDevelopment -}}
+    {{- $href = printf "%s?v=%s" $asset.RelPermalink (sha256 $asset.Content) -}}
+  {{- else -}}
+    {{- $asset = $asset | fingerprint -}}
+    {{- $href = $asset.RelPermalink -}}
+  {{- end -}}
+  <link rel="stylesheet" href="{{ $href }}"{{ with $.slot }} data-solitude-style="{{ . }}"{{ end }}{{ if $.custom }} data-solitude-custom-style{{ end }}{{ if not hugo.IsDevelopment }} integrity="{{ $asset.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
+{{- else -}}
+  {{/* PJAX matches slots between documents, including pages that need no sheet. */}}
+  <meta name="solitude-style" content="{{ .slot }}" data-solitude-style="{{ .slot }}">
+{{- end -}}

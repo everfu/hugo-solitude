@@ -90,6 +90,22 @@ commentsLoading: {other: Loading comments…}
 recentComments: {other: Recent comments}
 commentsEmpty: {other: No comments yet}
 commentsError: {other: Unable to load comments. Please try again later.}
+commentCancel: {other: "Cancel"}
+commentPostAs: {other: "Comment as ${name}"}
+commentVisitor: {other: "Guest"}
+commentGuest: {other: "Anonymous"}
+commentMention: {other: "Mention a commenter"}
+commentSort: {other: "Sort"}
+commentByTime: {other: "Latest"}
+commentByReplies: {other: "Most replies"}
+commentFirst: {other: "First comment"}
+commentRootCount: {other: "${count} top-level comments"}
+commentMoreReplies: {other: "Show ${count} more"}
+commentCollapseReplies: {other: "Show fewer replies"}
+commentReplyTo: {other: "Reply to"}
+commentSubmit: {other: Post comment}
+commentProfile: {other: Comment details}
+commentPlaceholder: {other: Write a comment…}
 commentImage: {other: Image}
 commentLink: {other: Link}
 commentCode: {other: Code}

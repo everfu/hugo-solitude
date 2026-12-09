@@ -120,13 +120,21 @@ span.tags-punctuation i {
   }
 }
 
+.post {
+  --post-content-gutter: 2rem;
+}
+
 .post .article-container {
-  padding: 1rem 2rem;
+  padding: 1rem var(--post-content-gutter);
 }
 
 @media screen and (max-width: 768px) {
+  .post {
+    --post-content-gutter: .5rem;
+  }
+
   .post .article-container {
-    padding: 0.5rem 0.5rem 1rem 0.5rem;
+    padding: .5rem var(--post-content-gutter) 1rem;
   }
 }
 

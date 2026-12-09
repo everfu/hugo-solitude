@@ -1,0 +1,10 @@
+@import "./shortcodes/base.css" layer(solitude.shortcodes);
+@import "./shortcodes/text-status.css" layer(solitude.shortcodes);
+@import "./shortcodes/disclosure.css" layer(solitude.shortcodes);
+@import "./shortcodes/actions.css" layer(solitude.shortcodes);
+@import "./shortcodes/media.css" layer(solitude.shortcodes);
+@import "./shortcodes/collections.css" layer(solitude.shortcodes);
+
+/* Comment providers ship unlayered vendor CSS at runtime. Keep our scoped
+   compatibility rules unlayered as well so the Hexo theme styles can win. */
+@import "./integrations/comments.css";

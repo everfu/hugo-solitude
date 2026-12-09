@@ -10,7 +10,7 @@
 }
 
 .post #post-comment {
-  margin-inline: clamp(.5rem, 2vw, 2rem);
+  margin-inline: var(--post-content-gutter);
 }
 
 #post-comment .comment-head {
@@ -91,125 +91,762 @@
   border-radius: 4px;
 }
 
-/* Keep the editor, its tools and reply forms in normal document flow. */
-#vcomment.valine-theme-style {
+#post-comment:has(.valine-theme-style, .comment-theme) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#post-comment:has(.valine-theme-style, .comment-theme) .comment-head {
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+#post-comment:has(.valine-theme-style, .comment-theme) .comment-head i {
+  color: inherit;
+}
+
+#post-comment .comment-wrap > :is(#vcomment.valine-theme-style, .comment-theme) {
+  animation: none;
+}
+
+/* The provider moves this same composer into a thread when replying. */
+:is(#vcomment.valine-theme-style, .comment-theme) {
   color: var(--efu-fontcolor);
+  --comment-line: 1px solid var(--efu-card-border);
+  --comment-accent: color-mix(in srgb, var(--efu-theme) 42%, #36344e);
+  --comment-shadow: 0 8px 16px -4px rgb(44 45 48 / .05);
 }
 
 #vcomment.valine-theme-style .vwrap {
-  padding: clamp(.75rem, 2vw, 1.15rem);
-  background: var(--efu-secondbg);
-  border: var(--style-border-always);
-  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+  margin: 0;
   overflow: visible;
+  border: 0;
 }
 
-#vcomment.valine-theme-style .vwrap:focus-within {
+#vcomment.valine-theme-style .vwrap > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#vcomment.valine-theme-style .vedit {
+  display: flex;
+  flex-direction: column;
+  min-height: 122px;
+  resize: vertical;
+  overflow: auto;
+  padding: 5px;
+  background: var(--efu-secondbg);
+  border: var(--comment-line);
+  border-radius: 16px;
+}
+
+#vcomment.valine-theme-style .vedit:focus-within {
   border-color: var(--efu-lighttext);
+}
+
+#vcomment.valine-theme-style .veditor {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  height: 80px;
+  flex: 1 0 auto;
+  padding: 6px 8px;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: none;
+}
+
+#vcomment.valine-theme-style .vpanel > .vwrap .comment-default-prompt:not(:focus)::placeholder {
+  color: transparent;
+}
+
+#vcomment.valine-theme-style .vedit .vrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0;
+}
+
+#vcomment.valine-theme-style .status-bar:empty {
+  display: none;
+}
+
+#vcomment.valine-theme-style .vctrl {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  background: color-mix(in srgb, var(--efu-card-bg) 80%, transparent);
+  box-shadow: var(--comment-shadow);
+  border: var(--comment-line);
+  border-radius: 999px;
+  padding: 0 10px;
+}
+
+#vcomment.valine-theme-style .vctrl .vicon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: 0;
+  border-radius: 50%;
+  color: var(--efu-fontcolor);
+}
+
+#vcomment.valine-theme-style .vctrl .vicon:is(:hover, .actived) {
+  color: var(--efu-lighttext);
+  background: var(--efu-secondbg);
+}
+
+#vcomment.valine-theme-style .vctrl svg {
+  width: 18px;
+  height: 18px;
+}
+
+#vcomment.valine-theme-style .vctrl .vpreview-btn {
+  display: inline-flex;
+  gap: 4px;
+  width: auto;
+  padding-inline: 4px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+#vcomment.valine-theme-style .comment-mention {
+  font: 700 20px/1 system-ui, sans-serif;
+}
+
+#vcomment.valine-theme-style .comment-mentions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 110px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding: 6px;
+  background: var(--efu-card-bg);
+  border: var(--comment-line);
+  border-radius: 10px;
+}
+
+#vcomment.valine-theme-style .comment-mentions button {
+  padding: 4px 8px;
+  color: var(--efu-fontcolor);
+  background: var(--efu-secondbg);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#vcomment.valine-theme-style .vpreview,
+#vcomment.valine-theme-style .vemojis {
+  padding: 12px;
+  border: var(--comment-line);
+  border-radius: 10px;
+  background: var(--efu-card-bg);
+  color: var(--efu-fontcolor);
+  overflow-wrap: anywhere;
 }
 
 #vcomment.valine-theme-style .vheader {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
-  margin-bottom: .75rem;
-}
-
-#vcomment.valine-theme-style .vheader input,
-#vcomment.valine-theme-style .veditor {
-  padding: .65rem .8rem;
-  color: var(--efu-fontcolor);
-  background: var(--efu-card-bg);
-  border: var(--style-border-always);
-  border-radius: 8px;
-  font: inherit;
-  font-size: .875rem;
+  gap: 8px;
 }
 
 #vcomment.valine-theme-style .vheader input {
   flex: 1 1 9rem;
-  min-width: 0;
-}
-
-#vcomment.valine-theme-style .veditor {
-  box-sizing: border-box;
   width: 100%;
-  min-height: 7rem;
-  resize: vertical;
-  line-height: 1.65;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  margin: 0;
+  border: var(--comment-line);
+  border-radius: 10px;
+  background: var(--efu-card-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
 }
 
-#vcomment.valine-theme-style :is(input, textarea, button, a):focus-visible {
+#vcomment.valine-theme-style .vwrap > .vrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+#vcomment.valine-theme-style .vheader[hidden],
+#vcomment.valine-theme-style .vwrap > .vrow .vcol:empty {
+  display: none;
+}
+
+#vcomment.valine-theme-style .comment-profile-toggle {
+  padding: 0 12px;
+  min-height: 32px;
+  border: 1px solid color-mix(in srgb, var(--efu-fontcolor) 18%, var(--efu-card-bg));
+  border-radius: 999px;
+  color: var(--efu-fontcolor);
+  background: var(--efu-card-bg);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#vcomment.valine-theme-style .comment-profile-toggle:is([aria-expanded="true"], [aria-pressed="true"]) {
+  background: var(--efu-secondbg);
+  border-color: var(--efu-lighttext);
+}
+
+#vcomment.valine-theme-style .vwrap > .vrow .vcol {
+  width: auto;
+}
+
+#vcomment.valine-theme-style .vbtn {
+  padding: 8px 18px;
+  margin: 0;
+  color: inherit;
+  background: var(--efu-secondbg);
+  border: var(--comment-line);
+  border-radius: 10px;
+}
+
+#vcomment.valine-theme-style .vsubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 18px;
+  width: clamp(128px, calc(100vw - 194px), 200px);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 999px;
+  color: var(--efu-white);
+  background: var(--comment-accent);
+  border: 0;
+  font-weight: 600;
+}
+
+#vcomment.valine-theme-style :is(input, button, a, summary, [role="button"]):focus-visible {
   outline: 2px solid var(--efu-lighttext);
   outline-offset: 2px;
 }
 
-#vcomment.valine-theme-style .vrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+#vcomment.valine-theme-style .vsubmit > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-#vcomment.valine-theme-style .vwrap > .vrow {
-  margin-top: .35rem;
-  padding-top: .7rem;
-  border-top: var(--style-border);
+#vcomment.valine-theme-style .vsubmit::before {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(3% 43%, 97% 3%, 73% 96%, 49% 68%, 77% 28%, 39% 63%);
 }
 
-#vcomment.valine-theme-style .vbtn {
-  padding: .5rem 1.25rem;
-  border: var(--style-border);
-  border-radius: 8px;
-  color: var(--efu-fontcolor);
-  background: var(--efu-card-bg);
-}
-
-#vcomment.valine-theme-style .vsubmit {
+#post-comment .comment-total {
+  padding: 0 6px;
+  border-radius: 999px;
   color: var(--efu-card-bg);
   background: var(--efu-fontcolor);
+  font-size: 13px;
+  line-height: 19px;
 }
 
-#vcomment.valine-theme-style .vbtn:hover {
-  border-color: var(--efu-lighttext);
+#vcomment.valine-theme-style .vcards:not(:empty) {
+  margin-top: 16px;
 }
 
-#vcomment.valine-theme-style .vcount {
-  margin-top: 1.25rem;
-  font-size: 1rem;
+#vcomment.valine-theme-style .vcards > .vcard {
+  padding: 20px;
+  box-shadow: var(--comment-shadow);
+  margin-bottom: 12px;
+  background: var(--efu-secondbg);
+  border: var(--comment-line);
+  border-radius: 12px;
 }
 
 #vcomment.valine-theme-style .vcard {
-  padding-block: .9rem;
-  border-top: var(--style-border);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: visible;
 }
 
-#vcomment.valine-theme-style .vcard .vimg {
-  width: 34px;
-  height: 34px;
+#vcomment.valine-theme-style .vcard > .vimg {
+  grid-area: 1 / 1 / 3 / 2;
+  width: 40px;
+  height: 40px;
+  margin: 0 8px 0 0;
+  padding: 0;
+  border: var(--comment-line);
   border-radius: 50%;
+  background: var(--efu-card-bg);
 }
 
-#vcomment.valine-theme-style .vcard .vh {
-  border-bottom: 0;
+#vcomment.valine-theme-style .vcard :is(.vh, .vmeta) {
+  display: contents;
+}
+
+#vcomment.valine-theme-style .vhead {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#vcomment.valine-theme-style .vhead .vnick {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+#vcomment.valine-theme-style .comment-devices {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#vcomment.valine-theme-style .comment-devices .vsys {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  height: 22px;
+  line-height: 1;
+  font-size: 12px;
+  margin: 0;
+  padding: 0 8px;
+  border: var(--comment-line);
+  border-radius: 999px;
+  color: var(--efu-secondtext);
+  background: var(--efu-card-bg);
+}
+
+.comment-brand-icon.fa-apple { color: var(--efu-fontcolor); }
+.comment-brand-icon.fa-android { color: #34a853; }
+.comment-brand-icon.fa-windows { color: #0078d4; }
+.comment-brand-icon.fa-linux { color: var(--efu-fontcolor); }
+.comment-brand-icon.fa-safari { color: #0088d6; }
+.comment-brand-icon.fa-opera { color: #e60012; }
+
+.comment-brand-icon.fa-edge { --browser-logo: url("./icons/edge.png"); }
+.comment-brand-icon.fa-firefox-browser { --browser-logo: url("./icons/firefox.png"); }
+
+.comment-brand-icon:is(.fa-edge, .fa-firefox-browser)::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: var(--browser-logo) center / contain no-repeat;
+}
+
+.comment-brand-icon.fa-chrome::before {
+  background: radial-gradient(circle closest-side, #4285f4 0 46%, transparent 48%),
+    conic-gradient(from -30deg, #ea4335 0 120deg, #fbbc04 120deg 240deg, #34a853 240deg);
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .comment-brand-icon.fa-android { color: #3ddc84; }
+
+#vcomment.valine-theme-style .vtime {
+  grid-area: 2 / 2;
+  margin: 0;
+  line-height: 18px;
+  color: var(--efu-secondtext);
+  font-size: 12px;
+}
+
+#vcomment.valine-theme-style .vat {
+  grid-area: 1 / 3 / 3 / 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 32px;
+  font-size: 0;
+  margin-inline-start: 8px;
+  padding: 4px 9px;
+  color: var(--efu-fontcolor);
+  background: var(--efu-card-bg);
+  border: var(--comment-line);
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+#vcomment.valine-theme-style .vat::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  clip-path: path("M8 1C3.8 1 1 3.4 1 7c0 2.3 1.2 4.2 3.7 5.2l-.4 2.9 3.4-2.1H8c4.1 0 7-2.4 7-6s-2.9-6-7-6Z");
+}
+
+#vcomment.valine-theme-style .vat {
+  color: var(--comment-accent);
+}
+
+[data-theme="dark"] #vcomment.valine-theme-style .vat {
+  color: var(--efu-lighttext);
+}
+
+#vcomment.valine-theme-style .vat[data-count]:not([data-count=""])::after {
+  content: attr(data-count);
+  margin-inline-start: 4px;
+  font-size: 12px;
+}
+
+#vcomment.valine-theme-style .comment-first {
+  padding: 1px 7px;
+  color: var(--efu-blue);
+  background: color-mix(in srgb, var(--efu-blue) 10%, var(--efu-card-bg));
+  border: 1px solid color-mix(in srgb, var(--efu-blue) 38%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+#vcomment.valine-theme-style .vat:hover,
+#vcomment.valine-theme-style .vbtn:hover {
+  color: var(--efu-white);
+  background: var(--efu-theme);
+}
+
+#vcomment.valine-theme-style .vcard :is(.vcontent, .vreply-wrapper, .vquote) {
+  grid-column: 1 / -1;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
 #vcomment.valine-theme-style .vcontent {
+  margin: 16px 0 0;
+  padding: 0;
   color: var(--efu-fontcolor);
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-#vcomment.valine-theme-style .vquote {
-  border-left: 2px solid var(--efu-card-border);
-  padding-left: clamp(.4rem, 1vw, .85rem);
+#vcomment.valine-theme-style .vcontent > :first-child { margin-top: 0; }
+#vcomment.valine-theme-style .vcontent > :last-child { margin-bottom: 0; }
+
+#vcomment.valine-theme-style .comment-thread[data-replies-folded] > .vcard ~ .vcard {
+  display: none;
 }
 
-#vcomment.valine-theme-style .vcard :is(.vnick, .vat) {
+#post-comment .comment-thread-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 40px;
+  padding: 0 8px;
+  color: var(--efu-secondtext);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  background: transparent;
+  border: 0;
+  grid-column: 1 / -1;
+  cursor: pointer;
+}
+
+#post-comment .comment-thread-toggle::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+#post-comment .comment-thread-toggle[aria-expanded="true"]::before {
+  transform: rotate(135deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #post-comment .comment-thread-toggle::before {
+    transition: transform var(--efu-motion-fast);
+  }
+}
+
+#post-comment .comment-thread-toggle:hover,
+#post-comment .comment-thread-toggle:focus-visible {
+  color: var(--efu-fontcolor);
+  background: var(--efu-card-bg);
+}
+
+#vcomment.valine-theme-style .vquote.comment-thread {
+  margin: 16px 0 0 8px;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-inline-start: 1px dashed color-mix(in srgb, var(--efu-gray) 50%, transparent);
+}
+
+#vcomment.valine-theme-style .vquote > .vcard {
+  padding: 12px 0;
+  background: transparent;
+  border-top: 1px dashed color-mix(in srgb, var(--efu-theme) 14%, transparent);
+  border-radius: 12px;
+}
+
+#vcomment.valine-theme-style .vquote > .vcard + .vcard {
+  margin-top: 12px;
+}
+
+#vcomment.valine-theme-style .comment-reply-to {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  line-height: 1.4;
+  color: var(--efu-secondtext);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#vcomment.valine-theme-style .comment-reply-to a {
+  color: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+#vcomment.valine-theme-style .comment-reply-to a:is(:hover, :focus-visible) {
+  color: var(--efu-lighttext);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#vcomment.valine-theme-style .comment-reply-to ~ .vcontent {
+  margin-top: 6px;
+}
+
+#vcomment.valine-theme-style .vquote .vnick {
+  line-height: 1;
+}
+
+#vcomment.valine-theme-style .vquote .vat {
+  box-sizing: border-box;
+  width: 34px;
+  height: 32px;
+  min-width: 0;
+  padding: 0 8px;
+  color: #4a4a8a;
+  background: var(--efu-card-bg);
+  cursor: pointer;
+}
+
+[data-theme="dark"] #vcomment.valine-theme-style .vquote .vat {
   color: var(--efu-lighttext);
 }
 
-@media (max-width: 600px) {
+#vcomment.valine-theme-style .vquote .vat::before {
+  /* A rounded bubble with its tail below the right half of the body. */
+  clip-path: path("M6.7 2h2.6a5.3 5.3 0 0 1 0 10.6V15c-3.6-1.3-8-4.2-8-7.7A5.3 5.3 0 0 1 6.7 2Z");
+}
+
+#vcomment.valine-theme-style .vquote .vat:active {
+  background: var(--efu-secondbg);
+}
+
+#vcomment.valine-theme-style .vquote .vcontent p {
+  color: inherit;
+  line-height: inherit;
+}
+
+#vcomment.valine-theme-style .vquote .comment-devices {
+  margin-top: 8px;
+}
+
+#vcomment.valine-theme-style .vquote .vimg {
+  width: 26px;
+  height: 26px;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper > .vwrap {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--efu-card-bg);
+  border: var(--comment-line);
+  border-radius: 16px;
+  box-shadow: var(--comment-shadow);
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .veditor {
+  padding: 10px;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .vwrap > .vrow {
+  grid-column: 1;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  container-type: inline-size;
+  scrollbar-width: none;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .vwrap > .vrow > * {
+  flex: none;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .vsubmit {
+  width: min(200px, 100cqi);
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .vrow button:focus-visible {
+  outline-offset: -2px;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .cancel-reply {
+  grid-column: 2;
+  align-self: center;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--efu-fontcolor) 18%, var(--efu-card-bg));
+  border-radius: 999px;
+  background: var(--efu-secondbg);
+  color: var(--efu-secondtext);
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#vcomment.valine-theme-style .vreply-wrapper .cancel-reply:hover {
+  color: var(--efu-fontcolor);
+  border-color: var(--efu-border-strong);
+}
+
+#vcomment.valine-theme-style .vempty {
+  margin-top: 20px;
+  padding: 22px 12px;
+  color: var(--efu-secondtext);
+  border: 1px dashed var(--efu-card-border);
+  border-radius: 12px;
+}
+
+#vcomment.valine-theme-style .vquote .vcard:has(.comment-reply-to) > .vimg,
+#vcomment.valine-theme-style .vquote .vcard:has(.comment-reply-to) > .vh > .vmeta > .vat {
+  grid-row: 1;
+}
+
+#vcomment.valine-theme-style .comment-reply-to .vtime {
+  font: inherit;
+  color: inherit;
+}
+
+#vcomment.valine-theme-style .comment-footer {
+  container: comment-footer / inline-size;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 16px;
+  color: var(--efu-secondtext);
+  font-size: 14px;
+}
+
+#vcomment.valine-theme-style .comment-footer .vcount {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+#vcomment.valine-theme-style .comment-sort:not([hidden]) {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+
+#vcomment.valine-theme-style .comment-sort :is(button, select) {
+  padding: 3px 9px;
+  border: var(--comment-line);
+  border-radius: 999px;
+  color: inherit;
+  background: var(--efu-card-bg);
+  font: inherit;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+#vcomment.valine-theme-style .comment-sort button[aria-pressed="true"] {
+  color: var(--efu-fontcolor);
+  background: var(--efu-secondbg);
+  font-weight: 600;
+}
+
+#vcomment.valine-theme-style .comment-footer .vpower {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#vcomment.valine-theme-style .comment-sort select { display: none; }
+
+@container comment-footer (max-width: 390px) {
+  #vcomment.valine-theme-style .comment-sort :is(span, button) { display: none; }
+  #vcomment.valine-theme-style .comment-sort select {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+}
+
+#vcomment.valine-theme-style .vpower br { display: none; }
+#vcomment.valine-theme-style .vpower a { font-size: 12px; }
+
+@media (max-width: 768px) {
   #vcomment.valine-theme-style .vheader input {
-    flex-basis: 100%;
+    flex-basis: calc(50% - 8px);
+  }
+
+  #vcomment.valine-theme-style .vquote > .vcard {
+    padding-bottom: 0;
+  }
+
+  #post-comment .comment-thread-toggle {
+    min-height: 44px;
   }
 }

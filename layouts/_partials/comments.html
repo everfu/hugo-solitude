@@ -2,16 +2,16 @@
 {{ $enabled := and $cfg.comment.use (ne .Params.comment false) }}
 {{ if $enabled }}
   <section id="post-comment" aria-labelledby="comment-title">
-    <h2 class="comment-head" id="comment-title"><i class="solitude fas fa-comments" aria-hidden="true"></i>{{ i18n "comments" }}</h2>
+    <h2 class="comment-head" id="comment-title"><i class="solitude fas fa-comment" aria-hidden="true"></i>{{ i18n "comments" }}</h2>
     <div class="comment-wrap">
       {{ range split $cfg.comment.use "," }}
         {{ $name := lower (strings.TrimSpace .) }}
         {{ if eq $name "giscus" }}
-          <div class="comment-item giscus-comment"><script data-pjax src="https://giscus.app/client.js" data-repo="{{ $cfg.giscus.repo }}" data-repo-id="{{ $cfg.giscus.repo_id }}" data-category-id="{{ $cfg.giscus.category_id }}" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="{{ $cfg.giscus.theme.light | default "light" }}" data-lang="{{ site.Language.Lang }}" crossorigin="anonymous" async></script></div>
-        {{ else if eq $name "twikoo" }}<div class="comment-item" id="twikoo"></div>
-        {{ else if eq $name "waline" }}<div class="comment-item" id="waline-wrap"></div>
+          <div class="comment-item comment-theme giscus-comment"><script data-pjax src="https://giscus.app/client.js" data-repo="{{ $cfg.giscus.repo }}" data-repo-id="{{ $cfg.giscus.repo_id }}" data-category-id="{{ $cfg.giscus.category_id }}" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="{{ $cfg.giscus.theme.light | default "light" }}" data-lang="{{ site.Language.Lang }}" crossorigin="anonymous" async></script></div>
+        {{ else if eq $name "twikoo" }}<div class="comment-item{{ if $cfg.twikoo.style }} comment-theme{{ end }}"><div id="twikoo"></div></div>
+        {{ else if eq $name "waline" }}<div class="comment-item comment-theme" id="waline-wrap"></div>
         {{ else if eq $name "valine" }}<div class="comment-item vcomment{{ if $cfg.valine.style }} valine-theme-style{{ end }}" id="vcomment"></div>
-        {{ else if eq $name "artalk" }}<div class="comment-item" id="artalk-wrap"></div>
+        {{ else if eq $name "artalk" }}<div class="comment-item comment-theme" id="artalk-wrap"></div>
         {{ end }}
       {{ end }}
     </div>

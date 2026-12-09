@@ -90,6 +90,22 @@ commentsLoading: {other: Cargando comentarios…}
 recentComments: {other: Comentarios recientes}
 commentsEmpty: {other: Aún no hay comentarios}
 commentsError: {other: No se pudieron cargar los comentarios.}
+commentCancel: {other: "Cancelar"}
+commentPostAs: {other: "Comentar como ${name}"}
+commentVisitor: {other: "visitante"}
+commentGuest: {other: "Anónimo"}
+commentMention: {other: "Mencionar a un comentarista"}
+commentSort: {other: "Orden"}
+commentByTime: {other: "Recientes"}
+commentByReplies: {other: "Más respuestas"}
+commentFirst: {other: "Primer comentario"}
+commentRootCount: {other: "${count} comentarios principales"}
+commentMoreReplies: {other: "Ver más (${count})"}
+commentCollapseReplies: {other: "Ver menos respuestas"}
+commentReplyTo: {other: "En respuesta a"}
+commentSubmit: {other: Publicar comentario}
+commentProfile: {other: Datos del comentario}
+commentPlaceholder: {other: Escribe un comentario…}
 commentImage: {other: Imagen}
 commentLink: {other: Enlace}
 commentCode: {other: Código}

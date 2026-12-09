@@ -90,6 +90,22 @@ commentsLoading: {other: 正在載入評論…}
 recentComments: {other: 最近評論}
 commentsEmpty: {other: 暫無評論}
 commentsError: {other: 評論載入失敗，請稍後再試。}
+commentCancel: {other: "取消"}
+commentPostAs: {other: "以${name}身分發表評論"}
+commentVisitor: {other: "訪客"}
+commentGuest: {other: "匿名"}
+commentMention: {other: "提及評論者"}
+commentSort: {other: "排序"}
+commentByTime: {other: "時間"}
+commentByReplies: {other: "回覆數"}
+commentFirst: {other: "首評"}
+commentRootCount: {other: "${count} 則一級評論"}
+commentMoreReplies: {other: "展開其餘 ${count} 則回覆"}
+commentCollapseReplies: {other: "收起回覆"}
+commentReplyTo: {other: "回覆"}
+commentSubmit: {other: 發表評論}
+commentProfile: {other: 評論資料}
+commentPlaceholder: {other: 寫下你的評論…}
 commentImage: {other: 圖片}
 commentLink: {other: 連結}
 commentCode: {other: 程式碼}
