@@ -51,7 +51,7 @@ params:
       name:
         class: text
         custom: Solitude
-      icon: /img/solitude/icon-180.png
+      icon: /img/solitude/logo-tile.svg
     nav:
       group: {}
       right:
@@ -276,8 +276,13 @@ params:
       copytex: true
     pwa:
       enable: false
+      service_worker: true
       manifest: /manifest.json
-      theme_color: "#425aef"
+      theme_color: "#333653"
+      background_color: "#f6f2e8"
+      icon_192: /img/solitude/icon-192.png
+      icon_512: /img/solitude/icon-512.png
+      maskable_icon: /img/solitude/icon-512-maskable.png
       mask_icon: /img/solitude/mask.svg
       apple_touch_icon: /img/solitude/icon-180.png
       favicon_32_32: /img/solitude/icon-32.png

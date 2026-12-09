@@ -82,8 +82,11 @@ params:
   solitude:
     site:
       name:
-        class: img
-        custom: /img/solitude/logo-horizontal.svg
+        class: text
+        custom: Solitude
+    pwa:
+      enable: true
+      service_worker: true
     nav:
       group:
         项目:

@@ -20,7 +20,6 @@
 <meta name="description" content="{{ $description | plainify }}">
 <meta name="generator" content="Hugo {{ hugo.Version }}">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }} | {{ site.Title }}{{ end }}</title>
-<link rel="icon" href="{{ $cfg.site.icon | relURL }}">
 {{ partial "pwa.html" . }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}

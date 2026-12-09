@@ -33,6 +33,20 @@ outputs:
 
 运行 `hugo server` 预览，运行 `hugo --minify` 构建。
 
+## 主屏图标与离线提示
+
+演示站已开启 PWA。其他站点可以在 `hugo.yaml` 中启用：
+
+```yaml
+params:
+  solitude:
+    pwa:
+      enable: true
+      service_worker: true
+```
+
+主题会生成安装清单并提供圆角 favicon、Apple 主屏图标和 Android 自适应图标。通过 HTTPS 或 localhost 访问时，Service Worker 会缓存带内容指纹的本地脚本和样式，断网打开页面时显示重试入口。将 `service_worker` 设为 `false` 可保留安装清单并在下次联网打开时注销主题的 Worker。自定义图标路径和颜色见 [主题配置](hugo.yaml)。
+
 ## 本地预览示例站
 
 ```sh
