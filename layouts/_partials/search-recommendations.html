@@ -1,0 +1,33 @@
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $ranked := sort (where $posts "Params.views" "gt" 0) "Params.views" "desc" }}
+{{ $heading := "popularPosts" }}
+{{ if not $ranked }}
+  {{ $ranked = where $posts "Params.recommend" true }}
+  {{ $heading = "featuredPosts" }}
+{{ end }}
+{{ if not $ranked }}
+  {{ $ranked = $posts.ByDate.Reverse }}
+  {{ $heading = "recentPosts" }}
+{{ end }}
+{{ $more := site.GetPage "/archives" | default (site.GetPage "/posts") }}
+{{ $defaults := site.Params.solitude.post.default.cover }}
+{{ range slice (dict "title" "randomPicks" "posts" (shuffle $posts)) (dict "title" $heading "posts" $ranked) }}
+  {{ if .posts }}
+    <section class="search-recommendations">
+      <header>
+        <h2>{{ i18n .title }}</h2>
+        {{ with $more }}<a href="{{ .RelPermalink }}">{{ i18n "more" }} ↗</a>{{ end }}
+      </header>
+      <div class="search-card-grid">
+        {{ range $index, $post := first 6 .posts }}
+          {{ $cover := .Params.cover }}
+          {{ if and (not $cover) $defaults }}{{ $cover = index $defaults (mod $index (len $defaults)) }}{{ end }}
+          <a class="search-card" href="{{ .RelPermalink }}">
+            {{ with $cover }}<img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">{{ end }}
+            <span>{{ .Title }}</span>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

@@ -99,6 +99,10 @@ commentParticipants: {other: "评论参与者：${names}"}
 commentMoreParticipants: {other: "还有 ${count} 位参与者"}
 pageViews: {other: 阅读量}
 search: {other: 搜索}
+randomPicks: {other: 随机推荐}
+popularPosts: {other: 热门文章}
+featuredPosts: {other: 精选文章}
+closeSearch: {other: 关闭搜索}
 searchPlaceholder: {other: 输入关键词快速查找}
 searchEmpty: {other: "找不到你查询的内容：${query}"}
 searchHit: {other: "找到 ${hits} 条结果，用时 ${time} 毫秒"}

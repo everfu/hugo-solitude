@@ -99,6 +99,10 @@ commentParticipants: {other: "Participantes en los comentarios: ${names}"}
 commentMoreParticipants: {other: "${count} participantes más"}
 pageViews: {other: Visitas}
 search: {other: Buscar}
+randomPicks: {other: Selección aleatoria}
+popularPosts: {other: Artículos populares}
+featuredPosts: {other: Artículos destacados}
+closeSearch: {other: Cerrar búsqueda}
 searchPlaceholder: {other: Buscar artículos}
 searchEmpty: {other: "No hay resultados para ${query}"}
 searchHit: {other: "${hits} resultados en ${time} ms"}

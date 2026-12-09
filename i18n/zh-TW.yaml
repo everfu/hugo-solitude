@@ -99,6 +99,10 @@ commentParticipants: {other: "評論參與者：${names}"}
 commentMoreParticipants: {other: "還有 ${count} 位參與者"}
 pageViews: {other: 閱讀量}
 search: {other: 搜尋}
+randomPicks: {other: 隨機推薦}
+popularPosts: {other: 熱門文章}
+featuredPosts: {other: 精選文章}
+closeSearch: {other: 關閉搜尋}
 searchPlaceholder: {other: 輸入關鍵字快速尋找}
 searchEmpty: {other: "找不到你查詢的內容：${query}"}
 searchHit: {other: "找到 ${hits} 筆結果，用時 ${time} 毫秒"}

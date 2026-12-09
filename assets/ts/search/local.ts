@@ -114,6 +114,11 @@ class LocalSearch {
 
     bindEvents() {
         this.bindOnce(this.elements.searchInput, 'input', this.handleSearchInputDebounced);
+        this.bindOnce(this.elements.searchInput?.form, 'submit', event => {
+            event.preventDefault();
+            this.handleSearchInput(this.elements.searchInput.value.trim());
+            this.elements.searchInput.focus();
+        });
         this.bindOnce(this.elements.searchButton, 'click', () => this.openSearch());
         this.bindOnce(this.elements.closeButton, 'click', () => this.closeSearch());
         this.bindOnce(this.elements.searchMask, 'click', () => this.closeSearch());

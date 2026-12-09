@@ -99,6 +99,10 @@ commentParticipants: {other: "Comment participants: ${names}"}
 commentMoreParticipants: {other: "${count} more participants"}
 pageViews: {other: Views}
 search: {other: Search}
+randomPicks: {other: Random picks}
+popularPosts: {other: Popular posts}
+featuredPosts: {other: Featured posts}
+closeSearch: {other: Close search}
 searchPlaceholder: {other: Search posts}
 searchEmpty: {other: "No result for ${query}"}
 searchHit: {other: "Found ${hits} results in ${time} ms"}
