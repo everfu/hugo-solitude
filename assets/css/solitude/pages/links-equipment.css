@@ -983,9 +983,53 @@ div#banners .bannerText {
 }
 
 @media screen and (max-width: 768px) {
+  .flink#banners {
+    --banner-inset: clamp(18px, 5vw, 28px);
+    --avatar-size: clamp(52px, 15vw, 66px);
+    --avatar-gap: 12px;
+    gap: 18px;
+    padding-block: var(--banner-inset);
+  }
+
+  .flink .banners-title {
+    position: static;
+    gap: 6px;
+    padding-inline: var(--banner-inset);
+    overflow-wrap: anywhere;
+  }
+
+  .flink .banners-title-small {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .flink .banners-title-big {
+    margin: 0;
+    font-size: clamp(24px, 6.6vw, 30px);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .flink .tags-group-all.nowrapMove {
+    padding-bottom: 0;
+  }
+
+  .flink .tags-group-all.nowrapMove .tags-group-wrapper {
+    margin-top: 0;
+  }
+
+  .flink .tags-group-icon-pair {
+    margin-left: var(--avatar-gap);
+  }
+
   .flink .tags-group-icon {
-    width: 70px;
-    height: 70px;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+  }
+
+  .flink .tags-group-icon:nth-child(even) {
+    margin-top: var(--avatar-gap);
+    transform: translateX(calc((var(--avatar-size) + var(--avatar-gap)) / -2));
   }
 }
 
