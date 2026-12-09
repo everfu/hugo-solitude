@@ -1007,3 +1007,13 @@
   box-shadow: var(--efu-shadow-border);
   background: var(--efu-card-bg);
 }
+
+@media screen and (max-width: 768px) {
+  .post #page-header.post-bg + #content-inner {
+    margin-top: calc(0px - var(--radius));
+  }
+
+  .post #page-header.post-bg + .layout > #post {
+    animation: none;
+  }
+}

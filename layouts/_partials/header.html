@@ -33,14 +33,16 @@
     </div>
   </nav>
   {{ if and $isPost $cover (not .Params.not_cover) }}
-    <div class="post-cover-aside">
-      <a class="post-cover-aside-link fancybox" href="{{ $cover | relURL }}">
-        <picture>
-          {{ with .Params.cover_mobile }}<source media="(max-width: 768px)" srcset="{{ . | relURL }}">{{ end }}
-          <img id="post-cover" class="post-cover-aside-img nolazyload" src="{{ $cover | relURL }}" alt="{{ .Title }}">
-        </picture>
-      </a>
+    <div class="post-hero">
+      <div class="post-cover-aside">
+        <a class="post-cover-aside-link fancybox" href="{{ $cover | relURL }}">
+          <picture>
+            {{ with .Params.cover_mobile }}<source media="(max-width: 768px)" srcset="{{ . | relURL }}">{{ end }}
+            <img id="post-cover" class="post-cover-aside-img nolazyload" src="{{ $cover | relURL }}" alt="{{ .Title }}">
+          </picture>
+        </a>
+      </div>
+      {{ partial "post-meta.html" . }}
     </div>
-    {{ partial "post-meta.html" . }}
   {{ end }}
 </header>

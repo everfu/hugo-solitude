@@ -1,25 +1,5 @@
 /* Legacy highlight markup compatibility. */
 /* Syntax highlighting, search, comments, music dock, and third-party overrides. */
-.post-radius-bottom {
-  border-radius: var(--radius) var(--radius) 0 0;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 10px;
-  background: var(--efu-background);
-  z-index: 2;
-  pointer-events: none;
-}
-
-@media screen and (max-width: 768px) {
-  .post #page-header.post-bg .post-radius-bottom {
-    z-index: 12;
-    height: 12px;
-    background: var(--efu-card-bg);
-  }
-}
-
 figure.highlight .highlight-tools .copy-button {
   right: 1.7rem;
 }

@@ -691,18 +691,54 @@
   transition: 0.3s;
 }
 
+.post-hero {
+  display: contents;
+}
+
+@media screen and (min-width: 769px) {
+  .post #page-header.post-bg::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 10px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--efu-background);
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .post #page-header.post-bg {
-    z-index: 1;
     height: 30rem;
-    margin-bottom: -12px;
-    background-color: var(--efu-main) !important;
-    transition: 0s;
+    background-color: var(--efu-main);
+    transition: none;
   }
+
+  /* Group the cover layers while keeping the fixed navigation above the article. */
+  .post-hero {
+    display: block;
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
   .post #page-header.post-bg::before {
+    content: none;
+  }
+
+  .post-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     z-index: 1;
-    height: 100%;
+    pointer-events: none;
     background: linear-gradient(to bottom, rgba(0,0,0,0.16), transparent 45%, var(--efu-main) 100%);
+  }
+
+  .post .post-hero #post-info {
+    animation: none;
   }
 }
 
