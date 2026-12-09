@@ -246,27 +246,25 @@ class LocalSearch {
         const keywords = query.toLowerCase().split(/\s+/).filter(Boolean);
         if (!keywords.length) return [];
 
-        return this.store.filter(item => {
-            const titleLower = item.title.toLowerCase();
-            const contentLower = item.content.toLowerCase();
-            return keywords.every(keyword =>
-                titleLower.includes(keyword) || contentLower.includes(keyword)
-            );
-        }).sort((a, b) =>
-            this.calculateRelevanceScore(b, keywords) - this.calculateRelevanceScore(a, keywords)
-        );
+        const matches = [];
+        for (const item of this.store) {
+            const score = this.calculateRelevanceScore(item, keywords);
+            if (score > 0) matches.push({ item, score });
+        }
+        return matches.sort((a, b) => b.score - a.score).map(match => match.item);
     }
 
     calculateRelevanceScore(item, keywords) {
-        const titleLower = item.title.toLowerCase();
-        const contentLower = item.content.toLowerCase();
-
-        return keywords.reduce((score, keyword) => {
-            if (titleLower === keyword) return score + 10;
-            if (titleLower.includes(keyword)) return score + 5;
-            if (contentLower.includes(keyword)) return score + 1;
-            return score;
-        }, 0);
+        const title = item.title.toLowerCase();
+        const content = item.content.toLowerCase();
+        let score = 0;
+        for (const keyword of keywords) {
+            if (title === keyword) score += 10;
+            else if (title.includes(keyword)) score += 5;
+            else if (content.includes(keyword)) score += 1;
+            else return 0;
+        }
+        return score;
     }
 
     renderResults(results, page, searchTime = this.lastSearchTime) {
@@ -299,7 +297,7 @@ class LocalSearch {
         const link = document.createElement('a');
         link.className = 'search-result-title';
         link.href = result.link;
-        link.innerHTML = this.highlightKeywords(result.title, this.currentQuery);
+        link.append(this.highlightKeywords(result.title, this.currentQuery));
         link.addEventListener('click', () => this.closeSearch());
 
         resultItem.appendChild(link);
@@ -307,12 +305,24 @@ class LocalSearch {
     }
 
     highlightKeywords(text, query) {
-        if (!query) return text;
+        const keywords = query.split(/\s+/).filter(Boolean);
+        if (!keywords.length) return text;
 
-        return query.split(/\s+/).filter(Boolean).reduce((highlightedText, keyword) => {
-            const regex = new RegExp(`(${this.escapeRegExp(keyword)})`, 'gi');
-            return highlightedText.replace(regex, '<em>$1</em>');
-        }, text);
+        // Prefer the longest match when multiple keywords start at the same position.
+        const alternatives = keywords.sort((a, b) => b.length - a.length)
+            .map(keyword => this.escapeRegExp(keyword));
+        const pattern = new RegExp(`(${alternatives.join('|')})`, 'gi');
+        const fragment = document.createDocumentFragment();
+        text.split(pattern).forEach((part, index) => {
+            if (index % 2 === 0) {
+                fragment.append(part);
+            } else {
+                const emphasis = document.createElement('em');
+                emphasis.textContent = part;
+                fragment.append(emphasis);
+            }
+        });
+        return fragment;
     }
 
     escapeRegExp(string) {
