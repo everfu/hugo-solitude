@@ -3,7 +3,8 @@
   const runtimeKey = '__solitudeShortcodeRuntime';
   const owner = document.currentScript || document.querySelector('script[data-solitude-tag-runtime]');
   const initialConfig = {
-    chartjs: owner?.dataset.chartjs || 'https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js',
+    mermaid: owner?.dataset.mermaid,
+    chartjs: owner?.dataset.chartjs,
     abcjs: owner?.dataset.abcjs || 'https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js'
   };
   const existing = window[runtimeKey];
@@ -60,7 +61,7 @@
 
   const renderCharts = async () => {
     const containers = [...document.querySelectorAll('.chartjs-container')];
-    if (!containers.length) return;
+    if (!containers.length || !config.chartjs) return;
     try {
       if (typeof window.Chart !== 'function') await loadScript(config.chartjs);
       const dark = document.documentElement.dataset.theme === 'dark';
@@ -130,8 +131,9 @@
 
   const renderMermaid = async (force = false) => {
     const diagrams = [...document.querySelectorAll(force ? '.mermaid' : '.mermaid:not([data-processed="true"])')];
-    if (!diagrams.length || !window.mermaid) return;
+    if (!diagrams.length || !config.mermaid) return;
     try {
+      if (!window.mermaid) await loadScript(config.mermaid);
       const dark = document.documentElement.dataset.theme === 'dark';
       diagrams.forEach(diagram => {
         if (!diagram.dataset.mermaidSource) diagram.dataset.mermaidSource = diagram.textContent || '';

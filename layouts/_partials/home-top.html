@@ -14,7 +14,7 @@
           {{ range $index, $item := first 5 $items }}
             {{ $cover := $item.cover | default (index $cfg.post.default.cover 0) }}
             <a class="home-center-banner-item has-banner-cover{{ if eq $index 0 }} active{{ end }}" href="{{ $item.url | relURL }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}" aria-hidden="{{ ne $index 0 }}" data-index="{{ $index }}" aria-label="{{ $item.title }}" data-color="{{ $item.color }}">
-              <div class="home-center-cover"><img class="home-center-cover-img nolazyload" src="{{ $cover | relURL }}" alt="" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" data-solitude-fallback="{{ index $cfg.post.default.cover 0 | relURL }}"></div>
+              <div class="home-center-cover"><img class="home-center-cover-img nolazyload" src="{{ $cover | relURL }}" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ end }} loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" data-solitude-fallback="{{ index $cfg.post.default.cover 0 | relURL }}"></div>
               <div class="home-center-mask"></div>
               <div class="home-center-title">
                 <span class="home-center-title-link">{{ $item.title }}</span>

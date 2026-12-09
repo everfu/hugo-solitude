@@ -52,7 +52,7 @@ sections:
       title: 主人公
       type: ENFJ-A
       color: "#56ad83"
-      image: /img/demo/about/personality-enfj-v2.png
+      image: /img/demo/about/personality-enfj-v2.webp
       image_alt: 男性主人公人格的低多边形持剑人物插画
       link: { text: 了解主人公高级性格档案, url: "https://www.16personalities.com/enfj-personality", external: true }
     photo:

@@ -39,19 +39,26 @@ class LocalSearch {
         };
     }
 
-    async init() {
+    init() {
         this.bindEvents();
         this.bindKeyboardShortcuts();
         this.bindPjaxEvents();
         this.syncSearchState();
         Solitude.openSearch = () => this.openSearch();
 
-        try {
-            await this.loadSearchData();
-            const query = this.elements.searchInput?.value.trim();
-            if (query) this.handleSearchInput(query);
-        } catch (error) {
-            console.error('Search initialization failed:', error);
+        if (Solitude.config.localsearch.preload) this.ensureSearchData();
+    }
+
+    ensureSearchData() {
+        if (!this.searchRequest) {
+            this.searchRequest = this.loadSearchData().then(() => {
+                const query = this.elements.searchInput?.value.trim();
+                if (query) this.handleSearchInput(query);
+            }).catch(error => {
+                this.searchRequest = null;
+                console.error('Search index load failed:', error);
+                if (this.isSearchOpen()) this.showErrorMessage('Search failed, please try again');
+            });
         }
     }
 
@@ -166,6 +173,7 @@ class LocalSearch {
     openSearch() {
         if (!this.elements.searchMask || !this.elements.searchDialog) return;
 
+        this.ensureSearchData();
         Solitude.animateIn(this.elements.searchMask, 'to_show 0.5s');
         this.elements.searchDialog.style.display = 'flex';
         document.documentElement.classList.add('search-open');

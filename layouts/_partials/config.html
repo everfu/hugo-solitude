@@ -32,7 +32,7 @@
 {{ $computed := dict
   "root" ("/" | relLangURL)
   "runtime" (cond $cfg.aside.siteinfo.runtimeenable $cfg.aside.siteinfo.runtime false)
-  "localsearch" (dict "preload" $cfg.search.local.preload "path" ($cfg.search.local.CDN | default "/search.xml"))
+  "localsearch" (dict "preload" $cfg.search.local.preload "path" ($cfg.search.local.CDN | default "/search.xml" | strings.TrimPrefix "/" | relURL))
   "algolia" $cfg.search.algolia
   "random_posts" $random
   "randomlink" $cfg.footer.randomlink

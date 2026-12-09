@@ -290,5 +290,5 @@ params:
       enable: true
       type: local
       local:
-        preload: true
+        preload: false
         CDN: /search.xml
