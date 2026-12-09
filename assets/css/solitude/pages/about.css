@@ -512,66 +512,127 @@
 #about-page .about-story-content strong { color: #e8b84a; }
 
 @media (max-width: 768px) {
-  #content-inner:has(#about-page) { padding-right: 0; padding-left: 0; }
-  #page:has(#about-page) { margin-top: 20px; padding: 0 20px; }
-  #about-page { width: 100%; max-width: 350px; }
-  #about-page .about-page-title { margin: 60px 0 64px; font-size: 40px; }
-  #about-page .about-row { flex-direction: column; }
-  #about-page .about-row > * { width: 100% !important; }
-  #about-page .author-content-item { padding: 20px; border-radius: 12px; }
-  #about-page .about-row--intro > :first-child { height: 200px; }
-  #about-page .about-row--intro > :last-child { height: 206px; }
-  #about-page .about-row--skills-career > :first-child { height: 450px; }
-  #about-page .about-row--skills-career > :last-child { height: 450px; }
-  #about-page .about-row--personality-photo > :first-child { height: 300px; }
-  #about-page .about-row--personality-photo > :last-child { height: 220px; }
-  #about-page .about-row--values > :first-child { height: 152px; }
-  #about-page .about-row--values > :last-child { height: 260px; }
-  #about-page .about-row--interests > * { height: 300px; }
-  #about-page .about-row--stats-profile > :first-child { height: 380px; }
-  #about-page .about-row--stats-profile > :nth-child(2) { height: 240px; }
-  #about-page .about-row--stats-profile > :nth-child(3) { height: 340px; }
-  #about-page .about-intro-card h2 { font-size: 36px; }
-  #about-page .about-pursuit-card h2 { font-size: 36px; }
-  #about-page .skills-style-group { margin: 0; }
-  #about-page .skills-list { overflow: auto; }
-  #about-page .skill-info { height: 46px; margin: 8px 8px 0 0; padding: 6px 10px 6px 6px; }
-  #about-page .skill-name { font-size: 14px; }
-  #about-page .careers { --career-track-inset: 36px; }
-  #about-page .careers-summary { gap: 8px; margin-top: 18px; font-size: 13px; line-height: 20px; }
-  #about-page .careers-summary li { gap: 9px; }
-  #about-page .careers-summary span { width: 13px; height: 13px; }
-  #about-page .career-timeline { right: -20px; bottom: -5px; left: -20px; height: 156px; }
-  #about-page .career-track-label { top: 8px; left: calc(var(--career-track-inset) + 6px); font-size: 16px; }
-  #about-page .career-timeline-axis { top: 61px; height: 3px; }
-  #about-page .career-track { top: 49px; height: 27px; }
-  #about-page .career-timeline-tick { top: 61px; width: 3px; height: 39px; }
-  #about-page .career-timeline-years { top: 108px; font-size: 16px; }
-  #about-page .personality-type { font-size: 36px; }
-  #about-page .personalities::before { right: -12%; bottom: -12px; width: 72%; height: 62%; }
-  #about-page .personalities > .personality-image { right: 0; bottom: 0; width: 100%; height: 72%; }
-  #about-page .personalities > .personality-image--avatar { right: 12px; bottom: 12px; width: 58%; height: 58%; }
-  #about-page .personalities > .personality-link { right: auto; bottom: 20px; left: 20px; max-width: 165px; padding: 5px 9px; color: #f5f5f7; background: rgba(25,26,30,.76); border-radius: 8px; }
-  #about-page .myphoto { padding: 0; }
-  #about-page .myphoto > .author-content-img { object-position: center; }
-  #about-page .myphoto > .myphoto-badge { right: 14px; bottom: 14px; width: 46px; height: 46px; }
-  #about-page .interest-card-content { padding: 0; }
-  #about-page .interest-card .author-content-item-title { max-width: 100%; font-size: 32px; }
-  #about-page .interest-card-footer { gap: .75rem; }
+  #content-inner:has(#about-page) { padding-inline: 0; }
+  #page:has(#about-page) { margin-top: 0; padding: 0 clamp(14px, 4vw, 28px); }
+
+  #about-page {
+    --about-pad: clamp(16px, 4.8vw, 26px);
+    overflow-wrap: anywhere;
+  }
+
+  #about-page .about-page-title {
+    margin: 24px 0 18px;
+    font-size: clamp(28px, 6vw, 36px);
+    text-align: start;
+  }
+
+  #about-page .author-page-content { gap: 16px; }
+  #about-page .about-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #about-page .about-row > .author-content-item { width: auto; height: auto; }
+  #about-page .author-content-item { padding: var(--about-pad); }
+  #about-page .author-content-item-tips { margin-bottom: 6px; line-height: 1.5; }
+  #about-page h2,
+  #about-page .author-content-item-title,
+  #about-page .about-story .author-content-item-title {
+    font-size: clamp(23px, 5.5vw, 30px);
+    line-height: 1.2;
+  }
+
+  #about-page .about-intro-card {
+    min-height: 164px;
+    background: linear-gradient(115deg, #5029ce, #345bcc 65%, #148398);
+  }
+
+  #about-page .about-intro-card::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: repeating-radial-gradient(ellipse at 110% 130%, transparent 0 20px, rgb(255 255 255 / .14) 21px 22px, transparent 23px 32px);
+    mask-image: linear-gradient(90deg, transparent 35%, black);
+  }
+
+  #about-page .about-intro-card h2 { font-size: clamp(32px, 8vw, 44px); }
+  #about-page .about-card-copy { font-size: 15px; }
+  #about-page .about-pursuit-card { gap: 4px; }
+  #about-page .about-pursuit-card h2 { flex-flow: row wrap; align-items: baseline; font-size: 20px; }
+  #about-page .about-word-mask { display: inline-grid; height: auto; margin-inline-start: .4em; }
+  #about-page [data-about-word] { position: relative; grid-area: 1 / 1; }
+
+  #about-page .about-card-flow { height: auto; }
+  #about-page .skills-style-group { height: auto; flex: none; }
+  #about-page .skills-marquee,
+  #about-page .skill-info--more { display: none; }
+  #about-page .skills-list {
+    position: static;
+    height: auto;
+    gap: 7px;
+    margin: 6px 0 0;
+    overflow: visible;
+    opacity: 1;
+    transition: none;
+  }
+  #about-page .skill-info { max-width: 100%; height: auto; margin: 0; padding: 4px 9px 4px 4px; }
+  #about-page .skill-icon { width: 23px; height: 23px; margin-right: 6px; font-size: 12px; }
+  #about-page .skill-icon img { width: 16px; height: 16px; }
+  #about-page .skill-name { font-size: 13px; line-height: 1.35; white-space: normal; }
+
+  #about-page .careers { --career-track-inset: 20px; }
+  #about-page .careers-summary { gap: 8px; margin-top: 4px; font-size: 14px; }
+  #about-page .careers-summary span { width: 9px; height: 9px; }
+  #about-page .career-timeline { position: relative; inset: auto; height: 86px; margin-top: 16px; }
+  #about-page .career-track-label { top: 0; left: 0; font-size: 13px; }
+  #about-page .career-timeline-axis { top: 38px; height: 2px; }
+  #about-page .career-track { top: 30px; height: 18px; }
+  #about-page .career-timeline-tick { top: 38px; width: 2px; height: 21px; }
+  #about-page .career-timeline-years { top: 66px; font-size: 14px; }
+
+  #about-page .personalities { min-height: 164px; }
+  #about-page .personalities:has(.personality-image) { padding-right: 43%; }
+  #about-page .personality-type { font-size: 28px; }
+  #about-page .personalities > .personality-image { right: 2%; bottom: -4%; width: 39%; height: 98%; }
+  #about-page .personalities > .personality-link {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
+    color: var(--efu-secondtext);
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #about-page .myphoto { padding: 0; aspect-ratio: 2 / 1; }
+  #about-page .myphoto > .myphoto-badge { right: 12px; bottom: 12px; width: 36px; height: 36px; }
+
+  #about-page .about-row--values { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+  #about-page .about-row--values > * { min-height: 124px; padding: 16px; }
+  #about-page .about-row--values h2 { font-size: clamp(18px, 4.5vw, 26px); }
+
+  #about-page .interest-card-content { min-height: 174px; height: auto; }
+  #about-page .interest-card .author-content-item-title { font-size: 28px; }
+  #about-page .interest-card-footer { flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+  #about-page .interest-subtitle { flex-basis: 9em; }
+  #about-page .interest-right-text,
+  #about-page .interest-subtitle { font-size: 14px; }
   #about-page .interest-card .about-card-button { min-height: 44px; }
-  #about-page .interest-right-text { font-size: 14px; }
-  #about-page .interest-heroes li { margin-left: -9px; }
-  #about-page .interest-heroes img,
-  #about-page .interest-mode-image { width: 36px; height: 36px; }
-  #about-page .interest-mode-image { flex-basis: 36px; }
-  #about-page .about-story { min-height: 0; height: auto; }
-  #about-page .about-story .author-content-item-title { font-size: 36px; }
-  #about-page .about-story-content { font-size: 16px; line-height: 32px; }
-  #about-page .about-map-visual--abstract { padding-bottom: 26px; }
-  #about-page .about-map-visual--abstract i { font-size: 52px; }
-  #about-page .about-profile-list { margin-top: 1rem; }
-  #about-page .about-profile-list div { padding: .58rem .65rem; }
-  #about-page .about-profile-list dd { font-size: .76rem; }
+  #about-page .interest-heroes { flex-wrap: wrap; }
+  #about-page .interest-heroes img { width: 32px; height: 32px; }
+
+  #about-page .about-map { min-height: 180px; }
+  #about-page .about-story { min-height: 0; }
+  #about-page .about-story-content { font-size: 16px; line-height: 1.85; }
+  #about-page .about-story-content p { margin: .8em 0; }
+  #about-page .about-story-content > :last-child { margin-bottom: 0; }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  #about-page .about-row--skills-career,
+  #about-page .about-row--personality-photo,
+  #about-page .about-row--interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #about-page .myphoto { aspect-ratio: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
