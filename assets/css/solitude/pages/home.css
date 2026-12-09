@@ -139,9 +139,8 @@
 .home-center-indicator {
   display: grid;
   place-items: center;
-  width: 28px;
   height: 28px;
-  padding: 0;
+  padding: 0 3px;
   border: 0;
   border-radius: 6px;
   background: transparent;
