@@ -31,6 +31,9 @@ menus:
     - name: 项目
       identifier: personal
       weight: 30
+    - name: 特色
+      identifier: features
+      weight: 40
     - name: 全部文章
       pageRef: /archives
       parent: library
@@ -73,6 +76,30 @@ menus:
       weight: 20
       params:
         icon: fas fa-user
+    - name: 即刻短文
+      pageRef: /brevity
+      parent: features
+      weight: 10
+      params:
+        icon: fas fa-feather
+    - name: 音乐馆
+      pageRef: /music
+      parent: features
+      weight: 20
+      params:
+        icon: fas fa-music
+    - name: 反馈与交流
+      pageRef: /message
+      parent: features
+      weight: 30
+      params:
+        icon: fas fa-envelope
+    - name: 最近评论
+      pageRef: /recentcomments
+      parent: features
+      weight: 40
+      params:
+        icon: fas fa-comments
 
 params:
   author:
