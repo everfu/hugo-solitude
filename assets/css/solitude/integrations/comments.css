@@ -182,6 +182,13 @@
   padding: 0;
 }
 
+#vcomment.valine-theme-style .vedit .status-bar {
+  order: 1;
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 #vcomment.valine-theme-style .status-bar:empty {
   display: none;
 }
@@ -208,6 +215,7 @@
   margin: 0;
   border-radius: 50%;
   color: var(--efu-fontcolor);
+  fill: currentColor;
 }
 
 #vcomment.valine-theme-style .vctrl .vicon:is(:hover, .actived) {
@@ -227,10 +235,6 @@
   padding-inline: 4px;
   border-radius: 999px;
   font-size: 12px;
-}
-
-#vcomment.valine-theme-style .comment-mention {
-  font: 700 20px/1 system-ui, sans-serif;
 }
 
 #vcomment.valine-theme-style .comment-mentions:not([hidden]) {

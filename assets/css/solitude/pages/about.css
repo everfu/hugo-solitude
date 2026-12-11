@@ -554,8 +554,8 @@
   #about-page .about-intro-card h2 { font-size: clamp(32px, 8vw, 44px); }
   #about-page .about-card-copy { font-size: 15px; }
   #about-page .about-pursuit-card { gap: 4px; }
-  #about-page .about-pursuit-card h2 { flex-flow: row wrap; align-items: baseline; font-size: 20px; }
-  #about-page .about-word-mask { display: inline-grid; height: auto; margin-inline-start: .4em; }
+  #about-page .about-pursuit-card h2 { flex-flow: row wrap; align-items: baseline; row-gap: 4px; font-size: 20px; }
+  #about-page .about-word-mask { display: grid; flex-basis: 100%; height: auto; }
   #about-page [data-about-word] { position: relative; grid-area: 1 / 1; }
 
   #about-page .about-card-flow { height: auto; }

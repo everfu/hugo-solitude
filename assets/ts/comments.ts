@@ -802,7 +802,7 @@ const styleValineComposer = (mount: HTMLElement) => {
   const mention = document.createElement("button");
   mention.type = "button";
   mention.className = "vicon comment-mention";
-  mention.textContent = "@";
+  mention.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v6a3 3 0 0 0 6 0v-2A10 10 0 1 0 18 20"/></svg>';
   mention.title = commentText("mention", "Mention a commenter");
   mention.setAttribute("aria-label", mention.title);
   const picker = document.createElement("div");
