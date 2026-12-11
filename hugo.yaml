@@ -290,7 +290,7 @@ params:
       bookmark_icon: /img/solitude/icon-180.png
     comment:
       use: ""
-      commentBarrage: false
+      commentBarrage: true # Set commentBarrage: false in page front matter to disable the floating card there.
       lazyload: false
       count: false
       sidebar: false
@@ -355,6 +355,7 @@ params:
         option: {}
     envelope:
       enable: false
+      scope: site # Valine message wall: site (all comment-enabled pages) or page (current page).
       line: 10
       speed: 20
       hover: true

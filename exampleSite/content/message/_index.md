@@ -3,8 +3,10 @@ title: 反馈与交流
 type: message
 aside: false
 comment: true
-description: 分享你对 Solitude Hugo 的问题、建议与使用体验
-banner: /images/banner/message.jpg
+commentBarrage: false
+banner: feedback-banner.webp
 ---
 
-欢迎交流 Solitude Hugo 的配置方法、迁移经验与主题使用体验。
+## 欢迎来信
+
+分享你的博客，或留下问题和建议。

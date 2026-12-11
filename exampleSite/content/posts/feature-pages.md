@@ -112,3 +112,17 @@ items:
 ```
 
 每条动态可以包含图片、位置、链接、音乐或视频。页面只读取配置允许的最近条数，因此数据文件可以持续追加而无需修改模板。
+
+## 弹幕页
+
+使用 Valine 时，设置 `type: message` 的页面可以播放评论弹幕。默认收录全站已开启评论页面的留言和回复，点击弹幕可跳到原评论。
+
+Valine 的右下角热评卡片默认开启。要在某一页关闭热评，在该页的 front matter 中写入 `commentBarrage: false`。演示站的弹幕页使用了这项设置，仍可播放全屏弹幕。要在全站关闭热评，将站点配置 `params.solitude.comment.commentBarrage` 设为 `false`。
+
+```yaml
+params:
+  solitude:
+    envelope:
+      enable: true
+      scope: site # 改为 page 时，只播放当前页的评论
+```

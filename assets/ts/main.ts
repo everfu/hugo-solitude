@@ -541,6 +541,16 @@ const initTooltip = () => {
   });
 };
 
+const commentBarrageKey = () => `commentBarrageSwitch:${location.pathname}`;
+
+const syncCommentBarrage = (card: HTMLElement, enabled: boolean) => {
+  card.hidden = !enabled;
+  document.getElementById("consoleCommentBarrage")?.classList.toggle("on", enabled);
+  if (Solitude.config.right_menu && Solitude.rightMenu?.menuItems.barrage) {
+    Solitude.rightMenu.barrage(!enabled);
+  }
+};
+
 const initObserver = () => {
   const commentElement = document.getElementById("post-comment");
   const paginationElement = document.getElementById("pagination");
@@ -955,20 +965,11 @@ const actions = {
     document.querySelector("#nav-music meting-js")?.aplayer?.skipForward();
   },
   switchCommentBarrage() {
-    const commentBarrageElement = document.querySelector(".comment-barrage");
-    const consoleCommentBarrage = document.querySelector(
-      "#consoleCommentBarrage"
-    );
-    if (!commentBarrageElement) return;
-
-    const isDisplayed =
-      window.getComputedStyle(commentBarrageElement).display === "flex";
-    commentBarrageElement.style.display = isDisplayed ? "none" : "flex";
-    consoleCommentBarrage?.classList.toggle("on", !isDisplayed);
-    Solitude.saveToLocal.set("commentBarrageSwitch", !isDisplayed, 0.2);
-    if (Solitude.rightMenu?.menuItems.barrage) {
-      Solitude.rightMenu.barrage(isDisplayed);
-    }
+    const card = document.querySelector<HTMLElement>(".comment-barrage");
+    if (!card) return;
+    const enabled = card.hidden;
+    Solitude.saveToLocal.set(commentBarrageKey(), enabled, 0.2);
+    syncCommentBarrage(card, enabled);
   },
   switchHideAside() {
     const htmlClassList = document.documentElement.classList;
@@ -1771,6 +1772,15 @@ Solitude.refresh = async () => {
   document.body.setAttribute("data-type", page);
   document.body.setAttribute("data-right-menu", String(Boolean(Solitude.config.right_menu)));
   await loadFeatureModules();
+  const hotComments = document.querySelector<HTMLElement>(".comment-barrage");
+  // PJAX replaces the footer, but keeps the console and context menu.
+  document.querySelectorAll<HTMLElement>("#consoleCommentBarrage, #menu-commentBarrage")
+    .forEach(control => { control.hidden = !hotComments; });
+  if (hotComments) {
+    const legacyKey = page === "message" ? "commentBarrageSwitch:message" : "commentBarrageSwitch";
+    const saved = Solitude.saveToLocal.get(commentBarrageKey()) ?? Solitude.saveToLocal.get(legacyKey);
+    syncCommentBarrage(hotComments, saved ?? true);
+  }
   Solitude.changeTimeFormat(document.querySelectorAll(timeSelector));
   runtime && Solitude.addRuntime();
   [

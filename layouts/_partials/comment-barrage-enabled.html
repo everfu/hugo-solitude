@@ -1,0 +1,2 @@
+{{- $cfg := site.Params.solitude.comment -}}
+{{- return (and (ne ($cfg.use | default "") "") (ne $cfg.commentBarrage false) (ne .Params.comment false) (ne .Params.commentBarrage false)) -}}

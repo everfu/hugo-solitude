@@ -226,10 +226,6 @@ document.addEventListener("contextmenu", (ele) => {
         rm.copyText(selectTextNow);
     });
 
-    if (Solitude.saveToLocal.get("commentBarrageSwitch") !== null) {
-        rm.menuItems.barrage && rm.barrage(!Solitude.saveToLocal.get("commentBarrageSwitch"));
-    }
-
     addEventListener(rm.menuItems.paste, "click", () => rm.pasteText() && rm.hideRightMenu());
     addEventListener(rm.menuItems.comment, "click", () => rm.hideRightMenu() || Solitude.toTalk(selectTextNow));
     addEventListener(rm.menuItems.new, "click", () => window.open(rm.domhref) && rm.hideRightMenu());

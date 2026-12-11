@@ -250,6 +250,7 @@ params:
       page: /brevity/
     envelope:
       enable: true
+      scope: site # site 展示全站评论，page 只展示当前弹幕页的评论。
       line: 6
       speed: 20
       hover: true

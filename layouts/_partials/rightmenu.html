@@ -41,7 +41,7 @@
     {{ end }}
 
     <div class="rightMenu-group rightMenu-line rightMenuOther">
-      {{ if and $cfg.comment.use $cfg.comment.commentBarrage $cfg.right_menu.commentBarrage }}<button class="rightMenu-item" id="menu-commentBarrage" type="button" data-solitude-action="switchCommentBarrage" title="{{ i18n "rightMenuBarrageClose" }}" heotip="{{ i18n "rightMenuBarrageClose" }}"><i class="solitude fas fa-comment" aria-hidden="true"></i><span class="menu-commentBarrage-text">{{ i18n "rightMenuBarrageClose" }}</span></button>{{ end }}
+      {{ if and $cfg.comment.use (ne $cfg.comment.commentBarrage false) $cfg.right_menu.commentBarrage }}<button class="rightMenu-item" id="menu-commentBarrage"{{ if not (partial "comment-barrage-enabled.html" .) }} hidden{{ end }} type="button" data-solitude-action="switchCommentBarrage" title="{{ i18n "rightMenuBarrageClose" }}" heotip="{{ i18n "rightMenuBarrageClose" }}"><i class="solitude fas fa-comment" aria-hidden="true"></i><span class="menu-commentBarrage-text">{{ i18n "rightMenuBarrageClose" }}</span></button>{{ end }}
       <button class="rightMenu-item" id="menu-darkmode" type="button" data-solitude-action="switchDarkMode"><i class="solitude fas fa-circle-half-stroke" aria-hidden="true"></i><span class="menu-darkmode-text">{{ i18n "rightMenuDark" }}</span></button>
       {{ if $cfg.right_menu.translate }}<button class="rightMenu-item" id="menu-translate" type="button"><i class="solitude fas fa-language" aria-hidden="true"></i><span>{{ if eq $cfg.translate.defaultEncoding 1 }}{{ i18n "rightMenuToSimplified" }}{{ else }}{{ i18n "rightMenuToTraditional" }}{{ end }}</span></button>{{ end }}
     </div>

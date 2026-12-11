@@ -37,18 +37,33 @@
 }
 
 #barrage {
+  --barrage-edge: min(4vw, 40px);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  container-type: inline-size;
   width: 100%;
   height: calc(100% - 60px);
   position: fixed;
   left: 0;
   top: 60px;
   z-index: 1;
+  overflow: hidden;
   pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black var(--barrage-edge), black calc(100% - var(--barrage-edge)), transparent);
+}
+
+#barrage .barrage-line {
+  position: relative;
+  flex: 1 0 42px;
 }
 
 #barrage .default-style {
+  position: absolute;
+  left: 100%;
+  width: max-content;
+  max-width: min(390px, 82cqw);
+  min-width: min(130px, 82cqw);
+  animation: message-barrage-travel var(--barrage-duration) linear;
   pointer-events: all;
   cursor: pointer;
   font-size: 16px;
@@ -56,10 +71,28 @@
   overflow: hidden;
 }
 
+@keyframes message-barrage-travel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--barrage-travel));
+  }
+}
+
+#barrage[data-hover='true'] .default-style:hover,
+#barrage[data-hover='true'] .default-style:hover ~ .default-style,
+#barrage .default-style:focus-within,
+#barrage .default-style:focus-within ~ .default-style,
+#barrage[data-paused] .default-style,
+#barrage.hide .default-style {
+  animation-play-state: paused;
+}
+
 #barrage .default-style a {
-  background-color: rgba(0,0,0,0.5);
-  transition: 0.3s;
-  color: #eee;
+  background-color: rgba(20, 21, 25, 0.78);
+  transition: background-color 0.18s ease;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,10 +102,17 @@
 }
 
 #barrage .default-style a:hover {
-  background-color: rgba(0,0,0,0.7);
+  background-color: rgba(20, 21, 25, 0.94);
+}
+
+#barrage .default-style a:focus-visible {
+  outline: 2px solid var(--efu-main);
+  outline-offset: -2px;
+  border-radius: inherit;
 }
 
 #barrage .default-style img {
+  flex-shrink: 0;
   pointer-events: none;
   height: 30px;
   width: 30px;
@@ -90,9 +130,24 @@
   text-overflow: ellipsis;
 }
 
+#barrage .default-style strong {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  #barrage .default-style {
+    font-size: 14px;
+  }
+  #barrage .default-style img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 #barrage.hide {
   z-index: -1;
   opacity: 0;
+  visibility: hidden;
 }
 
 #page h1.page-title {
@@ -114,7 +169,7 @@
   }
 }
 
-#page > div:not(.author-content-item),
+#page > div:not(.author-content-item, #barrage),
 #page > #about-page {
   animation: slide-in 0.6s 0.2s backwards;
 }
@@ -157,6 +212,10 @@
   pointer-events: auto;
   transition: all 0.3s ease;
   user-select: none;
+}
+
+.comment-barrage:not([hidden]) {
+  display: flex;
 }
 
 @media screen and (max-width: 768px) {

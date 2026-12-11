@@ -1,4 +1,6 @@
 import { Solitude } from "./core/api";
+import { lifecycle } from "./core/lifecycle";
+import { playMessageBarrage } from "./message-barrage";
 import type { CommentProvider } from "./types";
 
 interface ValineRecord {
@@ -28,12 +30,11 @@ interface CommentRuntimeConfiguration {
   routes?: Record<string, string>;
   default_avatar?: string;
   barrage_script?: string;
-  envelope_script?: string;
 }
 
 const valineObjectId = /^[0-9a-f]{24}$/i;
 const routeChunkSize = 40;
-const postCardPageSize = 1000;
+const valinePageSize = 1000;
 const postCardAvatarLimit = 5;
 const aggregateCacheVersion = 3;
 let aggregateRequest: Promise<NormalizedComment[]> | null = null;
@@ -54,9 +55,6 @@ const valineConfig = () => {
   const config = Solitude.config.valine || {};
   return config;
 };
-
-const commentBarrageEnabled = () =>
-  Boolean(Solitude.config.comment?.commentBarrage);
 
 const valineReady = () => {
   const config = valineConfig();
@@ -95,7 +93,7 @@ const stableSignature = (source: string) => {
   return (hash >>> 0).toString(36);
 };
 
-const requestValine = async (parameters: Record<string, string | number>) => {
+const requestValine = async (parameters: Record<string, string | number>, signal?: AbortSignal) => {
   const config = valineConfig();
   const endpoint = new URL(
     `${String(config.serverURLs).replace(/\/$/, "")}/1.1/classes/Comment`
@@ -104,6 +102,7 @@ const requestValine = async (parameters: Record<string, string | number>) => {
     endpoint.searchParams.set(key, String(value))
   );
   const response = await fetch(endpoint, {
+    signal,
     headers: {
       "X-LC-Id": String(config.appId),
       "X-LC-Key": String(config.appKey),
@@ -114,12 +113,11 @@ const requestValine = async (parameters: Record<string, string | number>) => {
   return response.json();
 };
 
-const loadMd5 = () => {
+const loadMd5 = (source?: string) => {
   if (typeof (window as any).md5 === "function") {
     return Promise.resolve((window as any).md5 as (value: string) => string);
   }
   if (md5Request) return md5Request;
-  const source = Solitude.config.cdn?.blueimp_md5;
   md5Request = source
     ? Solitude.loadScript(source)
         .then(() =>
@@ -132,61 +130,62 @@ const loadMd5 = () => {
   return md5Request;
 };
 
-const avatarUrl = async (mail = "") => {
-  const fallback = runtimeConfig().default_avatar || "/img/default_avatar.avif";
-  if (!mail.trim()) return fallback;
-  const md5 = await loadMd5();
-  if (!md5) return fallback;
-  const root = String(Solitude.config.comment?.avatar || "https://weavatar.com")
-    .replace(/\/$/, "")
-    .replace(/\/avatar$/, "");
-  return `${root}/avatar/${md5(mail.trim().toLowerCase())}`;
-};
-
-const summarize = (source = "") => {
-  const image = `[${commentText("image", "Image")}]`;
-  const link = `[${commentText("link", "Link")}]`;
-  const code = `[${commentText("code", "Code")}]`;
-  const emoji = `[${commentText("emoji", "Emoji")}]`;
-  return String(source)
-    .replace(/```[\s\S]*?```/g, code)
-    .replace(/<pre[\s\S]*?<\/pre>/gi, code)
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, image)
-    .replace(/<img\b[^>]*>/gi, image)
-    .replace(/\[[^\]]*\]\([^)]*\)/g, link)
-    .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, link)
-    .replace(/:[a-z0-9_\u4e00-\u9fa5]+:/gi, emoji)
+const summarize = (source: string, labels: { image: string; link: string; code: string; emoji: string }) =>
+  String(source)
+    .replace(/```[\s\S]*?```/g, labels.code)
+    .replace(/<pre[\s\S]*?<\/pre>/gi, labels.code)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, labels.image)
+    .replace(/<img\b[^>]*>/gi, labels.image)
+    .replace(/\[[^\]]*\]\([^)]*\)/g, labels.link)
+    .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, labels.link)
+    .replace(/:[a-z0-9_\u4e00-\u9fa5]+:/gi, labels.emoji)
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 150);
-};
 
 const normalizeRecords = async (records: ValineRecord[]) => {
-  const routes = runtimeConfig().routes || {};
-  const normalized = await Promise.all(
-    records.map(async (record) => {
-      const url = String(record.url || "");
-      if (!routes[url]) return null;
-      const nick =
-        String(record.nick || "").trim() ||
-        commentText("anonymous", "Anonymous");
-      const normalizedMail = String(record.mail || "").trim().toLowerCase();
-      return {
-        id: String(record.objectId || `${url}-${record.createdAt || ""}`),
-        nick,
-        participantKey: normalizedMail
-          ? `mail:${stableSignature(normalizedMail)}`
-          : `nick:${nick.toLocaleLowerCase()}`,
-        content: summarize(record.comment),
-        url,
-        title: routes[url],
-        avatar: await avatarUrl(record.mail),
-        date: String(record.updatedAt || record.createdAt || ""),
-      } satisfies NormalizedComment;
-    })
-  );
-  return normalized.filter((item): item is NormalizedComment => Boolean(item));
+  const config = Solitude.config;
+  const runtime = (config.comment_runtime || {}) as CommentRuntimeConfiguration;
+  const routes = runtime.routes || {};
+  const language = config.lang?.comments || {};
+  const labels = {
+    image: `[${language.image || "Image"}]`,
+    link: `[${language.link || "Link"}]`,
+    code: `[${language.code || "Code"}]`,
+    emoji: `[${language.emoji || "Emoji"}]`,
+  };
+  const avatarRoot = String(config.comment?.avatar || "https://weavatar.com")
+    .replace(/\/$/, "")
+    .replace(/\/avatar$/, "");
+  const defaultAvatar = runtime.default_avatar || "/img/default_avatar.avif";
+  const md5 = records.some(record => routes[record.url || ""] && record.mail?.trim())
+    ? await loadMd5(config.cdn?.blueimp_md5)
+    : undefined;
+  const avatars = new Map<string, string>();
+  const result: NormalizedComment[] = [];
+  for (const record of records) {
+    const url = String(record.url || "");
+    if (!routes[url]) continue;
+    const nick = String(record.nick || "").trim() || language.anonymous || "Anonymous";
+    const mail = String(record.mail || "").trim().toLowerCase();
+    let avatar = defaultAvatar;
+    if (md5 && mail) {
+      avatar = avatars.get(mail) || `${avatarRoot}/avatar/${md5(mail)}`;
+      avatars.set(mail, avatar);
+    }
+    result.push({
+      id: String(record.objectId || `${url}-${record.createdAt || ""}`),
+      nick,
+      participantKey: mail ? `mail:${stableSignature(mail)}` : `nick:${nick.toLocaleLowerCase()}`,
+      content: record.comment ? summarize(record.comment, labels) : "",
+      url,
+      title: routes[url],
+      avatar,
+      date: String(record.updatedAt || record.createdAt || ""),
+    });
+  }
+  return result;
 };
 
 const aggregateLimit = () =>
@@ -264,6 +263,39 @@ const fetchAggregateComments = () => {
   return aggregateRequest;
 };
 
+const valineSummaryKeys = "objectId,nick,mail,url,createdAt,updatedAt";
+
+const fetchCommentsForPaths = async (paths: string[], keys: string, signal?: AbortSignal) => {
+  // Valine can store decoded paths while Hugo emits percent-encoded permalinks.
+  const permalinks = new Map(paths.map(path => [decodeURI(path), path]));
+  for (const path of paths) permalinks.set(path, path);
+  const records = new Map<string, ValineRecord>();
+  for (const pathGroup of chunks([...permalinks.keys()], routeChunkSize)) {
+    let skip = 0;
+    while (true) {
+      const response = await requestValine({
+        where: JSON.stringify({ url: { $in: pathGroup } }),
+        keys,
+        order: "-createdAt,objectId",
+        limit: valinePageSize,
+        skip,
+      }, signal);
+      const page = (response.results || []) as ValineRecord[];
+      for (const record of page) {
+        const url = permalinks.get(record.url || "");
+        if (!url) continue;
+        const key = record.objectId || `${url}-${record.createdAt || ""}-${record.nick || ""}`;
+        records.set(key, url === record.url ? record : { ...record, url });
+      }
+      if (page.length < valinePageSize) break;
+      skip += page.length;
+    }
+  }
+  return (await normalizeRecords([...records.values()])).sort(
+    (left, right) => Date.parse(right.date) - Date.parse(left.date)
+  );
+};
+
 const fetchPostCardComments = (paths: string[]) => {
   const availableRoutes = runtimeConfig().routes || {};
   const allowedPaths = [...new Set(paths)]
@@ -285,35 +317,7 @@ const fetchPostCardComments = (paths: string[]) => {
   }
 
   const request = (async () => {
-    const records: ValineRecord[] = [];
-    for (const pathGroup of chunks(allowedPaths, routeChunkSize)) {
-      let skip = 0;
-      while (true) {
-        const response = await requestValine({
-          where: JSON.stringify({ url: { $in: pathGroup } }),
-          keys: "objectId,nick,mail,url,createdAt,updatedAt",
-          order: "-createdAt",
-          limit: postCardPageSize,
-          skip,
-        });
-        const page = (response.results || []) as ValineRecord[];
-        records.push(...page);
-        if (page.length < postCardPageSize) break;
-        skip += page.length;
-      }
-    }
-    const unique = [
-      ...new Map(
-        records.map((record) => [
-          record.objectId ||
-            `${record.url || ""}-${record.createdAt || ""}-${record.nick || ""}`,
-          record,
-        ])
-      ).values(),
-    ];
-    const result = (await normalizeRecords(unique)).sort(
-      (left, right) => Date.parse(right.date) - Date.parse(left.date)
-    );
+    const result = await fetchCommentsForPaths(allowedPaths, valineSummaryKeys);
     Solitude.saveToLocal.set(postCardCacheKey(signature), result, cacheTtl());
     return result;
   })();
@@ -638,16 +642,11 @@ const renderAggregateCount = async () => {
   }
 };
 
-const initializePageBarrage = async (comments: NormalizedComment[]) => {
-  if (
-    !commentBarrageEnabled() ||
-    !document.querySelector(".comment-barrage")
-  ) {
-    return;
-  }
+const initializePageBarrage = async (card: Element, comments: NormalizedComment[]) => {
   const script = runtimeConfig().barrage_script;
   if (!script) return;
   await Solitude.loadScript(script);
+  if (!card.isConnected) return;
   (window as any).initializeCommentBarrage?.(
     comments.map((comment) => ({
       content: comment.content,
@@ -659,61 +658,41 @@ const initializePageBarrage = async (comments: NormalizedComment[]) => {
   );
 };
 
-const escapeHtml = (source: string) =>
-  source.replace(/[&<>'"]/g, (character) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      "'": "&#39;",
-      '"': "&quot;",
-    };
-    return entities[character];
-  });
+const createMessageBarrageLink = (comment: NormalizedComment) => {
+  const link = document.createElement("a");
+  link.href = commentPermalink(comment);
+  const text = document.createElement("p");
+  const author = document.createElement("strong");
+  author.textContent = comment.nick;
+  text.append(author, `: ${comment.content}`);
+  const avatar = createAvatar(comment);
+  avatar.alt = "";
+  link.append(avatar, text);
+  return link;
+};
 
-const initializeEnvelope = async (comments: NormalizedComment[]) => {
+const initializeMessageBarrage = async () => {
   const container = document.getElementById("barrage");
   if (!container) return;
-  container.replaceChildren();
-  if (!comments.length) return;
-  const script = runtimeConfig().envelope_script;
-  if (!script) return;
-  await Solitude.loadScript(script);
-  const EasyDanmaku = (window as any).EasyDanmaku;
-  if (typeof EasyDanmaku !== "function") return;
-  const instance = new EasyDanmaku({
-    page: location.pathname,
-    el: "#barrage",
-    line: Number(container.dataset.line || 10),
-    speed: Number(container.dataset.speed || 20),
-    hover: container.dataset.hover === "true",
-    loop: container.dataset.loop === "true",
-  });
-  instance.batchSend(
-    comments.map((comment) => ({
-      content: escapeHtml(`${comment.nick}: ${comment.content}`),
-      avatar: comment.avatar,
-      url: comment.url,
-    })),
-    true
-  );
-  Solitude.onPageCleanup?.(() => container.replaceChildren());
+  const signal = lifecycle.signal;
+  const paths = container.dataset.scope === "page"
+    ? [location.pathname]
+    : Object.keys(runtimeConfig().routes || {});
+  const comments = await fetchCommentsForPaths(paths, `${valineSummaryKeys},comment`, signal);
+  if (comments.length && !signal.aborted && container.isConnected) {
+    playMessageBarrage(container, comments, createMessageBarrageLink, signal);
+  }
 };
 
 const initializeValineEffects = async (onRecords?: (records: ValineRecord[], total: number) => void) => {
+  const card = document.querySelector(".comment-barrage");
+  if (!card && !onRecords) return;
   try {
     const { records, total } = await fetchPageComments(location.pathname);
     onRecords?.(records, total);
-    const comments = await normalizeRecords(records);
-    await Promise.all([
-      initializePageBarrage(comments),
-      initializeEnvelope(comments),
-    ]);
+    if (card?.isConnected) await initializePageBarrage(card, await normalizeRecords(records));
   } catch {
-    const barrage = document.querySelector(".comment-barrage");
-    if (barrage) barrage.replaceChildren();
-    const envelope = document.getElementById("barrage");
-    if (envelope) envelope.replaceChildren();
+    card?.replaceChildren();
   }
 };
 
@@ -1341,6 +1320,7 @@ const initializeComments = () => {
   if (!enabled.length) return;
   if (enabled.includes("valine")) {
     if (valineReady()) {
+      void initializeMessageBarrage().catch(() => {});
       void renderPostCardParticipants();
       void renderAggregateSurfaces();
       void renderAggregateCount();

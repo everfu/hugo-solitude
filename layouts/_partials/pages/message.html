@@ -1,1 +1,24 @@
-{{ $cfg := site.Params.solitude.envelope }}<div class="article-container">{{ .Content }}{{ if $cfg.enable }}<div class="switch_message"><button class="open" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="false"><span>打开弹幕</span></button><button class="close" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="true"><span>关闭弹幕</span></button></div><div id="barrage" data-line="{{ $cfg.line }}" data-speed="{{ $cfg.speed }}" data-hover="{{ $cfg.hover }}" data-loop="{{ $cfg.loop }}"></div>{{ end }}</div>
+{{ $cfg := site.Params.solitude.envelope }}
+{{ if and .Params.banner (eq (printf "%T" .Params.banner) "string") }}
+  {{ $src := .Params.banner | relURL }}
+  {{ with .Resources.Get .Params.banner }}{{ $src = .RelPermalink }}{{ end }}
+  <header class="author-content-item single message-banner">
+    <img src="{{ $src }}" alt="" fetchpriority="high">
+    <div class="message-banner-copy">
+      <h1 class="author-content-item-title">{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </header>
+{{ end }}
+<div class="article-container">
+  {{ with .Content }}<div class="message-intro">{{ . }}</div>{{ end }}
+  {{ if $cfg.enable }}
+    <div class="switch_message">
+      <button class="open" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="false"><span>打开弹幕</span></button>
+      <button class="close" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="true"><span>关闭弹幕</span></button>
+    </div>
+  {{ end }}
+</div>
+{{ if $cfg.enable }}
+  <div id="barrage" data-scope="{{ $cfg.scope | default "site" }}" data-line="{{ $cfg.line }}" data-speed="{{ $cfg.speed }}" data-hover="{{ $cfg.hover }}" data-loop="{{ $cfg.loop }}"></div>
+{{ end }}

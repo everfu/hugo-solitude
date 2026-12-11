@@ -86,4 +86,6 @@
   </div>
 </div>
 
-{{ if and $cfg.comment.use $cfg.comment.commentBarrage }}<div class="comment-barrage needEndHide"></div>{{ end }}
+{{ if partial "comment-barrage-enabled.html" . }}
+  <div class="comment-barrage needEndHide"></div>
+{{ end }}

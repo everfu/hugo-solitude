@@ -3,6 +3,7 @@
 {{ $random := slice }}{{ range $posts }}{{ if ne .Params.random false }}{{ $random = $random | append .RelPermalink }}{{ end }}{{ end }}
 {{ $linkGroups := slice }}{{ with hugo.Data.links.links }}{{ $linkGroups = . }}{{ else }}{{ with hugo.Data.links }}{{ $linkGroups = . }}{{ end }}{{ end }}
 {{ $linkTotal := 0 }}{{ range $linkGroups }}{{ with .link_list }}{{ $linkTotal = add $linkTotal (len .) }}{{ end }}{{ end }}
+{{ $barrageScript := resources.Get "js/third_party/barrage.min.js" }}
 {{ $commentRoutes := dict }}
 {{ range site.Pages }}
   {{ $special := lower (or .Params.type .Layout) }}
@@ -42,14 +43,13 @@
   "lang" (dict "theme" (dict "dark" (i18n "themeDark") "light" (i18n "themeLight")) "copy" (dict "success" (i18n "copySuccess") "article" (i18n "copyArticleSuccess") "error" (i18n "copyError")) "backtop" (i18n "backTop") "day" (i18n "dayUnit") "f12" (i18n "developerMode") "totalk" (i18n "commentHint") "time" (dict "day" (i18n "timeDay") "hour" (i18n "timeHour") "just" (i18n "timeJust") "min" (i18n "timeMinute") "month" (i18n "timeMonth")) "search" (dict "empty" (i18n "searchEmpty") "hit" (i18n "searchHit") "placeholder" (i18n "searchPlaceholder") "count" (i18n "searchCount") "loading" (i18n "searchLoading")) "comments" (dict "cancel" (i18n "commentCancel") "postAs" (i18n "commentPostAs") "visitor" (i18n "commentVisitor") "guest" (i18n "commentGuest") "mention" (i18n "commentMention") "sort" (i18n "commentSort") "byTime" (i18n "commentByTime") "byReplies" (i18n "commentByReplies") "first" (i18n "commentFirst") "rootCount" (i18n "commentRootCount") "moreReplies" (i18n "commentMoreReplies") "collapseReplies" (i18n "commentCollapseReplies") "replyTo" (i18n "commentReplyTo") "submit" (i18n "commentSubmit") "profile" (i18n "commentProfile") "placeholder" (i18n "commentPlaceholder") "loading" (i18n "commentsLoading") "empty" (i18n "commentsEmpty") "error" (i18n "commentsError") "image" (i18n "commentImage") "link" (i18n "commentLink") "code" (i18n "commentCode") "emoji" (i18n "commentEmoji") "anonymous" (i18n "commentAnonymous") "participants" (i18n "commentParticipants") "moreParticipants" (i18n "commentMoreParticipants")) "barrage" (dict "title" (i18n "comments")))
   "aside" (dict "state" $cfg.aside.my_card.state "witty_words" $cfg.aside.my_card.witty_words "witty_comment" (dict "prefix" (i18n "hello") "back" (i18n "welcomeBack")))
   "covercolor" $cfg.post.covercolor
-  "comment" (dict "avatar" $cfg.comment.avatar "commentBarrage" $cfg.comment.commentBarrage)
-  "comment_runtime" (dict "routes" $commentRoutes "default_avatar" ("/img/default_avatar.avif" | relURL) "barrage_script" ("/js/third_party/barrage.min.js" | relURL) "envelope_script" ("/js/third_party/envelope.min.js" | relURL))
+  "comment_runtime" (dict "routes" $commentRoutes "default_avatar" ("/img/default_avatar.avif" | relURL) "barrage_script" (printf "%s?v=%s" $barrageScript.RelPermalink (sha256 $barrageScript.Content)))
   "lightbox" $cfg.lightbox
   "right_menu" (cond $rightMenuEnabled $rightMenu false)
   "translate" (cond $cfg.translate.enable $cfg.translate false)
   "expire" $cfg.expire
 }}
-{{ $global := merge $computed $cfg (dict "right_menu" (cond $rightMenuEnabled $rightMenu false)) }}
+{{ $global := merge $computed $cfg (dict "right_menu" (cond $rightMenuEnabled $rightMenu false) "comment" (dict "commentbarrage" (partial "comment-barrage-enabled.html" .))) }}
 <script>window.Solitude=window.Solitude||{};window.globalFn=window.globalFn||{};</script>
 <template id="site-config">{{ $global | jsonify | safeHTML }}</template>
 {{ $pageType := cond .IsHome "solitude" (cond (and .IsPage (eq .Section "posts")) "post" (or .Params.type .Kind)) }}
