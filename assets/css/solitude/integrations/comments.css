@@ -201,7 +201,7 @@
   box-shadow: var(--comment-shadow);
   border: var(--comment-line);
   border-radius: 999px;
-  padding: 0 10px;
+  padding: 4px;
 }
 
 #vcomment.valine-theme-style .vctrl .vicon {
@@ -232,7 +232,7 @@
   display: inline-flex;
   gap: 4px;
   width: auto;
-  padding-inline: 4px;
+  padding-inline: 10px;
   border-radius: 999px;
   font-size: 12px;
 }
