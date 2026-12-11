@@ -1,15 +1,20 @@
-{{- $pages := .Pages -}}
+{{- $pages := .RegularPages -}}
 {{- if .IsHome -}}
   {{- $pages = site.RegularPages -}}
-{{- else if .IsSection -}}
-  {{- $pages = .RegularPages -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- range .Pages -}}
+    {{- $pages = union $pages .RegularPages -}}
+  {{- end -}}
+  {{- $pages = $pages.ByDate.Reverse -}}
 {{- end -}}
+{{- $pages = where $pages "Section" "posts" -}}
 {{- $limit := site.Config.Services.RSS.Limit -}}
 {{- if gt $limit 0 -}}{{- $pages = first $limit $pages -}}{{- end -}}
 {{- $dateFormat := "2006-01-02T15:04:05Z07:00" -}}
-{{- $updated := .Lastmod -}}
-{{- if $updated.IsZero -}}{{- $updated = site.Lastmod -}}{{- end -}}
-{{- if $updated.IsZero -}}{{- $updated = now -}}{{- end -}}
+{{- $updated := now -}}
+{{- range first 1 $pages.ByLastmod.Reverse -}}
+  {{- if not .Lastmod.IsZero -}}{{- $updated = .Lastmod -}}{{- end -}}
+{{- end -}}
 {{- $author := site.Params.author | default dict -}}
 {{- if not (reflect.IsMap $author) -}}{{- $author = dict "name" $author -}}{{- end -}}
 {{- $name := $author.name | default site.Title -}}
