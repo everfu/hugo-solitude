@@ -1,26 +1,27 @@
 {{- $zone := (time.AsTime "2000-01-01").Location -}}
 {{- $now := now.In $zone -}}
-{{- $today := $now.Format "2006-01-02" -}}
 {{- $content := partial "pages/stats-content-data.html" (dict
   "posts" (where site.RegularPages "Section" "posts") "year" $now.Year "zone" $zone
 ) -}}
 {{- $traffic := partial "data/page.html" (dict "page" . "key" "stats" "fallback" dict) -}}
-{{- $live := site.Params.solitude.analytics.vercel.enable -}}
-{{- $sample := and (not $live) $traffic.demo -}}
+{{- $endpoint := strings.TrimSpace (site.Params.solitude.stats.endpoint | default "") -}}
+{{- $vercel := and (not $endpoint) site.Params.solitude.analytics.vercel.enable -}}
+{{- if $vercel }}{{ $endpoint = "/api/stats" }}{{ end -}}
+{{- $sample := and (not $endpoint) $traffic.demo -}}
 {{- $date := $now -}}
-{{- if $live -}}
+{{- if $vercel -}}
   {{- $date = $now.UTC -}}
 {{- else if and $sample $traffic.days -}}
   {{- with (try (time.AsTime (index (sort $traffic.days "date" "desc") 0).date)).Value }}{{ $date = . }}{{ end -}}
 {{- end -}}
 {{- $day := $date.Format "2006-01-02" -}}
 {{- $views := "—" -}}
-{{- if and (not $live) $traffic.days -}}
+{{- if and (not $endpoint) $traffic.days -}}
   {{- range first 1 (where $traffic.days "date" $day) -}}
     {{- if ne .pv nil }}{{ $views = lang.FormatNumber 0 .pv }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- $hasComments := and (ne $traffic.comments nil) (not (and $live $traffic.demo)) -}}
+{{- $hasComments := and (ne $traffic.comments nil) (not (and $endpoint $traffic.demo)) -}}
 {{- $comments := "—" -}}
 {{- if $hasComments }}{{ $comments = lang.FormatNumber 0 $traffic.comments }}{{ end -}}
 
@@ -39,7 +40,7 @@
   </div>
 
   <div class="stats-overview">
-    {{ partial "pages/stats-today.html" (dict "traffic" $traffic "live" $live "today" $today "zone" $zone "day" $day "views" $views) }}
+    {{ partial "pages/stats-today.html" (dict "day" $day "views" $views) }}
     <article class="stats-card stats-metric stats-metric-posts">
       <h2 class="stats-kpi-label">{{ partial "pages/stats-icon.html" "book" }}{{ i18n "statsArticleCount" }}</h2>
       <p class="stats-kpi-value">{{ lang.FormatNumber 0 $content.total }} <small>{{ i18n "statsPostUnit" $content.total }}</small></p>
@@ -66,6 +67,6 @@
     {{ end }}
   </div>
 
-  {{ partial "pages/stats-traffic.html" (dict "traffic" $traffic "live" $live "zone" $zone) }}
+  {{ partial "pages/stats-traffic.html" (dict "traffic" $traffic "endpoint" $endpoint "vercel" $vercel "zone" $zone) }}
   {{ partial "pages/stats-creation.html" $content }}
 </section>

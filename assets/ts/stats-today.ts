@@ -42,7 +42,7 @@ function renderSparkline(card: HTMLElement, week: DailyViews[], locale: string) 
   setDate("[data-spark-end]", week[6]);
 }
 
-export function updateStatsToday(days: DailyViews[], through: string) {
+export function updateStatsToday(days: DailyViews[], through: string, timeZone?: string) {
   const card = document.querySelector<HTMLElement>("[data-stats-today]");
   const end = Date.parse(through + "T00:00:00Z");
   if (!card || !Number.isFinite(end)) return;
@@ -67,7 +67,7 @@ export function updateStatsToday(days: DailyViews[], through: string) {
     value.setAttribute("aria-label", value.title);
   } else {
     value.textContent = today.toLocaleString(locale);
-    value.title = through + (card.hasAttribute("data-utc") ? " UTC" : "");
+    value.title = timeZone ? through + " " + timeZone : through;
     value.removeAttribute("aria-label");
   }
   value.style.setProperty("--stats-value-length", String(value.textContent.length));

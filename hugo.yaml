@@ -54,6 +54,8 @@ params:
     analytics:
       vercel:
         enable: false
+    stats:
+      endpoint: ""
     site:
       name:
         class: text

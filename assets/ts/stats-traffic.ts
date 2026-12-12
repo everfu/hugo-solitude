@@ -7,16 +7,29 @@ type Visits = { date: string; pv?: number; uv?: number };
 const validCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 
-function makeWindow(raw: unknown, period: Period, through?: string): Visits[] {
-  if (!Array.isArray(raw)) return [];
+function validBucketDate(date: unknown, period: Period): date is string {
+  if (typeof date !== "string") return false;
+  const iso = period === "days" ? date : date + "-01";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  const time = Date.parse(iso + "T00:00:00Z");
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === iso;
+}
+
+function makeWindow(raw: unknown, period: Period, through?: string, validateReport = false): Visits[] {
+  if (!Array.isArray(raw)) {
+    if (validateReport && raw !== undefined) throw new Error("Invalid traffic series");
+    return [];
+  }
   const daily = period === "days";
   const records = new Map<string, Visits>();
   for (const row of raw) {
-    if (!row || typeof row.date !== "string") continue;
-    const iso = daily ? row.date : row.date + "-01";
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) continue;
-    const time = Date.parse(iso + "T00:00:00Z");
-    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== iso) continue;
+    if (!validBucketDate(row?.date, period)) {
+      if (validateReport) throw new Error("Invalid traffic date");
+      continue;
+    }
+    if (validateReport && [row.pv, row.uv].some(count => count !== undefined && !validCount(count))) {
+      throw new Error("Invalid traffic count");
+    }
     records.set(row.date, {
       date: row.date,
       pv: validCount(row.pv) ? row.pv : undefined,
@@ -64,54 +77,76 @@ function observeDetailCards(root: HTMLElement, signal: AbortSignal) {
   signal.addEventListener("abort", disconnect, { once: true });
 }
 
+function reportingDay(timeZone: string) {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date());
+}
+
+function reportTimestamp(value: unknown): Date {
+  const isoTimestamp = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i;
+  const match = typeof value === "string" ? isoTimestamp.exec(value) : null;
+  if (!match || !validBucketDate(match[1], "days")) throw new Error("Invalid traffic timestamp");
+  const updated = new Date(match[0]);
+  if (!Number.isFinite(updated.getTime())) throw new Error("Invalid traffic timestamp");
+  return updated;
+}
+
 export function initStatsTraffic(signal: AbortSignal) {
   const root = document.querySelector<HTMLElement>("[data-stats-traffic]");
   if (!root || signal.aborted) return;
   observeDetailCards(root, signal);
-  if (root.hasAttribute("data-stats-vercel")) {
-    void loadVercelTraffic(root, signal);
+  const endpoint = root.dataset.statsEndpoint;
+  if (endpoint) {
+    void loadTraffic(root, endpoint, signal);
     return;
   }
   const data = JSON.parse(root.querySelector("[data-trend-series]")!.textContent || "{}");
   const days = makeWindow(data.days, "days");
   const months = makeWindow(data.months, "months");
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: root.dataset.statsTimezone || "UTC",
-    year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(new Date());
+  const today = reportingDay(root.dataset.statsTimezone || "UTC");
   const latest = days[days.length - 1]?.date;
   const through = root.hasAttribute("data-stats-demo") && latest ? latest : today;
   updateStatsToday(through === latest ? days : makeWindow(data.days, "days", through), through);
   renderChart(root, { days, months }, signal);
 }
 
-async function loadVercelTraffic(root: HTMLElement, signal: AbortSignal) {
+async function loadTraffic(root: HTMLElement, endpoint: string, signal: AbortSignal) {
   const status = root.querySelector<HTMLElement>("[data-trend-status]")!;
   status.textContent = status.dataset.loading!;
   try {
-    const response = await fetch("/api/stats", { mode: "same-origin", headers: { Accept: "application/json" }, signal });
+    const vercel = root.hasAttribute("data-stats-vercel");
+    const url = new URL(endpoint, document.baseURI);
+    if (!["http:", "https:"].includes(url.protocol)) throw new Error("Invalid traffic URL");
+    const response = await fetch(url, {
+      mode: vercel ? "same-origin" : "cors",
+      credentials: vercel ? "same-origin" : "omit",
+      headers: { Accept: "application/json" }, signal,
+    });
     if (!response.ok) throw new Error("Traffic query failed");
     const data = await response.json();
     if (signal.aborted) return;
-    const updated = new Date(data?.asOf);
-    if (data?.timeZone !== "UTC" || typeof data.asOf !== "string" || !Number.isFinite(updated.getTime())
-      || !(Array.isArray(data.days) || Array.isArray(data.months))) {
-      throw new Error("Invalid traffic response");
+    if (typeof data?.timeZone !== "string" || !data.timeZone || (vercel && data.timeZone !== "UTC")) {
+      throw new Error("Invalid reporting time zone");
     }
-    const today = new Date().toISOString().slice(0, 10);
-    const days = makeWindow(data.days, "days", today);
-    const months = makeWindow(data.months, "months", today);
-    updateStatsToday(days, today);
+    if (!Array.isArray(data.days) && !Array.isArray(data.months)) throw new Error("Missing traffic series");
+    const updated = reportTimestamp(data.asOf);
+    const today = reportingDay(data.timeZone);
+    const days = makeWindow(data.days, "days", today, true);
+    const months = makeWindow(data.months, "months", today, true);
+    updateStatsToday(days, today, data.timeZone);
     const meta = root.querySelector<HTMLElement>("[data-trend-meta]")!;
     const timestamp = meta.querySelector("time")!;
     timestamp.dateTime = updated.toISOString();
-    timestamp.textContent = timestamp.dateTime.slice(0, 16).replace("T", " ") + " UTC";
+    timestamp.textContent = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: data.timeZone, dateStyle: "short", timeStyle: "short",
+    }).format(updated) + " " + data.timeZone;
     meta.hidden = false;
     status.textContent = status.dataset.empty!;
     renderChart(root, { days, months }, signal);
   } catch {
     if (!signal.aborted) {
-      updateStatsToday([], new Date().toISOString().slice(0, 10));
+      updateStatsToday([], reportingDay(root.dataset.statsTimezone || "UTC"));
       status.textContent = status.dataset.error!;
     }
   }
