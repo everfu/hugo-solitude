@@ -1,0 +1,57 @@
+{{- $page := .page -}}
+{{- $fontPath := site.Params.solitude.opengraph.font | default "opengraph/fonts/NotoSansSC-Medium.otf" -}}
+{{- $font := resources.Get $fontPath -}}
+{{- if not $font }}{{ errorf "Solitude: Open Graph font %q was not found in assets/" $fontPath }}{{ end -}}
+{{- $font = $font | resources.Fingerprint -}}
+{{- $art := partial "opengraph/artwork.html" $page -}}
+{{- range first 3 .related -}}
+  {{- if $art }}{{ break }}{{ end -}}
+  {{- $art = partial "opengraph/artwork.html" . -}}
+{{- end -}}
+
+{{- $hero := false -}}
+{{- with $art }}{{ $hero = (try (partial "opengraph/cover-strip.html" .)).Value }}{{ end -}}
+{{- $filters := slice (images.Padding 22 22 328 22 "#f7f9fe") (images.Overlay (resources.Get "opengraph/frame.png") 0 0) -}}
+{{- if not $hero -}}
+  {{- $colors := site.Params.solitude.theme_color -}}
+  {{- $accent := $colors.light | default "#425aef" -}}
+  {{- if not (findRE `(?i)^#[0-9a-f]{6}$` $accent) }}{{ $accent = "#425aef" }}{{ end -}}
+  {{- $hero = (resources.Get "opengraph/brand-hero.png").Process (printf "resize 1156x280 jpeg %s q92" $accent) -}}
+  {{- $heading := .siteName -}}
+  {{- if $page.IsHome -}}
+    {{- with site.Params.solitude.hometop.banner.title }}{{ $heading = replaceRE "(?i)<br */?>" " " . | plainify }}{{ end -}}
+  {{- else if reflect.IsMap $page.Params.banner -}}
+    {{- with (partial "page-heading-data.html" $page).label }}{{ $heading = . }}{{ end -}}
+  {{- end -}}
+  {{- $display := partial "opengraph/lines.html" (dict "text" $heading "width" 1320 "maxLines" 2) -}}
+  {{- $ink := $colors.nav_hover_text.light | default "#ffffff" -}}
+  {{- if not (findRE `(?i)^#[0-9a-f]{6}$` $ink) }}{{ $ink = "#ffffff" }}{{ end -}}
+  {{- $filters = $filters | append (images.Text (delimit $display "\n") (dict "font" $font "color" $ink "size" 60 "x" 68 "y" (sub 154 (mul 37 (len $display))) "linespacing" 5)) -}}
+{{- end -}}
+
+{{- $title := partial "opengraph/lines.html" (dict "text" .title "width" 1910 "maxLines" 2) -}}
+{{- $titleSize := 55 -}}
+{{- if eq (len $title) 2 -}}
+  {{- $compact := partial "opengraph/lines.html" (dict "text" .title "width" 2220 "maxLines" 2) -}}
+  {{- if eq (len $compact) 1 }}{{ $title = $compact }}{{ $titleSize = 48 }}{{ end -}}
+{{- end -}}
+{{- $top := cond (eq (len $title) 2) 311 330 -}}
+{{- $filters = $filters | append (images.Text (delimit $title "\n") (dict "font" $font "color" "#25262c" "size" $titleSize "x" 60 "y" $top "linespacing" 2)) -}}
+{{- if ne .description .title -}}
+  {{- $summary := partial "opengraph/lines.html" (dict "text" .description "width" 3690 "maxLines" 2) -}}
+  {{- if and (eq (len $summary) 2) (lt (strings.RuneCount (index $summary 1)) 6) -}}
+    {{- $summary = partial "opengraph/lines.html" (dict "text" .description "width" 2580 "maxLines" 2) -}}
+  {{- end -}}
+  {{- $filters = $filters | append (images.Text (delimit $summary "\n") (dict "font" $font "color" "#565964" "size" 28 "x" 63 "y" (add $top 12 (mul 67 (len $title))) "linespacing" 6)) -}}
+{{- end -}}
+{{- $name := partial "opengraph/lines.html" (dict "text" .siteName "width" 2060 "maxLines" 1) -}}
+{{- $filters = $filters | append (images.Text (delimit $name "") (dict "font" $font "color" "#363636" "size" 25 "x" 109 "y" 552)) -}}
+{{- if and $page.IsPage (eq $page.Section "posts") -}}
+  {{- $meta := slice -}}
+  {{- range first 1 ($page.GetTerms "categories") }}{{ $meta = $meta | append .LinkTitle }}{{ end -}}
+  {{- with $page.Date }}{{ $meta = $meta | append (.Format "2006-01-02") }}{{ end -}}
+  {{- $line := partial "opengraph/lines.html" (dict "text" (delimit $meta "   ·   ") "width" 2100 "maxLines" 1) -}}
+  {{- $filters = $filters | append (images.Text (delimit $line "") (dict "font" $font "color" "#565964" "size" 23 "x" 1137 "y" 554 "alignx" "right")) -}}
+{{- end -}}
+{{- $card := $hero.Filter ($filters | append (images.Process "jpeg q90")) -}}
+{{- return (dict "url" $card.Permalink "alt" .title "width" $card.Width "height" $card.Height "type" $card.MediaType.Type) -}}

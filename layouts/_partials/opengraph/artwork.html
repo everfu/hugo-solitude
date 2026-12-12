@@ -1,0 +1,24 @@
+{{- $page := . -}}
+{{- $src := $page.Params.cover -}}
+{{- if and (not $src) (eq (printf "%T" $page.Params.banner) "string") }}{{ $src = $page.Params.banner }}{{ end -}}
+{{- $art := false -}}
+{{- with $src -}}
+  {{- $url := urls.Parse . -}}
+  {{- if and (not $url.IsAbs) (not $url.Host) (not (in (split $url.Path "/") "..")) -}}
+    {{- $path := strings.TrimPrefix "/" $url.Path -}}
+    {{- if not (hasPrefix $url.Path "/") }}{{ $art = $page.Resources.Get $path }}{{ end -}}
+    {{- if and (not $art) (in (slice ".jpg" ".jpeg" ".png" ".webp" ".avif" ".gif") (lower (path.Ext $path))) -}}
+      {{- with os.ReadFile (path.Join "static" $path) -}}
+        {{- $art = resources.FromString (printf "opengraph/source/%s%s" (sha256 .) (lower (path.Ext $path))) . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $images := $page.Resources.ByType "image" -}}
+  {{- $art = or ($images.GetMatch "*feature*") ($images.GetMatch "*cover*") -}}
+  {{- range $images -}}
+    {{- if reflect.IsImageResourceProcessable $art }}{{ break }}{{ end -}}
+    {{- if reflect.IsImageResourceProcessable . }}{{ $art = . }}{{ break }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (and $art (reflect.IsImageResourceProcessable $art) $art) -}}

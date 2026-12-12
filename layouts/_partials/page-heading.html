@@ -1,32 +1,18 @@
-{{- $page := .page -}}
-{{- $banner := $page.Params.banner -}}
-{{- $prefix := $banner.prefix | default "" -}}
-{{- $suffix := $banner.suffix | default "" -}}
-{{- $words := slice -}}
-{{- if reflect.IsSlice $banner.words -}}
-  {{- range $banner.words -}}
-    {{- if eq (printf "%T" .) "string" -}}
-      {{- with strings.TrimSpace . }}{{ $words = $words | append . }}{{ end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- $first := "" -}}
-{{- if $words }}{{ $first = index $words 0 }}{{ end -}}
-{{- $label := strings.TrimSpace (printf "%s%s%s" $prefix $first $suffix) -}}
+{{- $heading := partial "page-heading-data.html" .page -}}
 <header class="page-heading">
-  <h1{{ with .id }} id="{{ . }}"{{ end }} aria-label="{{ $label | default $page.Title }}">
-    {{- if $words -}}
-      {{- $prefix -}}
+  <h1{{ with .id }} id="{{ . }}"{{ end }} aria-label="{{ $heading.label | default .page.Title }}">
+    {{- if $heading.words -}}
+      {{- $heading.prefix -}}
       <span class="page-heading-ending">
         <span class="page-heading-words" data-rotating-words>
-          {{- range $i, $word := $words -}}
+          {{- range $i, $word := $heading.words -}}
             <span data-rotating-word {{ if eq $i 0 }}data-show{{ else }}aria-hidden="true"{{ end }}>{{ $word }}</span>
           {{- end -}}
         </span>
-        {{- $suffix -}}
+        {{- $heading.suffix -}}
       </span>
     {{- else -}}
-      {{- $label | default $page.Title -}}
+      {{- $heading.label | default .page.Title -}}
     {{- end -}}
   </h1>
 </header>

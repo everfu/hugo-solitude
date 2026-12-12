@@ -1,7 +1,10 @@
+{{ define "opengraph" }}
+  {{ $pager := .Paginate (partial "home-posts.html" .) }}
+  {{ partial "opengraph.html" (dict "page" . "canonical" .Permalink "pager" $pager) }}
+{{ end }}
 {{ define "main" }}
   {{ $cfg := site.Params.solitude }}
-  {{ $pages := partial "home-posts.html" . }}
-  {{ $paginator := .Paginate $pages }}
+  {{ $paginator := .Paginate (partial "home-posts.html" .) }}
   <div class="home-main-flow">
     {{ if and $cfg.hometop.enable (eq $paginator.PageNumber 1) }}<div id="home_top">{{ partial "home-top.html" . }}</div>{{ end }}
     <div class="home-category-bar category-in-bar">{{ partial "category-bar.html" . }}</div>

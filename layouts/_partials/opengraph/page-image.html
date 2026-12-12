@@ -1,0 +1,26 @@
+{{- $custom := .Params.opengraph -}}
+{{- $src := $custom.image -}}
+{{- if not $src -}}
+  {{- with .Params.images -}}
+    {{- $src = . -}}
+    {{- if reflect.IsSlice . }}{{ $src = index . 0 }}{{ end -}}
+    {{- if reflect.IsMap $src }}{{ $src = $src.url }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $src = or $src .Params.cover -}}
+{{- if and (not $src) (eq (printf "%T" .Params.banner) "string") }}{{ $src = .Params.banner }}{{ end -}}
+{{- $alt := $custom.image_alt | default .Title -}}
+{{- $resource := false -}}
+{{- if $src -}}
+  {{- if not (or (urls.Parse $src).Scheme (hasPrefix $src "/")) }}{{ $resource = .Resources.Get $src }}{{ end -}}
+{{- else -}}
+  {{- $images := .Resources.ByType "image" -}}
+  {{- $resource = or ($images.GetMatch "*feature*") ($images.GetMatch "*cover*") -}}
+  {{- if not $resource }}{{ with first 1 $images }}{{ $resource = index . 0 }}{{ end }}{{ end -}}
+{{- end -}}
+{{- with $resource -}}
+  {{- $src = .Permalink -}}
+{{- else with $src -}}
+  {{- $src = partial "opengraph/absolute-url.html" . -}}
+{{- end -}}
+{{- return (dict "url" $src "alt" $alt) -}}

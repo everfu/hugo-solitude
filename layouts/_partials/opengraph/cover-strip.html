@@ -1,0 +1,14 @@
+{{- /* Keep the subject in view when adapting a photo or illustrated cover to a wide header. */ -}}
+{{- $strip := false -}}
+{{- if lt (div (float .Width) .Height) 3 -}}
+  {{- /* Extend the cover's upper edge so its lettering is only shown once. */ -}}
+  {{- $strip = (.Crop (printf "%dx1 Top" .Width)).Resize "1156x280 jpeg" -}}
+  {{- $detail := .Fit "1000x375" -}}
+  {{- if gt $detail.Height 280 }}{{ $detail = $detail.Crop (printf "%dx280 Center" $detail.Width) }}{{ end -}}
+  {{- $mask := (resources.Get "opengraph/cover-mask.png").Resize (printf "%dx%d" $detail.Width $detail.Height) -}}
+  {{- $detail = $detail.Filter (images.Mask $mask) (images.Process "png") -}}
+  {{- $strip = $strip.Filter (images.GaussianBlur 18) (images.Overlay $detail (div (sub 1156 $detail.Width) 2) (div (sub 280 $detail.Height) 2)) -}}
+{{- else -}}
+  {{- $strip = .Fill "1156x280 Center jpeg" -}}
+{{- end -}}
+{{- return $strip -}}

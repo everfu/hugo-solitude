@@ -47,6 +47,10 @@ outputs:
 params:
   _merge: deep
   solitude:
+    opengraph:
+      generate: true
+      image: /img/brand/solitude-banner.webp
+      image_alt: ""
     analytics:
       vercel:
         enable: false

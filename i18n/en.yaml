@@ -5,6 +5,7 @@ moreCategories: {other: More categories}
 categoryBarStart: {other: Back to the first category}
 backHome: {other: Back home}
 pageNotFound: {other: Page not found}
+openGraphPage: {other: "Page {{ .Count }}"}
 backTop: {other: Back to top}
 homeSticky: {other: Sticky}
 homeNew: {other: New}

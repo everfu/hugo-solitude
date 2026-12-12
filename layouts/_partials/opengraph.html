@@ -1,0 +1,93 @@
+{{- $page := .page -}}
+{{- $defaults := site.Params.solitude.opengraph -}}
+{{- $custom := $page.Params.opengraph | default dict -}}
+{{- $title := $page.Title | default site.Title -}}
+{{- $description := or $page.Description $page.Params.desc ($page.Summary | plainify | htmlUnescape | strings.TrimSpace) -}}
+{{- $canonical := .canonical -}}
+{{- $url := $canonical -}}
+{{- with $custom.url }}{{ $url = partial "opengraph/absolute-url.html" . }}{{ end -}}
+{{- $type := cond (and $page.IsPage (eq $page.Section "posts")) "article" "website" -}}
+{{- $related := slice -}}
+{{- if $page.IsHome -}}
+  {{- $title = site.Title -}}
+  {{- $description = or $description site.Params.description site.Params.solitude.hometop.banner.desc -}}
+{{- else if eq $page.Kind "404" -}}
+  {{- $title = i18n "pageNotFound" -}}
+  {{- $description = site.Params.solitude.errorpage.text -}}
+{{- else if eq $page.Kind "taxonomy" -}}
+  {{- $related = $page.Pages.ByTitle -}}
+{{- else if eq $page.Kind "term" -}}
+  {{- $title = printf "%s · %s" $title ((i18n $page.Data.Plural) | default $page.Parent.Title) -}}
+  {{- $related = $page.Pages.ByDate.Reverse -}}
+{{- else if eq (lower (or $page.Params.type $page.Layout)) "archives" -}}
+  {{- $related = where site.RegularPages.ByDate.Reverse "Section" "posts" -}}
+{{- else if $page.IsSection -}}
+  {{- $related = $page.Pages.ByDate.Reverse -}}
+{{- end -}}
+{{- $title = $custom.title | default $title -}}
+{{- with .pager -}}
+  {{- if gt .PageNumber 1 -}}
+    {{- $title = printf "%s · %s" $title (i18n "openGraphPage" .PageNumber) -}}
+    {{- $description = "" -}}
+    {{- $related = .Pages -}}
+    {{- $canonical = .URL | absURL -}}
+    {{- $url = $canonical -}}
+  {{- end -}}
+{{- end -}}
+{{- $description = $custom.description | default $description -}}
+{{- $titles := slice -}}
+{{- range first 3 $related -}}
+  {{- $titles = $titles | append .LinkTitle -}}
+{{- end -}}
+{{- if and (not $description) $titles -}}
+  {{- $description = delimit $titles " / " -}}
+  {{- if eq $page.Kind "term" }}{{ $description = printf "%s · %s" (i18n "statsPostCount" (len $related)) $description }}{{ end -}}
+{{- end -}}
+{{- if not $description -}}
+  {{- with $page.Params.banner -}}
+    {{- if reflect.IsMap . -}}
+      {{- $description = (partial "page-heading-data.html" $page).label -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $title = $title | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $description = or $description $title | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $siteName := or $custom.site_name $defaults.site_name site.Title -}}
+{{- $generate := ne $defaults.generate false -}}
+{{- if isset $custom "generate" }}{{ $generate = $custom.generate }}{{ end -}}
+{{- $image := dict -}}
+{{- if and $generate (not (or $custom.image $page.Params.images)) -}}
+  {{- $image = partial "opengraph/card.html" (dict "page" $page "related" $related "title" $title "description" $description "siteName" $siteName) -}}
+{{- else -}}
+  {{- $image = partial "opengraph/page-image.html" $page -}}
+  {{- if and (not $image.url) (eq $page.Kind "404") -}}
+    {{- with site.Params.solitude.errorpage.img }}{{ $image = dict "url" (partial "opengraph/absolute-url.html" .) "alt" $title }}{{ end -}}
+  {{- end -}}
+  {{- range first 3 $related -}}
+    {{- if $image.url }}{{ break }}{{ end -}}
+    {{- $image = partial "opengraph/page-image.html" . -}}
+  {{- end -}}
+  {{- if not $image.url -}}
+    {{- $src := $defaults.image | default "/img/brand/solitude-banner.webp" -}}
+    {{- $image = dict "url" (partial "opengraph/absolute-url.html" $src) "alt" ($defaults.image_alt | default site.Title) -}}
+  {{- end -}}
+{{- end -}}
+{{- $type = $custom.type | default $type -}}
+<link rel="canonical" href="{{ $canonical }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ $type }}">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:site_name" content="{{ $siteName }}">
+{{ with or $custom.locale $defaults.locale site.Language.Locale }}<meta property="og:locale" content="{{ replace . "-" "_" }}">{{ end }}
+<meta property="og:image" content="{{ $image.url }}">
+{{ with $image.type }}<meta property="og:image:type" content="{{ . }}">{{ end }}
+{{ with $image.width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+{{ with $image.height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+<meta property="og:image:alt" content="{{ $custom.image_alt | default $image.alt | plainify }}">
+{{ if eq $type "article" -}}
+  {{ with $page.PublishDate }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  {{ with $page.Lastmod }}<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  {{ range first 1 ($page.GetTerms "categories") }}<meta property="article:section" content="{{ .LinkTitle }}">{{ end }}
+  {{ range $page.GetTerms "tags" }}<meta property="article:tag" content="{{ .LinkTitle }}">{{ end }}
+{{- end }}

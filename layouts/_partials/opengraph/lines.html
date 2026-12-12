@@ -1,0 +1,43 @@
+{{- /* Fit the visible text in ems. Hugo's text filter only wraps at spaces. */ -}}
+{{- $remaining := strings.TrimSpace .text -}}
+{{- $limit := .width -}}{{/* hundredths of an em */}}
+{{- $lines := slice -}}
+{{- range $number := seq .maxLines -}}
+  {{- if not $remaining }}{{ break }}{{ end -}}
+  {{- $width := 0 -}}
+  {{- $length := 0 -}}
+  {{- $breakAt := 0 -}}
+  {{- $ellipsisAt := 0 -}}
+  {{- range $i, $char := split $remaining "" -}}
+    {{- if or (eq $char " ") (findRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]` $char) -}}
+      {{- $breakAt = $i -}}
+    {{- end -}}
+    {{- $advance := 100 -}}
+    {{- if in " .,;:'ijlI|" $char -}}
+      {{- $advance = 32 -}}
+    {{- else if in "!()-/[]frt" $char -}}
+      {{- $advance = 44 -}}
+    {{- else if in "0123456789acegksvxyzEFJLVXY" $char -}}
+      {{- $advance = 60 -}}
+    {{- else if and (findRE `[\p{Latin}0-9[:punct:]]` $char) (not (in "MWwm@%" $char)) -}}
+      {{- $advance = 72 -}}
+    {{- end -}}
+    {{- $width = add $width $advance -}}
+    {{- if gt $width $limit }}{{ break }}{{ end -}}
+    {{- $length = add $i 1 -}}
+    {{- if in "，。；：、？！）】》」』—-/" $char }}{{ $breakAt = $length }}{{ end -}}
+    {{- if le $width (sub $limit 100) }}{{ $ellipsisAt = $length }}{{ end -}}
+  {{- end -}}
+  {{- if eq $length (strings.RuneCount $remaining) -}}
+    {{- $lines = $lines | append $remaining -}}
+    {{- break -}}
+  {{- end -}}
+  {{- if eq $number $.maxLines -}}
+    {{- $lines = $lines | append (printf "%s…" (strings.TrimSpace (substr $remaining 0 $ellipsisAt))) -}}
+    {{- break -}}
+  {{- end -}}
+  {{- if gt $breakAt 0 }}{{ $length = $breakAt }}{{ end -}}
+  {{- $lines = $lines | append (strings.TrimSpace (substr $remaining 0 $length)) -}}
+  {{- $remaining = strings.TrimSpace (substr $remaining $length) -}}
+{{- end -}}
+{{- return $lines -}}

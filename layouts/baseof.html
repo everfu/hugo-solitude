@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale | default site.Language.Lang }}" data-theme="light">
   <head>
+    <meta charset="utf-8">
+    {{ block "opengraph" . }}{{ partial "opengraph.html" (dict "page" . "canonical" .Permalink) }}{{ end }}
     {{ partial "head.html" . }}
   </head>
   {{ $isPost := and .IsPage (eq .Section "posts") }}

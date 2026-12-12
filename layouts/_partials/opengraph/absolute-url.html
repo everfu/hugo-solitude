@@ -1,0 +1,8 @@
+{{- /* Theme static paths are relative to the site's baseURL, including its subdirectory. */ -}}
+{{- $url := . -}}
+{{- if hasPrefix $url "//" -}}
+  {{- $url = printf "%s:%s" (urls.Parse site.BaseURL).Scheme $url -}}
+{{- else -}}
+  {{- $url = absURL (strings.TrimPrefix "/" $url) -}}
+{{- end -}}
+{{- return $url -}}

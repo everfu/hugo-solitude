@@ -33,16 +33,21 @@ const initPjax = () => {
       "#body-wrap",
       "#site-config",
       'meta[name="description"]',
-      'meta[property="og:title"]',
-      'meta[property="og:description"]',
-      'meta[property="og:url"]',
-      'meta[property="og:type"]',
+      'link[rel="canonical"]',
       ".js-pjax",
       "#config-diff",
       ".rs_show",
       ".rs_hide",
     ],
     switches: {
+      'link[rel="canonical"]': function (current: Element, incoming: Element) {
+        // Article properties and image metadata can vary in number between pages.
+        const selector = 'meta[property^="og:"], meta[property^="article:"]';
+        const metadata = Array.from(incoming.ownerDocument.head.querySelectorAll(selector), (tag) => document.importNode(tag, true));
+        document.head.querySelectorAll(selector).forEach((tag) => tag.remove());
+        current.replaceWith(document.importNode(incoming, true), ...metadata);
+        this.onSwitch();
+      },
       "[data-solitude-style]": function (current: Element, incoming: Element, options: unknown) {
         if (current.isEqualNode(incoming) && (!(current instanceof HTMLLinkElement) || current.sheet)) {
           this.onSwitch();

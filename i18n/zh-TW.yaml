@@ -5,6 +5,7 @@ moreCategories: {other: 更多分類}
 categoryBarStart: {other: 返回分類列開頭}
 backHome: {other: 返回首頁}
 pageNotFound: {other: 找不到頁面}
+openGraphPage: {other: "第 {{ .Count }} 頁"}
 backTop: {other: 返回頂部}
 homeSticky: {other: 置頂}
 homeNew: {other: 最新}
