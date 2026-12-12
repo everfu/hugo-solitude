@@ -2,6 +2,7 @@
 .idea/
 .vscode/
 /node_modules/
+/docs/
 /exampleSite/.hugo_build.lock
 /exampleSite/public/
 /exampleSite/resources/
