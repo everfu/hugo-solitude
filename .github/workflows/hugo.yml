@@ -46,14 +46,22 @@ jobs:
           test -s exampleSite/public/css/atom.css
           test -s exampleSite/public/js/atom.js
           python3 - <<'PY'
+          import json
           import xml.etree.ElementTree as ET
+          from pathlib import Path
 
           feed = ET.parse("exampleSite/public/atom.xml").getroot()
           assert feed.tag == "{http://www.w3.org/2005/Atom}feed", f"Unexpected feed root: {feed.tag}"
+
+          public = Path("exampleSite/public")
+          groups = json.loads((public / "links.json").read_text())["links"]
+          assert isinstance(groups, list) and any(group["link_list"] for group in groups)
+          page = (public / "links/index.html").read_text()
+          assert "data-friend-links-list" in page and "data-friend-links-banner" in page
+          assert "cf-friends-link" not in page, "Friend link entries should load from links.json"
           PY
           test -f exampleSite/public/sitemap.xml
           test -f exampleSite/public/robots.txt
           test -f exampleSite/public/search.xml
-          test -f exampleSite/public/links.json
           find exampleSite/public/css -name 'solitude.*.css' -print -quit | grep -q .
           find exampleSite/public/js -name 'solitude.*.js' -print -quit | grep -q .
