@@ -47,6 +47,9 @@ outputs:
 params:
   _merge: deep
   solitude:
+    analytics:
+      vercel:
+        enable: false
     site:
       name:
         class: text

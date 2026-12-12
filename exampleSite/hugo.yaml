@@ -100,6 +100,12 @@ menus:
       weight: 40
       params:
         icon: fas fa-comments
+    - name: 数据统计
+      pageRef: /stats
+      parent: features
+      weight: 50
+      params:
+        icon: fas fa-chart-line
 
 params:
   author:
@@ -107,6 +113,9 @@ params:
     email: solitude@example.org
   description: Solitude Hugo 主题演示、配置指南与前端实践
   solitude:
+    analytics:
+      vercel:
+        enable: true
     site:
       name:
         class: text

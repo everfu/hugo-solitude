@@ -6,7 +6,7 @@
 {{ $commentRoutes := dict }}
 {{ range site.Pages }}
   {{ $special := lower (or .Params.type .Layout) }}
-  {{ $regularMount := and .IsPage (not (in (slice "tags" "categories") $special)) }}
+  {{ $regularMount := and .IsPage (not (in (slice "tags" "categories" "stats") $special)) }}
   {{ $sectionMount := and (eq .Kind "section") (in (slice "message" "kit") $special) }}
   {{ if and (ne .Params.comment false) (or $regularMount $sectionMount) }}
     {{ $commentRoutes = merge $commentRoutes (dict .RelPermalink (.LinkTitle | default .Title)) }}

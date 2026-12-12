@@ -16,7 +16,7 @@ comment: true
 locate: 数据示例
 ---
 
-关于、装备、即刻短文和友链各有一份 JSONC 数据文件，与各自的 `_index.md` 放在同一个 Hugo 分支包中。以下路径都相对于站点根目录。[Hugo 数据源](https://gohugo.io/content-management/data-sources/) · [页面资源](https://gohugo.io/content-management/page-resources/)
+关于、装备、即刻短文、友链和数据统计页都支持 JSONC 数据文件，与各自的 `_index.md` 放在同一个 Hugo 分支包中。以下路径都相对于站点根目录。[Hugo 数据源](https://gohugo.io/content-management/data-sources/) · [页面资源](https://gohugo.io/content-management/page-resources/)
 
 | 页面类型 | 数据文件 | 顶层结构 |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ locate: 数据示例
 | `kit` | `content/equipment/kit.jsonc` | 对象中的 `groups` 数组 |
 | `brevity` | `content/brevity/brevity.jsonc` | 对象中的 `items` 数组 |
 | `links` | `content/links/links.jsonc` | 分组数组，每组含一份 `entries` 站点清单 |
+| `stats` | `content/stats/stats.jsonc` | 可选的访问统计快照，包含 `days` 和 `months` 数组 |
 
 JSONC 使用 JSON 的字段和数组语法。可以用 `// #region 分组名` 和 `// #endregion` 标出可折叠的区域，也可用 `/* … */` 写说明。字段名和字符串使用双引号，数组或对象的最后一项省略逗号。构建时主题先处理注释，再用 Hugo 的 JSON 解析器读取数据。`hugo server` 可以直接预览。[JSONC 规范](https://jsonc.org/)
 
@@ -42,11 +43,11 @@ build:
 ---
 ```
 
-Hugo 默认会发布页面包里的资源。示例在这四个页面设置了 `build.publishResources: false`，让页面数据只参与构建。装备模板会发布清单中引用的本地图片。若要把装备清单改名为 `desk.jsonc`，在该页的 front matter 增加 `data: desk`。
+Hugo 默认会发布页面包里的资源。示例在这些页面设置了 `build.publishResources: false`，让页面数据只参与构建。装备模板会发布清单中引用的本地图片。若要把装备清单改名为 `desk.jsonc`，在该页的 front matter 增加 `data: desk`。
 
 ## 配置滚动文字页头
 
-在页面自己的 `_index.md` 中配置 `banner`。即刻短文、友链、装备、反馈与交流、最近评论、关于、文章列表、归档、分类总览和标签总览使用相同的写法。下面是即刻短文的配置。
+在页面自己的 `_index.md` 中配置 `banner`。即刻短文、友链、装备、反馈与交流、最近评论、数据统计、关于、文章列表、归档、分类总览和标签总览使用相同的写法。下面是即刻短文的配置。
 
 ```yaml
 banner:
@@ -56,6 +57,46 @@ banner:
 ```
 
 `prefix` 和 `suffix` 分别是可选的开头和结尾。`words` 使用主题色，每两秒向上轮换一次。只有一个词组时静态显示。访客开启「减少动态效果」时显示第一个词组。省略 `banner` 时使用该页面类型的默认布局。
+
+## 统计页的数据来源
+
+在 `content/stats/_index.md` 设置 `type: stats` 即可生成统计页。Hugo 按当前语言的已发布文章计算文章数、字数、月度发文和分类分布。评论数默认来自已配置的 Valine，也可以通过 `stats.jsonc` 的 `comments` 字段提供。
+
+### 使用 Vercel Web Analytics
+
+演示站在 `exampleSite/hugo.yaml` 开启了 `params.solitude.analytics.vercel.enable`。自建站可以在站点配置中开启同一选项。
+
+```yaml
+params:
+  solitude:
+    analytics:
+      vercel:
+        enable: true
+```
+
+1. 在 Vercel 项目的 **Analytics** 页面启用 Web Analytics。生产页面在下次部署后加载项目的采集脚本。
+2. 在项目的 **Settings → Environment Variables** 中，为 Production 添加 Sensitive 类型的 `VERCEL_ANALYTICS_TOKEN`，使用可读取该项目统计的 Vercel 访问令牌。团队项目还需设置 `VERCEL_TEAM_ID`。开启 Vercel 的系统环境变量后，平台会提供 `VERCEL_PROJECT_ID` 和部署环境。
+3. 部署仓库根目录的 `api/stats.mjs` 与 Hugo 站点。如果主题安装在 `themes/` 下，将该函数复制到实际部署项目的 `api/` 目录。使用自定义构建命令时，参照仓库的 `vercel.json`，将 `VERCEL_ENV` 和公开的 `VERCEL_OBSERVABILITY_CLIENT_CONFIG` 传给相应的 `HUGO_` 环境变量。
+
+访问 `/stats/` 时，页面从同源的 `/api/stats` 读取生产流量汇总。成功结果由 Vercel CDN 缓存 15 分钟。「今日」及日/月分组采用 UTC。月度 UV 使用 Vercel 返回的 visitors；平台每日重置访客标识，所以同一人跨天访问可能多次计入。历史覆盖范围取决于套餐和采集起始时间。单独运行 `hugo server` 只提供静态站点，可通过 `vercel dev` 联调函数。[官方接入指南](https://vercel.com/docs/analytics/quickstart) · [查询接口](https://vercel.com/docs/analytics/web-analytics-api) · [数据保留窗口](https://vercel.com/docs/analytics/limits-and-pricing)
+
+### 使用静态访问快照
+
+关闭 Vercel 统计时，访问趋势从页面同目录的 `stats.jsonc` 读取，两个视图分别截至各自最后一条记录。零次访问请填写 `0`，缺失日期在曲线中留空。
+
+```jsonc
+{
+  "days": [
+    {"date": "2026-12-11", "pv": 180, "uv": 92},
+    {"date": "2026-12-12", "pv": 210, "uv": 105}
+  ],
+  "months": [
+    {"date": "2026-12", "pv": 1840, "uv": 540}
+  ]
+}
+```
+
+按站点时区导出数据，月度 UV 使用数据源直接提供的月度访客数。更新文件后重新构建即可发布。示例快照中的 `"demo": true` 用于标注流量样本，换成本站数据时请移除此字段。
 
 ## 关于页的模块顺序
 

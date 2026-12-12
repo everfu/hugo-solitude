@@ -1,0 +1,220 @@
+.stats-traffic {
+  --stats-pv-color: var(--efu-theme);
+  --stats-uv-color: #009d91;
+}
+
+[data-theme="dark"] .stats-traffic {
+  --stats-uv-color: #65ccbd;
+}
+
+.stats-traffic [hidden] {
+  display: none;
+}
+
+.stats-traffic-header,
+.stats-traffic-heading,
+.stats-periods,
+.stats-trend-legend,
+.stats-trend-legend > span {
+  display: flex;
+  align-items: center;
+}
+
+.stats-traffic-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stats-traffic-heading {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.stats-traffic-heading small {
+  color: var(--efu-secondtext);
+  font-size: 12px;
+}
+
+.stats-periods {
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--efu-card-border);
+  border-radius: 8px;
+}
+
+.stats-periods button {
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--efu-fontcolor);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.stats-periods button:not(:disabled):hover {
+  background: var(--efu-theme-op);
+}
+
+.stats-periods button[aria-pressed="true"],
+.stats-periods button[aria-pressed="true"]:hover {
+  color: var(--efu-nav-hover-text);
+  background: var(--efu-theme);
+}
+
+.stats-periods button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.stats-trend-stage {
+  position: relative;
+}
+
+.stats-trend-plot {
+  height: clamp(175px, 16vw, 245px);
+  border-radius: 4px;
+  touch-action: pan-y;
+}
+
+.stats-trend-plot:focus-visible,
+.stats-periods button:focus-visible {
+  outline: 2px solid var(--efu-theme);
+  outline-offset: 2px;
+}
+
+.stats-trend-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--efu-font-family);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-trend-plot text {
+  fill: var(--efu-secondtext);
+}
+
+.stats-trend-grid {
+  stroke: var(--efu-card-border);
+}
+
+.stats-traffic .stats-pv {
+  --series-color: var(--stats-pv-color);
+}
+
+.stats-traffic .stats-uv {
+  --series-color: var(--stats-uv-color);
+}
+
+.stats-trend-line {
+  fill: none;
+  stroke: var(--series-color);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.stats-trend-fill {
+  fill: var(--efu-theme);
+  fill-opacity: .075;
+}
+
+.stats-trend-line.stats-uv {
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+
+.stats-trend-point,
+.stats-trend-selection circle {
+  fill: var(--series-color);
+  stroke: var(--efu-card-bg);
+  stroke-width: 1;
+}
+
+.stats-trend-selection line {
+  stroke: var(--efu-secondtext);
+  stroke-opacity: .55;
+  stroke-dasharray: 3 4;
+}
+
+.stats-trend-tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  min-width: 104px;
+  padding: 8px 12px;
+  border: 1px solid var(--efu-card-border);
+  border-radius: 8px;
+  background: var(--efu-card-bg);
+  box-shadow: var(--efu-shadow-blackdeep);
+  color: var(--efu-fontcolor);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.stats-trend-tip > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stats-trend-tip b {
+  margin-inline-start: auto;
+}
+
+.stats-trend-tip > span::before,
+.stats-trend-legend > span::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--series-color);
+}
+
+.stats-trend-legend {
+  justify-content: center;
+  gap: 30px;
+  margin-top: 12px;
+  color: var(--efu-secondtext);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stats-trend-legend > span {
+  position: relative;
+  gap: 8px;
+}
+
+.stats-trend-legend > span::before {
+  content: "";
+  width: 21px;
+  border-top: 2px solid var(--series-color);
+}
+
+.stats-trend-legend > .stats-uv::before {
+  border-top-style: dashed;
+}
+
+.stats-trend-legend > span::after {
+  position: absolute;
+  left: 8px;
+}
+
+.stats-trend-empty {
+  display: grid;
+  min-height: 175px;
+  place-items: center;
+  margin: 0;
+  color: var(--efu-secondtext);
+}

@@ -1,0 +1,112 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $zone := (time.AsTime "2000-01-01").Location -}}
+{{- $now := now.In $zone -}}
+{{- $today := $now.Format "2006-01-02" -}}
+{{- $year := $now.Year -}}
+{{- $months := newScratch -}}
+{{- $peak := 1 -}}
+{{- $words := 0 -}}
+{{- range $posts -}}
+  {{- $words = add $words .WordCount -}}
+  {{- $published := .Date.In $zone -}}
+  {{- if eq $published.Year $year -}}
+    {{- $month := $published.Format "01" -}}
+    {{- $months.Add $month 1 -}}
+    {{- $peak = math.Max $peak ($months.Get $month) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $categories := slice -}}
+{{- range site.Taxonomies.categories.Alphabetical -}}
+  {{- $count := len (where .Page.RegularPages "Section" "posts") -}}
+  {{- if $count -}}
+    {{- $categories = $categories | append (dict "page" .Page "count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- $tagCount := 0 -}}
+{{- range site.Taxonomies.tags.Alphabetical -}}
+  {{- if where .Page.RegularPages "Section" "posts" }}{{ $tagCount = add $tagCount 1 }}{{ end -}}
+{{- end -}}
+
+{{- $traffic := partial "data/page.html" (dict "page" . "key" "stats" "fallback" dict) -}}
+{{- $live := site.Params.solitude.analytics.vercel.enable -}}
+{{- $comments := "—" -}}
+{{- $hasComments := and (ne $traffic.comments nil) (not (and $live $traffic.demo)) -}}
+{{- if $hasComments }}{{ $comments = lang.FormatNumber 0 $traffic.comments }}{{ end -}}
+{{- $views := "—" -}}
+{{- $day := $today -}}
+{{- if and (not $live) $traffic.days -}}
+  {{- $days := $traffic.days -}}
+  {{- if $traffic.demo }}{{ $day = (index (sort $days "date" "desc") 0).date }}{{ end -}}
+  {{- range first 1 (where $days "date" $day) -}}
+    {{- if ne .pv nil }}{{ $views = lang.FormatNumber 0 .pv }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="stats-page" id="stats-page" aria-labelledby="stats-title">
+  {{ if reflect.IsMap .Params.banner }}
+    {{ partial "page-heading.html" (dict "page" . "id" "stats-title") }}
+  {{ else }}
+    <header class="page-heading"><h1 id="stats-title">{{ .Title }}</h1></header>
+  {{ end }}
+  <dl class="stats-card stats-overview">
+    {{- $metrics := slice
+      (dict "label" "statsArticleCount" "icon" "fa-file-lines" "value" (lang.FormatNumber 0 (len $posts)))
+      (dict "label" "statsWordCount" "icon" "fa-font" "value" (lang.FormatNumber 0 $words))
+      (dict "label" "categories" "icon" "fa-folder" "value" (lang.FormatNumber 0 (len $categories)))
+      (dict "label" "tags" "icon" "fa-tags" "value" (lang.FormatNumber 0 $tagCount))
+      (dict "label" "comments" "icon" "fa-comment" "value" $comments "sample" (and $traffic.demo $hasComments))
+      (dict "label" "statsTodayViews" "icon" "fa-chart-simple" "value" $views "sample" (and $traffic.demo (ne $views "—"))) -}}
+    {{ range $metrics }}
+      <div class="stats-metric">
+        <dt><i class="solitude fas {{ .icon }}" aria-hidden="true"></i><span>{{ i18n .label }}</span>
+          {{- if .sample }}<small class="stats-sample">{{ i18n "statsSample" }}</small>{{ end -}}
+        </dt>
+        <dd
+          {{- if and (eq .label "comments") (not $hasComments) }} data-stats-comment-count{{ end -}}
+          {{- if eq .label "statsTodayViews" -}}
+            {{- if $live }} data-stats-live-today{{ end -}}
+            {{- if eq $views "—" }} title="{{ i18n "statsUnavailable" }}"
+            {{- else }} title="{{ $day }}"
+              {{- if not $traffic.demo }} data-stats-day="{{ $day }}" data-stats-timezone="{{ $zone }}"{{ end -}}
+            {{- end -}}
+          {{- end -}}
+        >{{ .value }}</dd>
+      </div>
+    {{ end }}
+  </dl>
+  {{ partial "pages/stats-traffic.html" (dict "traffic" $traffic "live" $live) }}
+  <div class="stats-details">
+    <section class="stats-card stats-publications" aria-labelledby="stats-publications-title">
+      <div class="stats-card-heading"><h2 id="stats-publications-title">{{ i18n "statsMonthlyPosts" }}</h2><span class="stats-period">{{ $year }}</span></div>
+      <ol class="stats-months">
+        {{- range seq 12 -}}
+          {{- $month := printf "%02d" . -}}
+          {{- $count := default 0 ($months.Get $month) -}}
+          {{- $height := div (mul 100.0 $count) $peak -}}
+          <li class="stats-month">
+            <div class="stats-month-plot"><div class="stats-month-bar" style="--stats-height: {{ printf "%.3f%%" $height | safeCSS }}"><span class="stats-month-count">{{ $count }}</span></div></div>
+            <time class="stats-month-label" datetime="{{ $year }}-{{ $month }}">{{ i18n "statsMonthLabel" (dict "Month" .) }}</time>
+          </li>
+        {{- end -}}
+      </ol>
+    </section>
+    <section class="stats-card stats-categories" aria-labelledby="stats-categories-title">
+      <h2 id="stats-categories-title">{{ i18n "statsCategoryDistribution" }}</h2>
+      {{ with $categories }}
+        <ul class="stats-category-list">
+          {{ range sort . "count" "desc" }}
+            {{- $percent := div (mul 100.0 .count) (len $posts) -}}
+            <li><a class="stats-category-row" href="{{ .page.RelPermalink }}">
+              <span class="stats-category-name">{{ .page.LinkTitle }}</span>
+              <span class="stats-category-track" aria-hidden="true"><span class="stats-category-bar" style="--stats-width: {{ printf "%.3f%%" $percent | safeCSS }}"></span></span>
+              <span class="stats-category-value">{{ .count }} ({{ lang.FormatNumber 0 $percent }}%)</span>
+            </a></li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <p class="stats-empty">{{ i18n "statsNoCategories" }}</p>
+      {{ end }}
+    </section>
+  </div>
+</section>

@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify the Vercel analytics function
+        run: node --test tests/vercel-stats.test.mjs
+
       - name: Download Hugo v0.164.0
         shell: bash
         run: |
@@ -42,6 +45,7 @@ jobs:
           test -f exampleSite/public/tags/index.html
           test -f exampleSite/public/about/index.html
           test -f exampleSite/public/links/index.html
+          test -f exampleSite/public/stats/index.html
           test -f exampleSite/public/404.html
           test -s exampleSite/public/css/atom.css
           test -s exampleSite/public/js/atom.js

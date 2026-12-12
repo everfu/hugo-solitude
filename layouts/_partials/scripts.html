@@ -1,4 +1,16 @@
 {{ $cfg := site.Params.solitude }}
+{{ if and $cfg.analytics.vercel.enable (not hugo.IsServer) (eq (os.Getenv "HUGO_VERCEL_ENV") "production") }}
+  {{ $collector := dict }}
+  {{ with os.Getenv "HUGO_VERCEL_OBSERVABILITY_CLIENT_CONFIG" }}
+    {{ $collector = (transform.Unmarshal .).analytics | default dict }}
+  {{ end }}
+  {{/* The collector observes History API navigation, including PJAX. Load it once per document. */}}
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="{{ $collector.scriptSrc | default "/_vercel/insights/script.js" }}"
+    {{- with $collector.viewEndpoint }} data-view-endpoint="{{ . }}"{{ end }}
+    {{- with $collector.eventEndpoint }} data-event-endpoint="{{ . }}"{{ end }}
+    {{- with $collector.sessionEndpoint }} data-session-endpoint="{{ . }}"{{ end }}></script>
+{{ end }}
 <script src="{{ $cfg.cdn.pjax }}"></script>
 <script defer src="{{ "js/third_party/waterfall.min.js" | relURL }}"></script>
 {{ if $cfg.lazyload.enable }}<script src="{{ $cfg.cdn.lazyload }}"></script>{{ end }}

@@ -632,13 +632,19 @@ const renderAggregateSurfaces = async () => {
 };
 
 const renderAggregateCount = async () => {
-  const target = document.getElementById("valine_allcount");
-  if (!target) return;
+  const targets = document.querySelectorAll<HTMLElement>("#valine_allcount, [data-stats-comment-count]");
+  if (!targets.length) return;
   try {
-    target.textContent = String(await fetchAggregateCount());
+    const count = String(await fetchAggregateCount());
+    targets.forEach(target => {
+      target.textContent = count;
+      target.removeAttribute("title");
+    });
   } catch {
-    target.textContent = "–";
-    target.title = commentText("error", "Unable to load comments");
+    targets.forEach(target => {
+      target.textContent = "–";
+      target.title = commentText("error", "Unable to load comments");
+    });
   }
 };
 

@@ -38,7 +38,7 @@
 {{ partial "style-link.html" (dict "asset" $content "slot" "content") }}
 
 {{ $pageStyle := false }}
-{{ if in (slice "about" "music" "brevity") $special }}
+{{ if in (slice "about" "music" "brevity" "stats") $special }}
   {{ $source := cond (eq $special "about") "css/solitude/about.css" (printf "css/solitude/pages/%s.css" $special) }}
   {{ $pageStyle = resources.Get $source | css.Build (merge $options (dict "targetPath" (printf "css/solitude-%s.css" $special))) }}
 {{ end }}

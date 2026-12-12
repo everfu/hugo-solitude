@@ -1,0 +1,49 @@
+{{- $hasSeries := and (not .live) (or .traffic.days .traffic.months) -}}
+<section class="stats-card stats-traffic" aria-labelledby="stats-traffic-title" data-stats-traffic{{ if .live }} data-stats-vercel{{ end }}>
+  <div class="stats-traffic-header">
+    <div class="stats-traffic-heading">
+      <h2 id="stats-traffic-title">{{ i18n "statsTrafficTitle" }}</h2>
+      {{ if .live }}<small>Vercel Web Analytics · UTC</small>{{ else if .traffic.demo }}<small>{{ i18n "statsTrafficDemo" }}</small>{{ end }}
+      <small data-trend-range></small>
+    </div>
+    <div class="stats-periods" role="group" aria-labelledby="stats-traffic-title">
+      <button type="button" data-period="days" disabled>{{ i18n "statsTrafficDays" }}</button>
+      <button type="button" data-period="months" disabled>{{ i18n "statsTrafficMonths" }}</button>
+    </div>
+  </div>
+  <div class="stats-trend-stage" {{ if not $hasSeries }}hidden{{ end }}>
+    <div class="stats-trend-plot" tabindex="-1" role="slider" aria-labelledby="stats-traffic-title" aria-describedby="stats-traffic-help" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+      <svg aria-hidden="true" focusable="false"></svg>
+    </div>
+    <div class="stats-trend-tip" aria-hidden="true" hidden>
+      <strong data-date></strong>
+      <span class="stats-pv">PV<b></b></span>
+      <span class="stats-uv">UV<b></b></span>
+    </div>
+  </div>
+  <p id="stats-traffic-help" hidden>{{ i18n "statsTrafficKeyboard" }}</p>
+  <p class="stats-trend-empty" role="status" {{ if $hasSeries }}hidden{{ end }}
+    {{ if .live }}data-loading="{{ i18n "statsTrafficLoading" }}" data-error="{{ i18n "statsTrafficError" }}" data-empty="{{ i18n "statsTrafficEmpty" }}"{{ end }}>
+    {{- if .live }}<noscript>{{ i18n "statsTrafficNeedsJs" }}</noscript>{{ else }}{{ i18n "statsTrafficEmpty" }}{{ end -}}
+  </p>
+  {{ if $hasSeries }}
+    <noscript>
+      <style>.stats-trend-stage,.stats-periods{display:none}</style>
+      {{ range slice "days" "months" }}
+        {{ with index $.traffic . }}
+          {{ with index (sort . "date" "desc") 0 }}
+            <p><time datetime="{{ .date }}">{{ .date }}</time> · PV {{ if ne .pv nil }}{{ lang.FormatNumber 0 .pv }}{{ else }}—{{ end }} · UV {{ if ne .uv nil }}{{ lang.FormatNumber 0 .uv }}{{ else }}—{{ end }}</p>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </noscript>
+  {{ end }}
+  <div class="stats-trend-legend" hidden><span class="stats-pv">PV</span><span class="stats-uv">UV</span></div>
+  {{ if .live }}
+    <div class="stats-traffic-heading" data-trend-meta hidden>
+      <small>{{ i18n "statsTrafficUpdated" }} <time></time> · {{ i18n "statsTrafficVisitorScope" }}</small>
+    </div>
+  {{ else }}
+    <script type="application/json" data-trend-series>{{ dict "days" .traffic.days "months" .traffic.months | jsonify | safeJS }}</script>
+  {{ end }}
+</section>

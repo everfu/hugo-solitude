@@ -162,3 +162,24 @@ randomSort: {other: Random order}
 sortLinks: {other: Change link order}
 scrollLeft: {other: Scroll left}
 scrollRight: {other: Scroll right}
+
+statsArticleCount: {other: "Articles"}
+statsWordCount: {other: "Total words"}
+statsTodayViews: {other: "Views today"}
+statsMonthlyPosts: {other: "Monthly posts"}
+statsCategoryDistribution: {other: "Categories by post count"}
+statsNoCategories: {other: "No categorized posts yet"}
+statsSample: {other: "Sample"}
+statsUnavailable: {other: "No data"}
+statsTrafficTitle: {other: "Traffic trends"}
+statsTrafficLoading: {other: "Loading traffic data…"}
+statsTrafficError: {other: "Traffic data is temporarily unavailable."}
+statsTrafficNeedsJs: {other: "Enable JavaScript to load traffic data."}
+statsTrafficUpdated: {other: "Updated"}
+statsTrafficVisitorScope: {other: "Vercel resets visitor identifiers daily. Returning visitors can be counted again on a different day."}
+statsTrafficDays: {other: "Last 30 days"}
+statsTrafficMonths: {other: "Last 12 months"}
+statsTrafficEmpty: {other: "No traffic data available"}
+statsTrafficDemo: {other: "Sample data"}
+statsTrafficKeyboard: {other: "Use the left and right arrow keys to explore the chart"}
+statsMonthLabel: {other: "{{ .Month }}"}

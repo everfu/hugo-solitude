@@ -162,3 +162,24 @@ randomSort: {other: 随机排序}
 sortLinks: {other: 切换排序方式}
 scrollLeft: {other: 向左滚动}
 scrollRight: {other: 向右滚动}
+
+statsArticleCount: {other: "文章总数"}
+statsWordCount: {other: "全站字数"}
+statsTodayViews: {other: "今日访问"}
+statsMonthlyPosts: {other: "月度发文"}
+statsCategoryDistribution: {other: "分类分布"}
+statsNoCategories: {other: "暂无文章分类"}
+statsSample: {other: "示例"}
+statsUnavailable: {other: "暂无数据"}
+statsTrafficTitle: {other: "访问趋势"}
+statsTrafficLoading: {other: "正在读取访问数据…"}
+statsTrafficError: {other: "暂时无法获取访问数据。"}
+statsTrafficNeedsJs: {other: "请启用 JavaScript 以查看访问数据。"}
+statsTrafficUpdated: {other: "更新于"}
+statsTrafficVisitorScope: {other: "Vercel 每天重置访客标识，同一人跨天访问可能重复计入 UV。"}
+statsTrafficDays: {other: "近30天"}
+statsTrafficMonths: {other: "近12个月"}
+statsTrafficEmpty: {other: "暂无访问数据"}
+statsTrafficDemo: {other: "示例数据"}
+statsTrafficKeyboard: {other: "使用左右方向键查看数据"}
+statsMonthLabel: {other: "{{ .Month }}月"}

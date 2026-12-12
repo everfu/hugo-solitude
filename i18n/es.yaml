@@ -162,3 +162,24 @@ randomSort: {other: Orden aleatorio}
 sortLinks: {other: Cambiar orden}
 scrollLeft: {other: Desplazar a la izquierda}
 scrollRight: {other: Desplazar a la derecha}
+
+statsArticleCount: {other: "Artículos"}
+statsWordCount: {other: "Palabras en total"}
+statsTodayViews: {other: "Visitas de hoy"}
+statsMonthlyPosts: {other: "Publicaciones por mes"}
+statsCategoryDistribution: {other: "Distribución por categoría"}
+statsNoCategories: {other: "Aún no hay artículos con categoría"}
+statsSample: {other: "Ejemplo"}
+statsUnavailable: {other: "Sin datos"}
+statsTrafficTitle: {other: "Tendencia de visitas"}
+statsTrafficLoading: {other: "Cargando los datos de visitas…"}
+statsTrafficError: {other: "Los datos de visitas no están disponibles en este momento."}
+statsTrafficNeedsJs: {other: "Activa JavaScript para cargar los datos de visitas."}
+statsTrafficUpdated: {other: "Actualizado"}
+statsTrafficVisitorScope: {other: "Vercel renueva los identificadores de los visitantes cada día. Una misma persona puede volver a contarse en otro día."}
+statsTrafficDays: {other: "Últimos 30 días"}
+statsTrafficMonths: {other: "Últimos 12 meses"}
+statsTrafficEmpty: {other: "No hay datos de visitas"}
+statsTrafficDemo: {other: "Datos de ejemplo"}
+statsTrafficKeyboard: {other: "Usa las flechas izquierda y derecha para explorar el gráfico"}
+statsMonthLabel: {other: "{{ .Month }}"}

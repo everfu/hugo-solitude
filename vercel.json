@@ -6,6 +6,6 @@
       "HUGO_VERSION": "0.165.0"
     }
   },
-  "buildCommand": "hugo --source exampleSite --themesDir \"$(dirname \"$PWD\")\" --theme \"$(basename \"$PWD\")\" --destination public --cleanDestinationDir --gc --minify",
+  "buildCommand": "HUGO_VERCEL_ENV=\"$VERCEL_ENV\" HUGO_VERCEL_OBSERVABILITY_CLIENT_CONFIG=\"$VERCEL_OBSERVABILITY_CLIENT_CONFIG\" hugo --source exampleSite --themesDir \"$(dirname \"$PWD\")\" --theme \"$(basename \"$PWD\")\" --destination public --cleanDestinationDir --gc --minify",
   "outputDirectory": "exampleSite/public"
 }

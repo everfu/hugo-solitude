@@ -1691,6 +1691,11 @@ Solitude.refresh = async () => {
     initializeMusicPlayer();
     lifecycle.add(() => Solitude.musicPlayer?.destroy?.());
   }
+  if (document.querySelector("[data-stats-traffic]")) {
+    const { initStatsTraffic } = await import("./stats-traffic");
+    if (pageSignal.aborted) return;
+    initStatsTraffic(pageSignal);
+  }
   if (page === "archives") {
     const { archivePageController, initArchivePage } = await import("./archive-page");
     initArchivePage();
