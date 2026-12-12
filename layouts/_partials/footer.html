@@ -56,7 +56,7 @@
       </div>
       <div class="beian-group">
         {{ range $cfg.footer.beian }}
-          <a class="footer-bar-link" href="{{ .url }}" title="{{ .name }}">
+          <a class="footer-bar-link" href="{{ .url }}" title="{{ .name }}" target="_blank" rel="noopener noreferrer">
             {{ with .icon }}<img class="beian-icon" src="{{ . | relURL }}" alt="">{{ end }}
             <span class="beian-name">{{ .name }}</span>
           </a>
