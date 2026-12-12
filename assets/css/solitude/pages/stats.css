@@ -7,37 +7,13 @@
   --stats-ease: cubic-bezier(.2, .75, .25, 1);
 }
 
-.stats-shell .layout#content-inner,
-.stats-shell #page-header #nav-group {
+.stats-shell .layout#content-inner {
   width: var(--stats-shell-width);
   max-width: none;
   padding-inline: 0;
 }
 
 .stats-shell .layout #page { padding: 0; }
-.stats-shell #page-header:not(.nav-fixed) #nav {
-  background: var(--efu-card-bg);
-  border-bottom: 1px solid var(--efu-card-border);
-}
-
-.stats-shell #nav #blog_name { left: 0; }
-.stats-shell #nav #nav-right { right: 0; }
-.stats-shell .back-home-button-icon { display: none; }
-.stats-shell .back-home-button::before,
-.stats-shell #blog_name:not(:has(.back-home-button)) #site-name:has(.title)::before,
-.stats-footer-brand::before {
-  content: "";
-  display: block;
-  width: 30px;
-  height: 30px;
-  background: var(--efu-theme);
-  mask: var(--stats-brand-mark) center / contain no-repeat;
-}
-
-.stats-shell .back-home-button:hover::before { background: var(--efu-nav-hover-text); }
-.stats-shell #nav .menus_item:has([aria-current="page"]):not(:hover) > .site-page {
-  color: var(--efu-theme);
-}
 
 .stats-page {
   --stats-radius: 18px;
@@ -183,7 +159,14 @@
 .stats-footer > summary i { margin-inline-start: 4px; font-size: 10px; }
 .stats-footer[open] > summary i { transform: rotate(180deg); }
 .stats-footer-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
-.stats-footer-brand::before { width: 21px; height: 21px; background: currentColor; }
+.stats-footer-brand::before {
+  content: "";
+  display: block;
+  width: 21px;
+  height: 21px;
+  background: currentColor;
+  mask: var(--stats-brand-mark) center / contain no-repeat;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .stats-metric { animation: stats-metric-in .35s var(--stats-ease) backwards; }
@@ -201,16 +184,6 @@
 @media (max-width: 900px) {
   .stats-shell { --stats-shell-width: calc(100% - 40px); }
   .stats-metric-posts, .stats-metric-small { padding-inline: 14px; }
-}
-
-@media (max-width: 768px) {
-  .stats-shell #blog_name #site-name:has(.title)::before {
-    content: "";
-    width: 26px;
-    height: 26px;
-    background: var(--efu-theme);
-    mask: var(--stats-brand-mark) center / contain no-repeat;
-  }
 }
 
 @media (max-width: 680px) {
