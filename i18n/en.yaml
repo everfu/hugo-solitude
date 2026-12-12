@@ -167,6 +167,7 @@ statsArticleCount: {other: "Articles"}
 statsWordCount: {other: "Total words"}
 statsTodayViews: {other: "Views today"}
 statsMonthlyPosts: {other: "Monthly posts"}
+statsPostCount: {one: "{{ .Count }} post", other: "{{ .Count }} posts"}
 statsCategoryDistribution: {other: "Categories by post count"}
 statsNoCategories: {other: "No categorized posts yet"}
 statsSample: {other: "Sample"}

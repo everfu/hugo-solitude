@@ -3,8 +3,7 @@
   <div class="stats-traffic-header">
     <div class="stats-traffic-heading">
       <h2 id="stats-traffic-title">{{ i18n "statsTrafficTitle" }}</h2>
-      {{ if .live }}<small>Vercel Web Analytics · UTC</small>{{ else if .traffic.demo }}<small>{{ i18n "statsTrafficDemo" }}</small>{{ end }}
-      <small data-trend-range></small>
+      {{ if .live }}<small class="stats-source">Vercel Web Analytics · UTC</small>{{ else if .traffic.demo }}<small class="stats-source">{{ i18n "statsTrafficDemo" }}</small>{{ end }}
     </div>
     <div class="stats-periods" role="group" aria-labelledby="stats-traffic-title">
       <button type="button" data-period="days" disabled>{{ i18n "statsTrafficDays" }}</button>
@@ -13,7 +12,16 @@
   </div>
   <div class="stats-trend-stage" {{ if not $hasSeries }}hidden{{ end }}>
     <div class="stats-trend-plot" tabindex="-1" role="slider" aria-labelledby="stats-traffic-title" aria-describedby="stats-traffic-help" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
-      <svg aria-hidden="true" focusable="false"></svg>
+      <svg aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="stats-pv-wash" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="var(--stats-pv-color)" stop-opacity=".22"/>
+            <stop offset="1" stop-color="var(--stats-pv-color)" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <g data-trend-axes></g>
+        <g data-trend-series-layer></g>
+      </svg>
     </div>
     <div class="stats-trend-tip" aria-hidden="true" hidden>
       <strong data-date></strong>
@@ -22,10 +30,13 @@
     </div>
   </div>
   <p id="stats-traffic-help" hidden>{{ i18n "statsTrafficKeyboard" }}</p>
-  <p class="stats-trend-empty" role="status" {{ if $hasSeries }}hidden{{ end }}
-    {{ if .live }}data-loading="{{ i18n "statsTrafficLoading" }}" data-error="{{ i18n "statsTrafficError" }}" data-empty="{{ i18n "statsTrafficEmpty" }}"{{ end }}>
-    {{- if .live }}<noscript>{{ i18n "statsTrafficNeedsJs" }}</noscript>{{ else }}{{ i18n "statsTrafficEmpty" }}{{ end -}}
-  </p>
+  <div class="stats-trend-empty" {{ if $hasSeries }}hidden{{ end }}>
+    <i class="solitude fas fa-chart-line" aria-hidden="true"></i>
+    <span role="status" data-trend-status
+      {{ if .live }}data-loading="{{ i18n "statsTrafficLoading" }}" data-error="{{ i18n "statsTrafficError" }}" data-empty="{{ i18n "statsTrafficEmpty" }}"{{ end }}>
+      {{- if .live }}<noscript>{{ i18n "statsTrafficNeedsJs" }}</noscript>{{ else }}{{ i18n "statsTrafficEmpty" }}{{ end -}}
+    </span>
+  </div>
   {{ if $hasSeries }}
     <noscript>
       <style>.stats-trend-stage,.stats-periods{display:none}</style>
@@ -38,9 +49,12 @@
       {{ end }}
     </noscript>
   {{ end }}
-  <div class="stats-trend-legend" hidden><span class="stats-pv">PV</span><span class="stats-uv">UV</span></div>
+  <div class="stats-trend-legend" hidden>
+    <span class="stats-pv">PV</span><span class="stats-uv">UV</span>
+    <small data-trend-range></small>
+  </div>
   {{ if .live }}
-    <div class="stats-traffic-heading" data-trend-meta hidden>
+    <div class="stats-trend-meta" data-trend-meta hidden>
       <small>{{ i18n "statsTrafficUpdated" }} <time></time> · {{ i18n "statsTrafficVisitorScope" }}</small>
     </div>
   {{ else }}

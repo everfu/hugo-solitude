@@ -167,6 +167,7 @@ statsArticleCount: {other: "文章總數"}
 statsWordCount: {other: "全站字數"}
 statsTodayViews: {other: "今日瀏覽"}
 statsMonthlyPosts: {other: "每月發文"}
+statsPostCount: {other: "{{ .Count }} 篇"}
 statsCategoryDistribution: {other: "分類分布"}
 statsNoCategories: {other: "暫無文章分類"}
 statsSample: {other: "範例"}

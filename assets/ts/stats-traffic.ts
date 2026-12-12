@@ -40,9 +40,31 @@ function svgNode(tag: string, attributes: Record<string, string | number>, label
   return node;
 }
 
+function observeDetailCards(root: HTMLElement, signal: AbortSignal) {
+  const cards = root.closest(".stats-page")?.querySelectorAll(".stats-details > .stats-card");
+  if (!cards?.length || !("IntersectionObserver" in window)) return;
+  let remaining = cards.length;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("stats-in-view");
+      observer.unobserve(entry.target);
+      remaining--;
+    }
+    if (!remaining) disconnect();
+  });
+  function disconnect() {
+    observer.disconnect();
+    signal.removeEventListener("abort", disconnect);
+  }
+  cards.forEach(card => observer.observe(card));
+  signal.addEventListener("abort", disconnect, { once: true });
+}
+
 export function initStatsTraffic(signal: AbortSignal) {
   const root = document.querySelector<HTMLElement>("[data-stats-traffic]");
   if (!root || signal.aborted) return;
+  observeDetailCards(root, signal);
   if (root.hasAttribute("data-stats-vercel")) {
     void loadVercelTraffic(root, signal);
     return;
@@ -64,7 +86,7 @@ export function initStatsTraffic(signal: AbortSignal) {
 }
 
 async function loadVercelTraffic(root: HTMLElement, signal: AbortSignal) {
-  const status = root.querySelector<HTMLElement>(".stats-trend-empty")!;
+  const status = root.querySelector<HTMLElement>("[data-trend-status]")!;
   status.textContent = status.dataset.loading!;
   try {
     const response = await fetch("/api/stats", { mode: "same-origin", headers: { Accept: "application/json" }, signal });
@@ -102,11 +124,16 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
   const plot = root.querySelector<HTMLElement>(".stats-trend-plot")!;
   const tip = root.querySelector<HTMLElement>(".stats-trend-tip")!;
   const svg = plot.querySelector("svg")!;
+  const axes = svg.querySelector<SVGGElement>("[data-trend-axes]")!;
+  const seriesLayer = svg.querySelector<SVGGElement>("[data-trend-series-layer]")!;
   const legend = root.querySelector<HTMLElement>(".stats-trend-legend")!;
   const empty = root.querySelector<HTMLElement>(".stats-trend-empty")!;
   const dateRange = root.querySelector<HTMLElement>("[data-trend-range]")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-period]");
   const numbers = new Intl.NumberFormat(document.documentElement.lang || undefined);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reveal: Animation | undefined;
+  let revealPending = false;
   let period: Period = periods.days.length ? "days" : "months";
   let active = -1;
   let left = 48;
@@ -117,6 +144,11 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
   const x = (i: number) => left + i * (right - left) / (periods[period].length - 1);
   const y = (value: number) => bottom - value / maximum * (bottom - top);
   const print = (value?: number) => value === undefined ? "—" : numbers.format(value);
+
+  function stopReveal() {
+    reveal?.cancel();
+    reveal = undefined;
+  }
 
   function select(index: number, visible: boolean) {
     const points = periods[period];
@@ -130,6 +162,7 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     svg.querySelector(".stats-trend-selection")?.remove();
     tip.hidden = !visible;
     if (!visible) return;
+    stopReveal();
     const lineX = x(active);
     const selection = svgNode("g", { class: "stats-trend-selection" });
     selection.append(svgNode("line", { x1: lineX, x2: lineX, y1: top, y2: bottom }));
@@ -160,29 +193,30 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     right = width - 12;
     bottom = height - 29;
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-    svg.replaceChildren();
+    const ticks = document.createDocumentFragment();
+    const series = document.createDocumentFragment();
     for (let i = 0; i <= 4; i++) {
       const value = i * step;
       const tickY = y(value);
-      svg.append(svgNode("line", { class: "stats-trend-grid", x1: left, x2: right, y1: tickY, y2: tickY }));
-      svg.append(svgNode("text", { x: left - 8, y: tickY + 4, "text-anchor": "end" }, numbers.format(value)));
+      ticks.append(svgNode("line", { class: "stats-trend-grid", x1: left, x2: right, y1: tickY, y2: tickY }));
+      ticks.append(svgNode("text", { x: left - 8, y: tickY + 4, "text-anchor": "end" }, numbers.format(value)));
     }
     const last = points.length - 1;
-    const labelWidth = period === "months" ? 78 : 45;
-    const slots = Math.max(1, Math.floor((right - left) / labelWidth));
-    const stride = Math.ceil(last / slots);
-    const tickIndices = [0];
-    for (let index = stride; index <= last - stride; index += stride) tickIndices.push(index);
-    tickIndices.push(last);
-    for (const index of tickIndices) {
+    const monthly = period === "months";
+    const maxIntervals = monthly ? 5 : 6;
+    const minSpacing = monthly ? 100 : 82;
+    const intervals = Math.min(maxIntervals, Math.max(1, Math.floor((right - left) / minSpacing)));
+    for (let tick = 0; tick <= intervals; tick++) {
+      const index = Math.round(tick * last / intervals);
       const label = period === "days" ? points[index].date.slice(5) : points[index].date;
       const anchor = index === 0 ? "start" : index === last ? "end" : "middle";
-      svg.append(svgNode("text", { x: x(index), y: height - 6, "text-anchor": anchor }, label));
+      ticks.append(svgNode("text", { x: x(index), y: height - 6, "text-anchor": anchor }, label));
     }
     for (const key of ["pv", "uv"] as const) {
       // Restart each path after a missing observation so gaps never imply zero traffic.
       let segment: string[] = [];
       let startX = left;
+      const lastObserved = points.map(point => point[key] !== undefined).lastIndexOf(true);
       points.forEach((point, i) => {
         const value = point[key];
         if (value === undefined) return;
@@ -190,21 +224,32 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
         segment.push(x(i) + "," + y(value));
         if (points[i + 1]?.[key] !== undefined) return;
         const coordinates = segment.join(" ");
-        if (key === "pv") {
-          svg.append(svgNode("polygon", { class: "stats-trend-fill", points: startX + "," + bottom + " " + coordinates + " " + x(i) + "," + bottom }));
+        if (segment.length > 1) {
+          if (key === "pv") {
+            series.append(svgNode("polygon", { class: "stats-trend-fill", points: startX + "," + bottom + " " + coordinates + " " + x(i) + "," + bottom }));
+          }
+          series.append(svgNode("polyline", { class: "stats-trend-line stats-" + key, points: coordinates }));
         }
-        svg.append(svgNode("polyline", { class: "stats-trend-line stats-" + key, points: coordinates }));
+        if (segment.length === 1 || i === lastObserved) {
+          series.append(svgNode("circle", { class: "stats-trend-point stats-" + key, cx: x(i), cy: y(value), r: 3.5 }));
+        }
         segment = [];
       });
-      points.forEach((point, i) => {
-        const value = point[key];
-        if (value !== undefined) svg.append(svgNode("circle", { class: "stats-trend-point stats-" + key, cx: x(i), cy: y(value), r: 2.6 }));
-      });
     }
+    axes.replaceChildren(ticks);
+    seriesLayer.replaceChildren(series);
+    if (revealPending && !reducedMotion.matches) {
+      reveal = seriesLayer.animate?.(
+        [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }],
+        { duration: 560, easing: "cubic-bezier(.22,.7,.25,1)" }
+      );
+    }
+    revealPending = false;
     select(active < 0 ? points.length - 1 : active, !tip.hidden);
   }
 
   function switchPeriod(next: Period) {
+    stopReveal();
     period = next;
     const size = periods[period].length;
     buttons.forEach(button => {
@@ -217,13 +262,20 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     const points = periods[period];
     dateRange.textContent = size ? points[0].date + " – " + points[size - 1].date : "";
     plot.tabIndex = size ? 0 : -1;
-    plot.setAttribute("aria-valuemax", String(size));
+    plot.setAttribute("aria-valuemax", String(Math.max(1, size)));
     active = -1;
     tip.hidden = true;
+    revealPending = size > 0;
     draw();
   }
 
-  buttons.forEach(button => button.addEventListener("click", () => switchPeriod(button.dataset.period as Period), { signal }));
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const next = button.dataset.period as Period;
+    if (next !== period) switchPeriod(next);
+  }, { signal }));
+  reducedMotion.addEventListener("change", event => {
+    if (event.matches) stopReveal();
+  }, { signal });
   const inspect = (event: PointerEvent) => {
     const position = (event.clientX - plot.getBoundingClientRect().left - left) / (right - left);
     select(Math.round(position * (periods[period].length - 1)), true);
@@ -252,5 +304,8 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
   switchPeriod(period);
   const observer = new ResizeObserver(draw);
   observer.observe(plot);
-  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    stopReveal();
+  }, { once: true });
 }

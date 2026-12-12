@@ -57,8 +57,8 @@
       (dict "label" "tags" "icon" "fa-tags" "value" (lang.FormatNumber 0 $tagCount))
       (dict "label" "comments" "icon" "fa-comment" "value" $comments "sample" (and $traffic.demo $hasComments))
       (dict "label" "statsTodayViews" "icon" "fa-chart-simple" "value" $views "sample" (and $traffic.demo (ne $views "—"))) -}}
-    {{ range $metrics }}
-      <div class="stats-metric">
+    {{ range $index, $metric := $metrics }}
+      <div class="stats-metric{{ if eq .label "statsTodayViews" }} stats-metric-today{{ end }}" style="--stats-order: {{ $index }}">
         <dt><i class="solitude fas {{ .icon }}" aria-hidden="true"></i><span>{{ i18n .label }}</span>
           {{- if .sample }}<small class="stats-sample">{{ i18n "statsSample" }}</small>{{ end -}}
         </dt>
@@ -78,13 +78,16 @@
   {{ partial "pages/stats-traffic.html" (dict "traffic" $traffic "live" $live) }}
   <div class="stats-details">
     <section class="stats-card stats-publications" aria-labelledby="stats-publications-title">
-      <div class="stats-card-heading"><h2 id="stats-publications-title">{{ i18n "statsMonthlyPosts" }}</h2><span class="stats-period">{{ $year }}</span></div>
+      <div class="stats-card-heading">
+        <h2 id="stats-publications-title">{{ i18n "statsMonthlyPosts" }}</h2>
+        <span class="stats-period"><i class="solitude fas fa-calendar-days" aria-hidden="true"></i>{{ $year }}</span>
+      </div>
       <ol class="stats-months">
         {{- range seq 12 -}}
           {{- $month := printf "%02d" . -}}
           {{- $count := default 0 ($months.Get $month) -}}
           {{- $height := div (mul 100.0 $count) $peak -}}
-          <li class="stats-month">
+          <li class="stats-month{{ if not $count }} stats-month-zero{{ end }}" style="--stats-order: {{ sub . 1 }}">
             <div class="stats-month-plot"><div class="stats-month-bar" style="--stats-height: {{ printf "%.3f%%" $height | safeCSS }}"><span class="stats-month-count">{{ $count }}</span></div></div>
             <time class="stats-month-label" datetime="{{ $year }}-{{ $month }}">{{ i18n "statsMonthLabel" (dict "Month" .) }}</time>
           </li>
@@ -95,12 +98,12 @@
       <h2 id="stats-categories-title">{{ i18n "statsCategoryDistribution" }}</h2>
       {{ with $categories }}
         <ul class="stats-category-list">
-          {{ range sort . "count" "desc" }}
+          {{ range $index, $category := sort . "count" "desc" }}
             {{- $percent := div (mul 100.0 .count) (len $posts) -}}
-            <li><a class="stats-category-row" href="{{ .page.RelPermalink }}">
+            <li style="--stats-order: {{ math.Min $index 5 }}"><a class="stats-category-row" href="{{ .page.RelPermalink }}">
               <span class="stats-category-name">{{ .page.LinkTitle }}</span>
+              <span class="stats-category-value">{{ i18n "statsPostCount" .count }} <strong>{{ lang.FormatNumber 0 $percent }}%</strong></span>
               <span class="stats-category-track" aria-hidden="true"><span class="stats-category-bar" style="--stats-width: {{ printf "%.3f%%" $percent | safeCSS }}"></span></span>
-              <span class="stats-category-value">{{ .count }} ({{ lang.FormatNumber 0 $percent }}%)</span>
             </a></li>
           {{ end }}
         </ul>

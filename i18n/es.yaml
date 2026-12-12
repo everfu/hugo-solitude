@@ -167,6 +167,7 @@ statsArticleCount: {other: "Artículos"}
 statsWordCount: {other: "Palabras en total"}
 statsTodayViews: {other: "Visitas de hoy"}
 statsMonthlyPosts: {other: "Publicaciones por mes"}
+statsPostCount: {one: "{{ .Count }} artículo", other: "{{ .Count }} artículos"}
 statsCategoryDistribution: {other: "Distribución por categoría"}
 statsNoCategories: {other: "Aún no hay artículos con categoría"}
 statsSample: {other: "Ejemplo"}
