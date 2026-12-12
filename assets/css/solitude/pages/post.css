@@ -100,15 +100,16 @@ body[data-type="post"] {
   }
 }
 
-.post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator):hover,
-.post #post-info #post-meta .meta-secondline > a.post-meta-pv:hover {
-  background: var(--post-ink);
-  color: var(--post-surface);
+@media (prefers-reduced-motion: no-preference) {
+  .post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator),
+  .post #post-info #post-meta .meta-secondline > a.post-meta-pv {
+    transition: background-color var(--efu-motion-fast);
+  }
 }
 
-.post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator):hover a,
-.post #post-info #post-meta .meta-secondline > a.post-meta-pv:hover a {
-  color: inherit;
+.post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator):is(:hover, :focus-within),
+.post #post-info #post-meta .meta-secondline > a.post-meta-pv:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--post-surface) 60%, var(--post-shade));
 }
 
 .post #post-info #post-meta .meta-secondline .post-meta-separator {
@@ -252,6 +253,56 @@ body[data-type="post"] {
   #post #post-info {
     min-height: 250px;
   }
+}
+
+.post-content > .expire {
+  --expire-accent: color-mix(in srgb, var(--post-accent-text) 80%, var(--efu-fontcolor));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--post-surface) 24%, var(--efu-card-bg));
+  border-radius: var(--efu-radius-md);
+  background: color-mix(in srgb, var(--post-surface) 8%, var(--efu-card-bg));
+  color: var(--efu-fontcolor);
+  font-size: 0.875em;
+  line-height: 1.6;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.post-content > .expire:first-child {
+  margin-block-end: 1rem;
+}
+
+.post-content > .expire:last-child {
+  margin-block-start: 1rem;
+}
+
+.post-content > .expire:first-child + h2 {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.expire > .expire__icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--post-surface) 14%, transparent);
+  color: var(--expire-accent);
+}
+
+.expire__icon > i {
+  font-size: 12px;
+}
+
+.expire__days {
+  margin-inline: 0.16em;
+  color: var(--expire-accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .relatedPosts {

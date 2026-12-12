@@ -1356,9 +1356,9 @@ class tabs {
     if (expire.time > ex) return;
     const ele = document.createElement("div");
     ele.className = "expire";
-    ele.innerHTML = `<i class="solitude fas fa-circle-exclamation"></i>${
-      expire.text_prev
-    }${-(expire.time - ex)}${expire.text_next}`;
+    ele.setAttribute("role", "note");
+    ele.innerHTML = `<span class="expire__icon" aria-hidden="true"><i class="solitude fas fa-clock-rotate-left"></i></span>
+      <span>${expire.text_prev}<b class="expire__days">${ex - expire.time}</b>${expire.text_next}</span>`;
     const articleContainer = document.querySelector(".article-container");
     articleContainer.insertAdjacentElement(
       expire.position === "top" ? "afterbegin" : "beforeend",
