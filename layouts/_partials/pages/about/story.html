@@ -1,6 +1,8 @@
 {{- $section := .section -}}
+{{- $content := $section.content -}}
+{{- if reflect.IsSlice $content }}{{ $content = delimit $content "\n\n" }}{{ end -}}
 <article class="author-content-item about-story">
   {{ with $section.label }}<p class="author-content-item-tips">{{ . }}</p>{{ end }}
   <h2 class="author-content-item-title">{{ $section.title }}</h2>
-  <div class="about-story-content">{{ $section.content | markdownify }}</div>
+  <div class="about-story-content">{{ $content | markdownify }}</div>
 </article>

@@ -1,7 +1,8 @@
 ---
 title: 我的装备
 type: kit
-data: kit
+build:
+  publishResources: false
 aliases:
   - /kit/
 comment: true

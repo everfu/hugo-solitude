@@ -1,0 +1,19 @@
+{{- $data := .fallback -}}
+{{- if not (isset . "fallback") -}}
+  {{- $data = index hugo.Data .key | default dict -}}
+{{- end -}}
+{{- with .page -}}
+  {{- with .Resources.Get (printf "%s.jsonc" $.key) -}}
+    {{- /* Match quoted strings first so comment markers in URLs and text survive. */ -}}
+    {{- $json := replaceRE `("(?:[^"\\]|\\.)*")|//[^\r\n]*|(?s:/\*.*?\*/)` "${1} " (strings.TrimPrefix "\uFEFF" .Content) -}}
+    {{- $parsed := try (transform.Unmarshal (dict "format" "json") $json) -}}
+    {{- if $parsed.Err -}}
+      {{- errorf "Solitude: invalid %s in the %s page bundle: %s" .Name $.page.Path $parsed.Err -}}
+    {{- else -}}
+      {{- $data = $parsed.Value -}}
+    {{- end -}}
+  {{- else with or (.Resources.Get (printf "%s.toml" $.key)) (.Resources.Get (printf "%s.json" $.key)) -}}
+    {{- $data = transform.Unmarshal . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $data -}}
