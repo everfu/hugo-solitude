@@ -13,7 +13,9 @@ const loadFeatureModules = async () => {
   if (features.search === "local") requests.push(import("./search/local"));
   if (features.search === "algolia") requests.push(import("./search/algolia"));
   if (features.search === "docsearch") requests.push(import("./search/docsearch"));
-  if (features.friend_links) requests.push(import("./friend_links"));
+  if (features.friend_links || document.querySelector("[data-friend-links-list]")) {
+    requests.push(import("./friend_links"));
+  }
   if (features.keyboard) requests.push(import("./keyboard"));
   if (features.right_menu) requests.push(import("./right_menu"));
   if (features.translate) requests.push(import("./tw_cn"));
@@ -1807,7 +1809,7 @@ Solitude.refresh = async () => {
       )
     );
   randomlink && Solitude.randomLinksList?.();
-  Solitude.config.friend_links.async && Solitude.friendLinks?.init();
+  Solitude.friendLinks?.init();
   if (is_post) {
     initPostCoverTilt();
   }

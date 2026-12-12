@@ -150,11 +150,13 @@ commentHint: {other: 无需删除空行，直接输入评论即可}
 hello: {other: "好久不见，"}
 welcomeBack: {other: "欢迎回来，"}
 linksLoading: {other: 正在加载友链…}
+linksEmpty: {other: 暂无友链}
+linksData: {other: 查看友链数据}
 linksError: {other: 友链加载失败，请稍后重试。}
 retry: {other: 重新加载}
 randomLink: {other: 随机访问一个友链}
 visit: {other: 前往}
-defaultSort: {other: 默认排序}
+defaultSort: {other: 原始排列}
 randomSort: {other: 随机排序}
 sortLinks: {other: 切换排序方式}
 scrollLeft: {other: 向左滚动}

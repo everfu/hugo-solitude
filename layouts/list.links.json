@@ -1,3 +1,2 @@
-{{- $groups := slice -}}
-{{- with hugo.Data.links.links }}{{ $groups = . }}{{ else }}{{ with hugo.Data.links }}{{ $groups = . }}{{ end }}{{ end -}}
+{{- $groups := partialCached "data/links.html" . -}}
 {{- dict "links" $groups | jsonify -}}

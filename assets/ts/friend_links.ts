@@ -1,8 +1,9 @@
 import { Solitude } from "./core/api";
 
 (() => {
-  const config = Solitude.config.friend_links;
-  let request = null;
+  let siteConfig = Solitude.config;
+  let config = siteConfig.friend_links;
+  const requests = new Map();
 
   const createElement = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -18,20 +19,39 @@ import { Solitude } from "./core/api";
     const url = String(value);
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(url)) return url;
 
-    const root = Solitude.config.root || "/";
+    const root = config.base || "/";
     if (url.startsWith("/")) {
-      return root === "/" ? url : `${root.replace(/\/$/, "")}${url}`;
+      return url.startsWith(root) ? url : `${root.replace(/\/$/, "")}${url}`;
     }
     return `${root}${url}`;
+  };
+
+  const siteHref = (value) => {
+    const resolved = resolveSiteUrl(value);
+    if (!resolved) return "";
+    try {
+      const url = new URL(resolved, document.baseURI);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch {
+      return "";
+    }
+  };
+
+  const setSiteLink = (anchor, value) => {
+    const href = siteHref(value);
+    if (!href) return;
+    anchor.href = href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer nofollow";
   };
 
   const createImage = (src, alt, className) => {
     const image = createElement("img", className);
     image.alt = alt || "";
     image.loading = "lazy";
-    const resolvedSrc = resolveSiteUrl(src);
+    const resolvedSrc = resolveSiteUrl(src) || config.default_avatar;
 
-    if (Solitude.config.lazyload.enable) {
+    if (siteConfig.lazyload.enable) {
       image.src = config.placeholder || config.default_avatar;
       image.dataset.lazySrc = resolvedSrc;
     } else {
@@ -72,39 +92,19 @@ import { Solitude } from "./core/api";
     return tag;
   };
 
-  const createItemLink = (
-    item,
-    group,
-    { disconnected = false, normal = false, defaultOrder = 0 } = {}
-  ) => {
-    const wrapper = createElement(
-      "div",
-      `flink-list-item${normal ? " flink-lazy-pending" : ""}`
-    );
-    if (normal && item.tag) {
-      String(item.tag)
-        .split(/\s+/)
-        .filter(Boolean)
-        .forEach((className) => wrapper.classList.add(className));
+  const createItemLink = (item, group) => {
+    const wrapper = createElement("div", "flink-list-item");
+    const tag = createTag(item);
+    if (tag) {
+      wrapper.append(tag);
+      if (group.sort) wrapper.classList.add(...String(item.tag).split(/\s+/).filter(Boolean));
     }
-    if (normal) wrapper.dataset.defaultOrder = String(defaultOrder);
-    const tag = disconnected ? null : createTag(item);
-    if (tag && !normal) wrapper.append(tag);
 
     const anchor = createElement("a", "cf-friends-link");
-    anchor.href = disconnected ? "javascript:void(0);" : resolveSiteUrl(item.link);
+    setSiteLink(anchor, item.link);
     anchor.title = item.name || "";
-    if (!disconnected) {
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer nofollow";
-    }
-    const avatar = disconnected
-      ? config.default_avatar
-      : `${item.avatar || ""}${group.suffix || ""}`;
-    anchor.append(
-      createImage(avatar, item.name, "flink-avatar cf-friends-avatar"),
-      createElement("div", "img-alt is-center", item.name)
-    );
+    const avatar = item.avatar ? `${item.avatar}${group.suffix || ""}` : "";
+    anchor.append(createImage(avatar, "", "flink-avatar cf-friends-avatar no-lightbox"));
 
     const info = createElement("div", "flink-item-info");
     info.append(createElement("span", "flink-item-name cf-friends-name", item.name));
@@ -116,134 +116,58 @@ import { Solitude } from "./core/api";
     return wrapper;
   };
 
-  const createItemGroup = (
-    group,
-    { disconnected = false, normal = false, id = "", initialSort = "default" } = {}
-  ) => {
-    const list = createElement(
-      "div",
-      disconnected
-        ? "flink-list cf-friends-lost-contact mini"
-        : normal
-          ? "flink-list normal-five-row-horizontal js-normal-sortable"
-          : "flink-list"
-    );
-    if (id) list.id = id;
-    if (normal) list.dataset.initialSort = initialSort;
-    const fragment = document.createDocumentFragment();
-    const entries = group.link_list.map((item, defaultOrder) => ({
-      item,
-      defaultOrder,
-    }));
-    const orderedEntries = initialSort === "random" ? shuffle(entries) : entries;
-    orderedEntries.forEach(({ item, defaultOrder }) =>
-      fragment.append(
-        createItemLink(item, group, { disconnected, normal, defaultOrder })
-      )
-    );
-    list.append(fragment);
-    return list;
+  const setSortMode = (button: HTMLButtonElement, random: boolean) => {
+    button.dataset.sortMode = random ? "random" : "default";
+    button.setAttribute("aria-pressed", String(random));
+    button.querySelector("span").textContent = random ? config.random_sort : config.default_sort;
+    button.title = `${config.sort_label} · ${random ? config.default_sort : config.random_sort}`;
   };
 
-  const createGroupHeading = (group, count) => {
-    const heading = createElement(
-      "h2",
-      "",
-      `${group.class_name || ""} (${count})`
-    );
-    if (!group.title_link || !group.title_link_text) return heading;
-
-    const titleBar = createElement("div", "power_title_bar");
-    const linkWrapper = createElement("div", "title-h2-a-right");
-    const link = createElement("a", "", group.title_link_text);
-    link.href = resolveSiteUrl(group.title_link);
-    linkWrapper.append(link);
-    titleBar.append(heading, linkWrapper);
-    return titleBar;
-  };
-
-  const createNormalHeading = (group, count, listId, sortMode) => {
+  const createGroupHeading = (group, listId) => {
     const row = createElement("div", "flink-normal-title-row");
     const content = createElement("div", "flink-normal-title-content");
-    content.append(
-      createElement("h2", "", `${group.class_name || ""} (${count})`),
-      createElement("div", "flink-desc", group.descr || "")
-    );
+    const heading = createElement("h2", "", group.class_name);
+    heading.id = `${listId}-title`;
+    heading.append(" ", createElement("span", "flink-title-count", group.link_list.length));
+    content.append(heading);
+    const description = group.class_desc || group.descr;
+    if (description) content.append(createElement("div", "flink-desc", description));
 
     const controls = createElement("div", "flink-normal-scroll-controls");
-    controls.dataset.target = listId;
+    const href = siteHref(group.title_link);
+    if (href && group.title_link_text) {
+      const link = createElement("a", "flink-group-link", group.title_link_text);
+      link.href = href;
+      controls.append(link);
+    }
+
     const sort = createElement("button", "flink-normal-sort-btn");
     sort.type = "button";
-    sort.dataset.target = listId;
-    sort.dataset.sortMode = sortMode;
-    sort.setAttribute("aria-label", config.sort_label);
-    sort.append(
-      createElement(
-        "span",
-        "",
-        sortMode === "default" ? config.default_sort : config.random_sort
-      )
-    );
+    sort.disabled = group.link_list.length < 2;
+    sort.setAttribute("aria-label", `${config.sort_label} (${config.default_sort} / ${config.random_sort})`);
+    sort.setAttribute("aria-controls", listId);
+    const sortIcon = createElement("i", "solitude fas fa-shuffle");
+    sortIcon.setAttribute("aria-hidden", "true");
+    sort.append(sortIcon, createElement("span"));
+    setSortMode(sort, !sort.disabled);
     controls.append(sort);
 
     [
-      ["left", config.scroll_left, "solitude fas fa-chevron-left"],
-      ["right", config.scroll_right, "solitude fas fa-chevron-right"],
-    ].forEach(([direction, label, iconClass]) => {
+      ["left", config.scroll_left],
+      ["right", config.scroll_right],
+    ].forEach(([direction, label]) => {
       const button = createElement("button", "flink-normal-scroll-btn");
       button.type = "button";
+      button.disabled = true;
       button.dataset.direction = direction;
       button.setAttribute("aria-label", label);
+      button.setAttribute("aria-controls", listId);
       button.title = label;
-      button.append(createElement("i", iconClass));
       controls.append(button);
     });
 
     row.append(content, controls);
     return row;
-  };
-
-  const bindNormalControls = (target) => {
-    target.querySelectorAll(".flink-normal-sort-btn").forEach((button) => {
-      if (button.dataset.bound === "true") return;
-      button.dataset.bound = "true";
-      button.addEventListener("click", () => {
-        const list = document.getElementById(button.dataset.target);
-        if (!list) return;
-        const items = Array.from(list.children);
-        const nextMode =
-          button.dataset.sortMode === "default" ? "random" : "default";
-        const orderedItems =
-          nextMode === "random"
-            ? shuffle(items)
-            : items.sort(
-                (left, right) =>
-                  Number(left.dataset.defaultOrder) -
-                  Number(right.dataset.defaultOrder)
-              );
-        list.append(...orderedItems);
-        list.scrollTo({ left: 0, behavior: "smooth" });
-        button.dataset.sortMode = nextMode;
-        button.querySelector("span").textContent =
-          nextMode === "default" ? config.default_sort : config.random_sort;
-      });
-    });
-
-    target.querySelectorAll(".flink-normal-scroll-controls").forEach((controls) => {
-      if (controls.dataset.bound === "true") return;
-      controls.dataset.bound = "true";
-      controls.querySelectorAll(".flink-normal-scroll-btn").forEach((button) => {
-        button.addEventListener("click", () => {
-          const list = document.getElementById(controls.dataset.target);
-          if (!list) return;
-          const direction = button.dataset.direction === "left" ? -1 : 1;
-          list.scrollBy({
-            left: direction * Math.max(280, list.clientWidth * 0.8),
-            behavior: "smooth",
-          });
-        });
-      });
-    });
   };
 
   const createCard = (item, group) => {
@@ -252,25 +176,20 @@ import { Solitude } from "./core/api";
     if (tag) card.append(tag);
 
     const imageLink = createElement("a", "img");
-    imageLink.href = resolveSiteUrl(item.link);
+    setSiteLink(imageLink, item.link);
     imageLink.title = item.name || "";
-    imageLink.target = "_blank";
-    imageLink.rel = "noopener noreferrer nofollow";
-    imageLink.append(
-      createImage(`${item.topimg || ""}${group.topimg_suffix || ""}`, item.name, "flink-avatar")
-    );
+    const cover = item.topimg ? `${item.topimg}${group.topimg_suffix || ""}` : item.avatar;
+    imageLink.append(createImage(cover, item.name, "flink-avatar no-lightbox"));
 
     const infoLink = createElement("a", "info cf-friends-link");
-    infoLink.href = resolveSiteUrl(item.link);
+    setSiteLink(infoLink, item.link);
     infoLink.title = item.name || "";
-    infoLink.target = "_blank";
-    infoLink.rel = "noopener noreferrer nofollow";
     const avatar = createElement("div", "site-card-avatar");
     avatar.append(
       createImage(
-        `${item.avatar || ""}${group.suffix || ""}`,
-        item.name,
-        "flink-avatar cf-friends-avatar"
+        item.avatar ? `${item.avatar}${group.suffix || ""}` : "",
+        "",
+        "flink-avatar cf-friends-avatar no-lightbox"
       ),
       createElement("div", "img-alt is-center", item.name)
     );
@@ -284,17 +203,127 @@ import { Solitude } from "./core/api";
     return card;
   };
 
-  const createCardGroup = (group) => {
-    const list = createElement("div", "site-card-group");
-    const fragment = document.createDocumentFragment();
-    group.link_list.forEach((item) => fragment.append(createCard(item, group)));
-    list.append(fragment);
-    return list;
+  const createGroup = (group, index) => {
+    const section = createElement("section", "flink-group");
+    const cards = group.type === "card";
+    const track = createElement("div", `friend-links-track ${cards ? "site-card-group" : "flink-list"}`);
+    track.id = `flink-list-${index}`;
+    track.setAttribute("role", "list");
+    track.style.setProperty("--flink-count", String(group.link_list.length));
+    const items = group.link_list.map((item, order) => {
+      const card = cards ? createCard(item, group) : createItemLink(item, group);
+      card.dataset.defaultOrder = String(order);
+      card.setAttribute("role", "listitem");
+      return card;
+    });
+    shuffle(items).forEach(card => track.append(card));
+    section.setAttribute("aria-labelledby", `${track.id}-title`);
+    section.append(createGroupHeading(group, track.id), track);
+    return section;
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const bindGroup = (group: HTMLElement) => {
+    const track = group.querySelector<HTMLElement>(".friend-links-track");
+    const sort = group.querySelector<HTMLButtonElement>(".flink-normal-sort-btn");
+    const left = group.querySelector<HTMLButtonElement>('[data-direction="left"]');
+    const right = group.querySelector<HTMLButtonElement>('[data-direction="right"]');
+    const updateArrows = () => {
+      left.disabled = track.scrollLeft <= 1;
+      right.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    };
+    const scroll = (direction: number) => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const columnWidth = track.firstElementChild.getBoundingClientRect().width + gap;
+      const columns = Math.max(1, Math.floor((track.clientWidth + gap + 1) / columnWidth));
+      track.scrollBy({
+        left: direction * columnWidth * columns,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    };
+    Solitude.listen(left, "click", () => scroll(-1));
+    Solitude.listen(right, "click", () => scroll(1));
+    Solitude.listen(track, "scroll", updateArrows, { passive: true });
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateArrows);
+      observer.observe(track);
+      Solitude.onPageCleanup(() => observer.disconnect());
+    } else {
+      Solitude.listen(window, "resize", updateArrows);
+    }
+    updateArrows();
+
+    Solitude.listen(sort, "click", () => {
+      const random = sort.dataset.sortMode === "default";
+      const items = Array.from(track.children) as HTMLElement[];
+      const ordered = random ? shuffle(items) : items.sort(
+        (a, b) => Number(a.dataset.defaultOrder) - Number(b.dataset.defaultOrder)
+      );
+      // Even a group of two should visibly change on shuffle.
+      if (random && ordered.every((card, index) => card === items[index])) ordered.reverse();
+      track.append(...ordered);
+      track.scrollTo({ left: 0, behavior: "instant" });
+      setSortMode(sort, random);
+      updateArrows();
+    });
+  };
+
+  const revealCards = (target: HTMLElement) => {
+    if (reducedMotion.matches || typeof IntersectionObserver === "undefined") return;
+    const cards = target.querySelectorAll<HTMLElement>(".friend-links-track > *");
+    if (!cards.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting);
+      visible.forEach((entry, index) => {
+        const card = entry.target as HTMLElement;
+        observer.unobserve(card);
+        card.style.setProperty("--flink-delay", `${Math.min(index, 10) * 20}ms`);
+        card.classList.replace("flink-pending", "flink-entering");
+      });
+    }, { rootMargin: "80px 0px" });
+
+    const finish = (card: HTMLElement) => {
+      card.classList.remove("flink-pending", "flink-entering");
+      card.style.removeProperty("--flink-delay");
+    };
+    const finishAnimation = (event: AnimationEvent) => {
+      if (event.animationName === "flink-enter") finish(event.target as HTMLElement);
+    };
+    Solitude.listen(target, "animationend", finishAnimation);
+    Solitude.listen(target, "animationcancel", finishAnimation);
+    Solitude.listen(target, "focusin", (event) => {
+      const card = event.target.closest(".flink-pending, .flink-entering");
+      if (card) {
+        observer.unobserve(card);
+        finish(card);
+      }
+    });
+    cards.forEach(card => {
+      card.classList.add("flink-pending");
+      observer.observe(card);
+    });
+    Solitude.onPageCleanup(() => {
+      observer.disconnect();
+      target.querySelectorAll<HTMLElement>(".flink-pending, .flink-entering").forEach(finish);
+    });
+  };
+
+  const boundLists = new WeakSet<HTMLElement>();
+  const bindList = (target: HTMLElement) => {
+    if (boundLists.has(target)) return;
+    target.querySelectorAll<HTMLElement>(".flink-group").forEach(bindGroup);
+    boundLists.add(target);
+    Solitude.onPageCleanup(() => boundLists.delete(target));
   };
 
   const load = () => {
-    if (!request) {
-      request = fetch(config.path, { credentials: "same-origin" })
+    siteConfig = Solitude.config;
+    config = siteConfig.friend_links;
+    const path = config.path;
+    if (!requests.has(path)) {
+      const request = fetch(path, { credentials: "same-origin" })
         .then((response) => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();
@@ -303,14 +332,20 @@ import { Solitude } from "./core/api";
           if (!data || !Array.isArray(data.links)) {
             throw new TypeError("Invalid friend links data");
           }
+          for (const group of data.links) {
+            if (!Array.isArray(group?.link_list) || group.link_list.some((item) => !item || typeof item !== "object")) {
+              throw new TypeError("Invalid friend link group");
+            }
+          }
           return data;
         })
         .catch((error) => {
-          request = null;
+          requests.delete(path);
           throw error;
         });
+      requests.set(path, request);
     }
-    return request;
+    return requests.get(path);
   };
 
   const createError = (retry, compact = false) => {
@@ -332,54 +367,38 @@ import { Solitude } from "./core/api";
   };
 
   const refreshLazyload = () => {
-    if (!Solitude.config.lazyload.enable) return;
+    if (!siteConfig.lazyload.enable) return;
     if (window.lazyLoadInstance) window.lazyLoadInstance.update();
   };
 
   const renderList = async (target) => {
     try {
       const data = await load();
-      if (!target.isConnected || target.dataset.friendLinksLoaded === "true") return;
+      if (!target.isConnected) return;
+      if (target.dataset.friendLinksLoaded === "true") {
+        bindList(target);
+        return;
+      }
       const fragment = document.createDocumentFragment();
-      let normalIndex = 0;
-      data.links.forEach((group) => {
-        const links = Array.isArray(group.link_list) ? group.link_list : [];
-        const normalizedGroup = { ...group, link_list: links };
-        if (group.type === "card") {
-          fragment.append(
-            createGroupHeading(group, links.length),
-            createElement("div", "flink-desc", group.descr || ""),
-            createCardGroup(normalizedGroup)
-          );
-        } else if (group.type === "item") {
-          const listId = `normal-flink-list-${normalIndex}`;
-          const initialSort =
-            group.sort === "default" || normalIndex === 0 ? "default" : "random";
-          fragment.append(
-            createNormalHeading(group, links.length, listId, initialSort),
-            createItemGroup(normalizedGroup, {
-              normal: true,
-              id: listId,
-              initialSort,
-            })
-          );
-          normalIndex += 1;
-        } else if (group.type === "discn") {
-          fragment.append(
-            createGroupHeading(group, links.length),
-            createElement("div", "flink-desc", group.descr || ""),
-            createItemGroup(normalizedGroup, { disconnected: true })
-          );
-        }
+      let total = 0;
+      data.links.forEach((group, index) => {
+        total += group.link_list.length;
+        fragment.append(createGroup(group, index));
       });
+      if (!total) {
+        const empty = createElement("p", "friend-links-status", config.empty);
+        empty.setAttribute("role", "status");
+        fragment.append(empty);
+      }
       target.replaceChildren(fragment);
       target.dataset.friendLinksLoaded = "true";
-      bindNormalControls(target);
+      bindList(target);
+      revealCards(target);
       refreshLazyload();
     } catch (error) {
       if (!target.isConnected) return;
       console.error("Unable to load friend links:", error);
-      target.replaceChildren(createError(() => renderList(target)));
+      target.replaceChildren(createError(init));
     }
   };
 
@@ -387,36 +406,40 @@ import { Solitude } from "./core/api";
     try {
       const data = await load();
       if (!target.isConnected || target.dataset.friendLinksLoaded === "true") return;
-      const links = data.links
-        .filter((group) => group.type !== "discn")
-        .flatMap((group) => (Array.isArray(group.link_list) ? group.link_list : []))
-        .slice(0, 30);
+      const links = [];
+      for (const group of data.links) {
+        links.push(...group.link_list.slice(0, 30 - links.length));
+        if (links.length === 30) break;
+      }
+      const random = target.closest("#banners")?.querySelector('[data-solitude-action="travelling"]');
+      if (random) random.disabled = !links.length;
+      if (!links.length) {
+        target.replaceChildren();
+        target.dataset.friendLinksLoaded = "true";
+        return;
+      }
+
+      // Form complete pairs and duplicate the track for the seamless marquee.
+      const repeats = Math.max(1, Math.floor(24 / links.length));
+      const cycle = Array.from({ length: repeats }, () => links).flat();
+      if (cycle.length % 2) cycle.push(cycle[0]);
+      const track = cycle.concat(cycle);
       const wrapper = createElement("div", "tags-group-wrapper");
-      const pairs = [];
-      links.forEach((link, index) => {
-        if (index % 2 === 0) pairs.push([link]);
-        else pairs[pairs.length - 1].push(link);
-      });
       const fragment = document.createDocumentFragment();
-      [0, 1].forEach(() => {
-        pairs.forEach((pair) => {
-          const pairElement = createElement("div", "tags-group-icon-pair");
-          pair.forEach((item) => {
-            const anchor = createElement("a", "tags-group-icon");
-            anchor.href = resolveSiteUrl(item.link);
-            anchor.title = item.name || "";
-            anchor.append(
-              createImage(
-                `${item.avatar || ""}${data.banner_suffix || ""}`,
-                item.name
-              ),
-              createElement("span", "tags-group-title", item.name)
-            );
-            pairElement.append(anchor);
-          });
-          fragment.append(pairElement);
-        });
-      });
+      for (let i = 0; i < track.length; i += 2) {
+        const pair = createElement("div", "tags-group-icon-pair");
+        for (const item of track.slice(i, i + 2)) {
+          const anchor = createElement("a", "tags-group-icon");
+          setSiteLink(anchor, item.link);
+          anchor.title = item.name || "";
+          anchor.append(
+            createImage(item.avatar ? `${item.avatar}${data.banner_suffix || ""}` : "", "", "no-lightbox"),
+            createElement("span", "tags-group-title", item.name)
+          );
+          pair.append(anchor);
+        }
+        fragment.append(pair);
+      }
       wrapper.append(fragment);
       target.replaceChildren(wrapper);
       target.dataset.friendLinksLoaded = "true";
@@ -424,9 +447,13 @@ import { Solitude } from "./core/api";
     } catch (error) {
       if (!target.isConnected) return;
       console.error("Unable to load friend links banner:", error);
-      target.replaceChildren(createError(() => renderBanner(target)));
+      target.replaceChildren();
     }
   };
+
+  const visitableLinks = (data) => data.links.flatMap((group) =>
+    group.link_list.map((item) => ({ name: item.name, link: siteHref(item.link) }))
+  ).filter((item) => item.link);
 
   const renderFooter = async () => {
     const target = document.getElementById("friend-links-in-footer");
@@ -434,12 +461,7 @@ import { Solitude } from "./core/api";
     try {
       const data = await load();
       if (!target.isConnected) return;
-      const links = data.links.flatMap((group) =>
-        (Array.isArray(group.link_list) ? group.link_list : []).map((item) => ({
-          name: item.name,
-          link: item.link,
-        }))
-      );
+      const links = visitableLinks(data);
       const fragment = document.createDocumentFragment();
       const available = [...links];
       const count = Math.min(3, available.length);
@@ -447,7 +469,7 @@ import { Solitude } from "./core/api";
         const selectedIndex = Solitude.randomNum(available.length);
         const selected = available.splice(selectedIndex, 1)[0];
         const anchor = createElement("a", "footer-item", selected.name);
-        anchor.href = resolveSiteUrl(selected.link);
+        anchor.href = selected.link;
         anchor.target = "_blank";
         anchor.rel = "noopener noreferrer nofollow";
         fragment.append(anchor);
@@ -473,16 +495,11 @@ import { Solitude } from "./core/api";
   Solitude.travelling = async () => {
     try {
       const data = await load();
-      const links = data.links.flatMap((group) =>
-        (Array.isArray(group.link_list) ? group.link_list : []).map((item) => ({
-          name: item.name,
-          link: item.link,
-        }))
-      );
+      const links = visitableLinks(data);
       if (!links.length) throw new Error("No friend links available");
       const link = links[Solitude.randomNum(links.length)];
       Solitude.snackbarShow(config.random.replace(/\$\{name}/, link.name), config.to, 8000, () => {
-        window.open(resolveSiteUrl(link.link), "_blank");
+        window.open(link.link, "_blank", "noopener,noreferrer");
       });
     } catch (error) {
       console.error("Unable to select a random friend link:", error);

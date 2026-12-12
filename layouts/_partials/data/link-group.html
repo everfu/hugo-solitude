@@ -1,0 +1,24 @@
+{{- /* Map the author-facing fields to the existing /links.json format. */ -}}
+{{- $entryFields := dict "description" "descr" "cover" "topimg" -}}
+{{- $entries := slice -}}
+{{- if reflect.IsSlice .entries -}}
+  {{- range .entries -}}
+    {{- $entry := dict -}}
+    {{- range $key, $value := . -}}
+      {{- $entry = merge $entry (dict (index $entryFields $key | default $key) $value) -}}
+    {{- end -}}
+    {{- $entries = $entries | append $entry -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "Solitude: entries in friend link group %q must be an array" .name -}}
+{{- end -}}
+
+{{- $style := .style | default "list" -}}
+{{- $styles := dict "list" "item" "disconnected" "discn" -}}
+{{- $group := dict "class_name" .name "class_desc" (.description | default "") "type" (index $styles $style | default $style) "link_list" $entries -}}
+{{- range $key, $value := . -}}
+  {{- if not (in (slice "name" "description" "style" "entries") $key) -}}
+    {{- $group = merge $group (dict $key $value) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $group -}}

@@ -1,0 +1,25 @@
+{{- $legacy := hugo.Data.links | default slice -}}
+{{- if reflect.IsMap $legacy -}}
+  {{- $legacy = $legacy.links | default slice -}}
+{{- end -}}
+{{- $namespace := hugo.Data.solitude -}}
+{{- if and (reflect.IsMap $namespace) (isset $namespace "links") -}}
+  {{- $legacy = $namespace.links -}}
+{{- end -}}
+{{- $page := or (site.GetPage "/links") (hugo.Sites.Default.GetPage "/links") -}}
+{{- $groups := partial "data/page.html" (dict "page" $page "key" "links" "fallback" $legacy) -}}
+{{- if reflect.IsMap $groups -}}
+  {{- $groups = $groups.groups -}}
+{{- end -}}
+{{- $result := slice -}}
+{{- if reflect.IsSlice $groups -}}
+  {{- range $group := $groups -}}
+    {{- if isset $group "entries" -}}
+      {{- $group = partial "data/link-group.html" $group -}}
+    {{- end -}}
+    {{- $result = $result | append $group -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "Solitude: supply an array of friend link groups in content/links/links.jsonc" -}}
+{{- end -}}
+{{- return $result -}}

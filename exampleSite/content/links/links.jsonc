@@ -1,0 +1,759 @@
+[
+  // #region 官方资源
+  {
+    "name": "官方资源",
+    "description": "Solitude 的文档、源码与更新入口",
+    "style": "card",
+    "entries": [
+      {
+        "name": "Solitude Docs",
+        "description": "Solitude 的安装、配置、迁移与常见问题文档",
+        "link": "https://solitude.js.org/",
+        "avatar": "/img/solitude/logo-tile.svg",
+        "cover": "/img/solitude/tidal-studio.webp",
+        "tag": "文档"
+      },
+      {
+        "name": "Solitude GitHub",
+        "description": "主题源码、版本记录与问题反馈",
+        "link": "https://github.com/everfu/hugo-solitude",
+        "avatar": "/img/solitude/logo-tile.svg",
+        "cover": "/img/demo/cover-shortcodes-v2.webp",
+        "tag": "源码"
+      },
+      {
+        "name": "伍拾柒",
+        "description": "Solitude 开发与维护者",
+        "link": "https://www.efu.me/",
+        "avatar": "https://a.favicon.im/www.efu.me",
+        "cover": "/img/demo/cover-shortcodes-v2.webp",
+        "tag": "作者"
+      }
+    ]
+  },
+  // #endregion
+
+  // #region Solitude 主题博客
+  {
+    "name": "Solitude 主题博客",
+    "description": "使用Solitude博主",
+    "style": "list",
+    "entries": [
+      {
+        "name": "柠檬星",
+        "description": "写博客搭建笔记，也记录动漫收藏与旅行见闻。",
+        "link": "https://blog.lemonstar.me/",
+        "avatar": "https://a.favicon.im/blog.lemonstar.me"
+      },
+      {
+        "name": "XMJ's BLOG",
+        "description": "整理目标检测论文笔记、Python 实践和旅拍见闻。",
+        "link": "https://justlovesmile.github.io/",
+        "avatar": "https://a.favicon.im/justlovesmile.github.io"
+      },
+      {
+        "name": "放养平凡",
+        "description": "记录 Linux 桌面配置、数码设备和个人建站经历。",
+        "link": "https://www.mamama.ma/",
+        "avatar": "https://a.favicon.im/www.mamama.ma"
+      },
+      {
+        "name": "ad博客",
+        "description": "分享 Java、Vue 的开发笔记和自己的平面设计作品。",
+        "link": "https://blog.aiheadn.cn/",
+        "avatar": "https://a.favicon.im/blog.aiheadn.cn"
+      },
+      {
+        "name": "周润发博客",
+        "description": "收集实用的开源软件与在线工具，分享部署教程。",
+        "link": "https://blog.zrf.me/",
+        "avatar": "https://a.favicon.im/blog.zrf.me"
+      },
+      {
+        "name": "野猪佩奇弟弟",
+        "description": "分享自建图床、接入评论系统和定制 Hexo 主题的经验。",
+        "link": "https://runwang925.github.io/",
+        "avatar": "https://a.favicon.im/runwang925.github.io"
+      },
+      {
+        "name": "Rean's Blog",
+        "description": "写代码、做音乐，也分享自己的 Hexo 博客配置。",
+        "link": "https://rean-schwarze.github.io/",
+        "avatar": "https://a.favicon.im/rean-schwarze.github.io"
+      },
+      {
+        "name": "MC118CN 的博客",
+        "description": "记录编程学习、博客搭建和成长中的日常。",
+        "link": "https://muhu-c.github.io/",
+        "avatar": "https://a.favicon.im/muhu-c.github.io"
+      },
+      {
+        "name": "Mst",
+        "description": "记录 HomeKit 智能家居、Windows 使用技巧和生态龟缸的养护日常。",
+        "link": "https://blog.msktmi.com/",
+        "avatar": "https://a.favicon.im/blog.msktmi.com"
+      },
+      {
+        "name": "蒲公英",
+        "description": "从 HDFS 的小文件问题到 Spark 性能调优，分享大数据集群运维笔记。",
+        "link": "https://acitrus.cn/",
+        "avatar": "https://a.favicon.im/acitrus.cn"
+      },
+      {
+        "name": "MarioBlog",
+        "description": "用 PySpark 分析文献数据，也写图算法、科研计算和桌游。",
+        "link": "https://blog.mariozzj.cn/",
+        "avatar": "https://a.favicon.im/blog.mariozzj.cn"
+      },
+      {
+        "name": "Ankai Liang's Blog",
+        "description": "用英文写多模态搜索、分布式系统和 Linux 运维。",
+        "link": "https://ankailiang.github.io/",
+        "avatar": "https://a.favicon.im/ankailiang.github.io"
+      },
+      {
+        "name": "陵长镜的小博客",
+        "description": "记录 macOS、SwiftUI 和家庭组网，也分享定制博客主题的过程。",
+        "link": "https://r1n.top/",
+        "avatar": "https://a.favicon.im/r1n.top"
+      },
+      {
+        "name": "ByteWyrm's Blog",
+        "description": "整理 Transformer 学习笔记、Linux 使用经验与竞赛复盘。",
+        "link": "https://blog.devnest.top/",
+        "avatar": "https://a.favicon.im/blog.devnest.top"
+      },
+      {
+        "name": "Imz",
+        "description": "折腾博客搜索和 Hexo 插件，也记录徽州研学见闻。",
+        "link": "https://blog.imz.me/",
+        "avatar": "https://a.favicon.im/blog.imz.me"
+      },
+      {
+        "name": "Sep's Blog",
+        "description": "写技术与生活随笔，也分享自己的图床、网盘和音乐站。",
+        "link": "https://blog.mc-sep.top/",
+        "avatar": "https://a.favicon.im/blog.mc-sep.top"
+      },
+      {
+        "name": "MagicBlog",
+        "description": "用小例子讲解 JavaScript 原型链、CSS 动画与数据结构。",
+        "link": "https://magic.thisis.host/",
+        "avatar": "https://a.favicon.im/magic.thisis.host"
+      },
+      {
+        "name": "cgBlog",
+        "description": "整理 Unity 项目优化、插件使用和 Lua 热更新笔记。",
+        "link": "https://hexo-blog-six-eta.vercel.app/",
+        "avatar": "https://a.favicon.im/hexo-blog-six-eta.vercel.app"
+      },
+      {
+        "name": "孤胆枪手的小卖部",
+        "description": "记录给家里的光猫和 Padavan 路由器开启 IPv6 的过程。",
+        "link": "https://alona789.github.io/",
+        "avatar": "https://a.favicon.im/alona789.github.io"
+      },
+      {
+        "name": "吾生也有涯而知也无涯",
+        "description": "用《我的柯柯》《七月相思寄》等随笔记录生活与思念。",
+        "link": "https://wsyyyezywy.me/",
+        "avatar": "https://a.favicon.im/wsyyyezywy.me"
+      },
+      {
+        "name": "小岚的杂物间",
+        "description": "折腾 Wear OS 手表、安卓设备，也写 Minecraft 服务器的搭建笔记。",
+        "link": "https://www.guirlan.de/",
+        "avatar": "https://a.favicon.im/www.guirlan.de"
+      },
+      {
+        "name": "quicer",
+        "description": "为 Solitude 写站点性能侧栏和热门文章排行，也记录玩 Phigros 的日常。",
+        "link": "https://blog.quicer.top/",
+        "avatar": "https://a.favicon.im/blog.quicer.top"
+      },
+      {
+        "name": "rock027r 的博客",
+        "description": "整理 JWT、微信小程序和数据结构的学习笔记。",
+        "link": "https://rock027r.github.io/hexo_blog/",
+        "avatar": "https://a.favicon.im/rock027r.github.io"
+      },
+      {
+        "name": "TT清沫ukの博客",
+        "description": "比较静态博客评论系统，也记录物理学习和生日见闻。",
+        "link": "https://ttquk.github.io/",
+        "avatar": "https://a.favicon.im/ttquk.github.io"
+      },
+      {
+        "name": "HuRTTTTR",
+        "description": "从传感器驱动到前端联调，记录硬件接入与实时数据采集的全过程。",
+        "link": "https://hurttttr.github.io/",
+        "avatar": "https://a.favicon.im/hurttttr.github.io"
+      },
+      {
+        "name": "MarkCup",
+        "description": "写图的表示、线性动态规划和二叉堆，也聊自己对人生选择的看法。",
+        "link": "https://blog.markskz.com/",
+        "avatar": "https://a.favicon.im/blog.markskz.com"
+      },
+      {
+        "name": "旅禾小栈",
+        "description": "用散记写下校园见闻，也记录搭建个人博客的经过。",
+        "link": "https://home.qqzhi.cc/",
+        "avatar": "https://a.favicon.im/home.qqzhi.cc"
+      },
+      {
+        "name": "阿木",
+        "description": "用开发日记记录自建图床的压缩优化、随机图片接口和 CDN 管理面板。",
+        "link": "https://blog.20020831.xyz/",
+        "avatar": "https://a.favicon.im/blog.20020831.xyz"
+      },
+      {
+        "name": "网联基地[WebUnion BASE]",
+        "description": "测评云服务器，分享 IIS 日志分析和网站运维经验。",
+        "link": "https://www.wubase.com/",
+        "avatar": "https://a.favicon.im/www.wubase.com"
+      },
+      {
+        "name": "Jarome'Blog",
+        "description": "用 Dify 搭数据库工作流，记录 RAGFlow 知识库与 Go gRPC 的实践。",
+        "link": "https://blog.jiangliuhong.top/",
+        "avatar": "https://a.favicon.im/blog.jiangliuhong.top"
+      },
+      {
+        "name": "L_Penguin's BlogWeb",
+        "description": "整理 JavaScript、TypeScript 学习笔记和前端面试问题。",
+        "link": "https://l-penguin.github.io/",
+        "avatar": "https://a.favicon.im/l-penguin.github.io"
+      },
+      {
+        "name": "Takina",
+        "description": "写校园网软路由、自建测速服务和交大校园工具。",
+        "link": "https://tak1naa.github.io/blog/",
+        "avatar": "https://a.favicon.im/tak1naa.github.io"
+      },
+      {
+        "name": "神烦老狗",
+        "description": "记录手机 3D 扫描、成像实验与 AI 工具使用体验。",
+        "link": "https://www.laogou717.com/",
+        "avatar": "https://a.favicon.im/www.laogou717.com"
+      },
+      {
+        "name": "Grails's Blog",
+        "description": "记录在 CentOS 上部署 Jenkins 等服务器运维实践。",
+        "link": "https://grails.us.ci/",
+        "avatar": "https://a.favicon.im/grails.us.ci"
+      },
+      {
+        "name": "ZJUTLUG",
+        "description": "浙江工业大学 Linux 用户组的博客，分享 Linux 入门、Minecraft 开服和社团活动。",
+        "link": "https://zjutlug.cn/",
+        "avatar": "https://a.favicon.im/zjutlug.cn"
+      },
+      {
+        "name": "HDi",
+        "description": "逐篇拆解 Pi 编程助手的会话树、上下文压缩和工具调用。",
+        "link": "https://qxiaoqi.github.io/",
+        "avatar": "https://a.favicon.im/qxiaoqi.github.io"
+      },
+      {
+        "name": "hulz's life",
+        "description": "从 Git 提交规范写到团队协作与职场沟通。",
+        "link": "https://hulz.life/",
+        "avatar": "https://a.favicon.im/hulz.life"
+      },
+      {
+        "name": "白衣INK",
+        "description": "分享 WebView 混合开发、网页字体优化和电商运营经验。",
+        "link": "https://baiyi.ink/",
+        "avatar": "https://a.favicon.im/baiyi.ink"
+      },
+      {
+        "name": "莱姆Lime",
+        "description": "记录安卓设备定制、Java 学习和 Phira 音游体验。",
+        "link": "https://sudachi.top/",
+        "avatar": "https://a.favicon.im/sudachi.top"
+      },
+      {
+        "name": "🐳 BlueWhaleYT",
+        "description": "用繁体中文记录如何配置 VS Code 的执行环境与代码片段。",
+        "link": "https://bluewhaleyt.github.io/",
+        "avatar": "https://a.favicon.im/bluewhaleyt.github.io"
+      },
+      {
+        "name": "旧絮",
+        "description": "记录 PicX 图床、Vercel 加速和安卓工具的使用经验。",
+        "link": "https://ghlsp.github.io/",
+        "avatar": "https://a.favicon.im/ghlsp.github.io"
+      },
+      {
+        "name": "御枫林下的小窝~",
+        "description": "分享 ESP32 灯控硬件、STM32 和嵌入式开发笔记。",
+        "link": "https://agen233.top/",
+        "avatar": "https://a.favicon.im/agen233.top"
+      },
+      {
+        "name": "橙子🍊",
+        "description": "记录 Windows 10 的使用与优化，整理常用软件。",
+        "link": "https://mghygithub.github.io/",
+        "avatar": "https://a.favicon.im/mghygithub.github.io"
+      },
+      {
+        "name": "MenGrey's Space",
+        "description": "分享 MIT 6.006 算法课、CS61C 实验和操作系统学习笔记。",
+        "link": "https://microgrey.github.io/",
+        "avatar": "https://a.favicon.im/microgrey.github.io"
+      },
+      {
+        "name": "tiny-sky 的个人博客",
+        "description": "梳理 Paxos、Raft 与 ZooKeeper 的一致性机制。",
+        "link": "https://tiny-sky.github.io/",
+        "avatar": "https://a.favicon.im/tiny-sky.github.io"
+      },
+      {
+        "name": "海Sky",
+        "description": "既写 Hexo 建站笔记，也记录陈氏太极拳剑。",
+        "link": "https://xiaobaisky.github.io/",
+        "avatar": "https://a.favicon.im/xiaobaisky.github.io"
+      },
+      {
+        "name": "逍遥码斋",
+        "description": "整理 CMake、C++ STL 和 Go 的开发笔记。",
+        "link": "https://codegodliu.github.io/",
+        "avatar": "https://a.favicon.im/codegodliu.github.io"
+      },
+      {
+        "name": "WHBのBLOG",
+        "description": "从几何概率、矩阵运算写到计算机指令集和 C++。",
+        "link": "https://whb.autos/",
+        "avatar": "https://a.favicon.im/whb.autos"
+      },
+      {
+        "name": "fault's blog",
+        "description": "记录信息安全学习、竞赛复盘和年终总结。",
+        "link": "https://fault.thisis.host/",
+        "avatar": "https://a.favicon.im/fault.thisis.host"
+      },
+      {
+        "name": "新诸子",
+        "description": "分享 Unity 游戏开发、行为树设计和 Lua 虚拟机源码笔记。",
+        "link": "https://xinzhuzi.github.io/",
+        "avatar": "https://a.favicon.im/xinzhuzi.github.io"
+      },
+      {
+        "name": "老汤圆の小窝",
+        "description": "通过具体例子讲解 Python 的模式匹配、数据类和垃圾回收。",
+        "link": "https://blog.oldtangyuan.top/",
+        "avatar": "https://a.favicon.im/blog.oldtangyuan.top"
+      },
+      {
+        "name": "Echo_Kang's Solitude",
+        "description": "写每月的生活反思，聊年轻人的作息与熬夜习惯。",
+        "link": "https://echo-kang-hub.github.io/",
+        "avatar": "https://a.favicon.im/echo-kang-hub.github.io"
+      },
+      {
+        "name": "Readfere",
+        "description": "分享搭建 Hexo 博客和使用英国 giffgaff 电话卡的经历。",
+        "link": "https://www.readfere.com/",
+        "avatar": "https://a.favicon.im/www.readfere.com"
+      },
+      {
+        "name": "ZhouJie",
+        "description": "写 Windows 上的本地 AI 实践，包括用 llama.cpp 运行 GGUF 模型。",
+        "link": "https://zhou1143352957.github.io/",
+        "avatar": "https://a.favicon.im/zhou1143352957.github.io"
+      },
+      {
+        "name": "Adil",
+        "description": "分享 SAP HANA 的数据库对象、开发工具和项目性能优化经验。",
+        "link": "https://blog.adil.com.cn/",
+        "avatar": "https://a.favicon.im/blog.adil.com.cn"
+      },
+      {
+        "name": "ZeoraʼBlog",
+        "description": "从机器人到台风命名，用文章记录对科技和日常知识的好奇。",
+        "link": "https://blog.zeora.top/",
+        "avatar": "https://a.favicon.im/blog.zeora.top"
+      },
+      {
+        "name": "DaoXuan",
+        "description": "记录 Go 并发读写问题，也分享维护博客 RSS 的经历。",
+        "link": "https://blog.daoxuan.cc/",
+        "avatar": "https://a.favicon.im/blog.daoxuan.cc"
+      },
+      {
+        "name": "Hsyac",
+        "description": "用即时设计练习开关动效和毛玻璃应用图标。",
+        "link": "https://hsyac.github.io/",
+        "avatar": "https://a.favicon.im/hsyac.github.io"
+      },
+      {
+        "name": "易困Yikun",
+        "description": "从从业者视角回顾移动广告的演变，讨论摇一摇广告的体验与争议。",
+        "link": "https://blog.yikun.vip/",
+        "avatar": "https://a.favicon.im/blog.yikun.vip"
+      },
+      {
+        "name": "XIN's Blog",
+        "description": "写 Hexo 文章摘要、Typora 图片上传和静态 UI 库的使用笔记。",
+        "link": "https://www.konoxin.top/",
+        "avatar": "https://a.favicon.im/www.konoxin.top"
+      },
+      {
+        "name": "Grapymage 的个人博客",
+        "description": "解读单目三维目标检测论文，整理自动驾驶相机标定笔记。",
+        "link": "https://zhangtingyu11.github.io/",
+        "avatar": "https://a.favicon.im/zhangtingyu11.github.io"
+      },
+      {
+        "name": "LZHの小窝",
+        "description": "分享学习随笔，也复盘常州中考数学题。",
+        "link": "https://blog.lzh.life/",
+        "avatar": "https://a.favicon.im/blog.lzh.life"
+      },
+      {
+        "name": "Xin 的博客",
+        "description": "用波形图讲解三相电机控制，也记录 Docker 部署过程。",
+        "link": "https://wuhu-pig.github.io/",
+        "avatar": "https://a.favicon.im/wuhu-pig.github.io"
+      },
+      {
+        "name": "ADE1024",
+        "description": "整理外汇基础、趋势指标和蜡烛图的学习笔记。",
+        "link": "https://ade1024.com/",
+        "avatar": "https://a.favicon.im/ade1024.com"
+      },
+      {
+        "name": "土豆丝的博客",
+        "description": "记录 MCP 的使用体验，也写用 LangChain4j 搭建对话助手的过程。",
+        "link": "https://blog.tdsay.cn/",
+        "avatar": "https://a.favicon.im/blog.tdsay.cn"
+      },
+      {
+        "name": "unenter",
+        "description": "分享 GPIO、OLED 驱动与定时器的调试过程，也写 Orange Pi 实践。",
+        "link": "https://blog.unenter.cn/",
+        "avatar": "https://a.favicon.im/blog.unenter.cn"
+      },
+      {
+        "name": "JoyCd Blogs",
+        "description": "记录 .NET 应用开发的学习过程。",
+        "link": "https://joycd.github.io/",
+        "avatar": "https://a.favicon.im/joycd.github.io"
+      },
+      {
+        "name": "叶泯希·杂七杂八的🐕窝",
+        "description": "记录 Solitude 主题定制、小米手环表盘和自建 Umami 统计；这里是站主的 Cloudflare 线路。",
+        "link": "https://cf.blog.418121.xyz/",
+        "avatar": "https://a.favicon.im/cf.blog.418121.xyz"
+      },
+      {
+        "name": "ChのBlog",
+        "description": "记录初学 Java 时配置 JDK 环境的步骤。",
+        "link": "https://caihui213.github.io/",
+        "avatar": "https://a.favicon.im/caihui213.github.io"
+      },
+      {
+        "name": "FMAN720 / ALGO LOG",
+        "description": "用项目笔记梳理 Spring Boot 和 MySQL，也记录面试复盘。",
+        "link": "https://blog.myundisputed.com/",
+        "avatar": "https://a.favicon.im/blog.myundisputed.com"
+      },
+      {
+        "name": "Misaka10148",
+        "description": "记录博客定制过程，也整理魔兽世界服务端的部署笔记。",
+        "link": "https://misaka10148.github.io/",
+        "avatar": "https://a.favicon.im/misaka10148.github.io"
+      },
+      {
+        "name": "浅夏的避暑小屋",
+        "description": "分享 Markdown 写作技巧与 Hexo 主题的定制经历。",
+        "link": "https://shiroki0908.github.io/",
+        "avatar": "https://a.favicon.im/shiroki0908.github.io"
+      },
+      {
+        "name": "noctua's blog",
+        "description": "用英文整理自然语言处理与计算机视觉的入门知识。",
+        "link": "https://sleepynoctua.github.io/",
+        "avatar": "https://a.favicon.im/sleepynoctua.github.io"
+      },
+      {
+        "name": "码字的秃猴",
+        "description": "以系列练习记录对 JavaScript 编码、加密与浏览器机制的学习。",
+        "link": "https://tuhouni.cn/",
+        "avatar": "https://a.favicon.im/tuhouni.cn"
+      },
+      {
+        "name": "晚起见日落",
+        "description": "分享在斐讯 K2P 路由器上配置校园网的实践。",
+        "link": "https://www.wqjrl.top/",
+        "avatar": "https://a.favicon.im/www.wqjrl.top"
+      },
+      {
+        "name": "Sizhe Blog",
+        "description": "按题记录 Advent of Code 的解法和算法思路。",
+        "link": "https://www.sizhefu.com/",
+        "avatar": "https://a.favicon.im/www.sizhefu.com"
+      },
+      {
+        "name": "汤木的幻想乡",
+        "description": "记录用 GitHub Actions 部署 Hexo 博客的经历。",
+        "link": "https://gtwxxh666.github.io/",
+        "avatar": "https://a.favicon.im/gtwxxh666.github.io"
+      },
+      {
+        "name": "dou",
+        "description": "写 AI 辅助编程、代码设计与开发工具的使用感受。",
+        "link": "https://doufei.eu.org/",
+        "avatar": "https://a.favicon.im/doufei.eu.org"
+      },
+      {
+        "name": "亦小封",
+        "description": "记录 Solitude 动态相册、即刻短文和画布取色的开发过程。",
+        "link": "https://blog.meuicat.cn/",
+        "avatar": "https://a.favicon.im/blog.meuicat.cn"
+      },
+      {
+        "name": "孤熵小狼",
+        "description": "体验老款 GoPro 和兆芯处理器，也记录高可用存储的搭建过程。",
+        "link": "https://blog.furen.link/",
+        "avatar": "https://a.favicon.im/blog.furen.link"
+      },
+      {
+        "name": "不吃鱼CVO",
+        "description": "记录创建和使用 Git 仓库的基本步骤。",
+        "link": "https://blog.cvoai.com/",
+        "avatar": "https://a.favicon.im/blog.cvoai.com"
+      },
+      {
+        "name": "蜗牛浪迹天涯",
+        "description": "整理 Python 基础、UI 自动化与性能测试笔记。",
+        "link": "https://myths289.github.io/",
+        "avatar": "https://a.favicon.im/myths289.github.io"
+      },
+      {
+        "name": "徐大兵",
+        "description": "分享领克车机的应用配置，也记录飞牛私有云和 Docker 的使用方法。",
+        "link": "https://corbin1995.github.io/Hblog/",
+        "avatar": "https://a.favicon.im/corbin1995.github.io"
+      },
+      {
+        "name": "Aldebaran",
+        "description": "整理数据结构代码题、C 语言基础和 Hexo 主题配置笔记。",
+        "link": "https://blog.aldebaran.cc/",
+        "avatar": "https://a.favicon.im/blog.aldebaran.cc"
+      },
+      {
+        "name": "小竹's blog",
+        "description": "研究编程助手的上下文压缩与长期记忆，也记录终端开发环境的配置。",
+        "link": "https://blog.mkacg.com/",
+        "avatar": "https://a.favicon.im/blog.mkacg.com"
+      },
+      {
+        "name": "黑凤梨的博客",
+        "description": "记录 Vue、React 和 Vite 的移动端开发实践，分享自己的开源项目。",
+        "link": "https://heifengli001.github.io/",
+        "avatar": "https://a.favicon.im/heifengli001.github.io"
+      },
+      {
+        "name": "马文鹏的 Hexo 博客",
+        "description": "在《我的故乡》中记录藕池河东岸下柴市的村庄风景。",
+        "link": "https://wenpengma.github.io/",
+        "avatar": "https://a.favicon.im/wenpengma.github.io"
+      },
+      {
+        "name": "米奇の妙妙屋",
+        "description": "为玩家整理游戏服务器不同联机线路的连接方法。",
+        "link": "https://spturate.github.io/",
+        "avatar": "https://a.favicon.im/spturate.github.io"
+      },
+      {
+        "name": "TianMiao的大窝",
+        "description": "记录 Minecraft 联机方法，也分享高中学习资料。",
+        "link": "https://www.tianmiao.fun/",
+        "avatar": "https://a.favicon.im/www.tianmiao.fun"
+      },
+      {
+        "name": "CtaNgH",
+        "description": "从字符设备驱动和 IOCTL 写到小米手机的 Linux 内核编译实践。",
+        "link": "https://tmmmi.xyz/",
+        "avatar": "https://a.favicon.im/tmmmi.xyz"
+      },
+      {
+        "name": "学的是思想|用的是工具",
+        "description": "整理 PowerShell、Clang 和 LLVM 等开发工具的使用笔记。",
+        "link": "https://yiwen985.github.io/",
+        "avatar": "https://a.favicon.im/yiwen985.github.io"
+      },
+      {
+        "name": "记录",
+        "description": "记录在 VMware 安装 openEuler，以及在欧拉系统上部署 MHA 的步骤。",
+        "link": "https://galileofinchdudi.github.io/",
+        "avatar": "https://a.favicon.im/galileofinchdudi.github.io"
+      },
+      {
+        "name": "fysszlr's blog",
+        "description": "整理北航数据库课程、C 系统编程与时空大模型的论文笔记。",
+        "link": "https://fysszlr.github.io/",
+        "avatar": "https://a.favicon.im/fysszlr.github.io"
+      },
+      {
+        "name": "Shane Hu",
+        "description": "分享高等数学、科学计算开发环境和 SLURM 集群配置笔记。",
+        "link": "https://hs3434.github.io/",
+        "avatar": "https://a.favicon.im/hs3434.github.io"
+      },
+      {
+        "name": "Minerno's Blog",
+        "description": "记录把 Hexo 部署到阿里云轻量服务器的过程，也整理博客写作标签。",
+        "link": "https://minerno.github.io/",
+        "avatar": "https://a.favicon.im/minerno.github.io"
+      },
+      {
+        "name": "夜笙",
+        "description": "分享 LangChain 工具调用，也记录仿照 RabbitMQ 实现消息队列的过程。",
+        "link": "https://www.nightshone.top/",
+        "avatar": "https://a.favicon.im/www.nightshone.top"
+      },
+      {
+        "name": "颓废市民黄先生",
+        "description": "梳理 Spring 事务、MySQL 索引实现以及多版本并发控制。",
+        "link": "https://samurai-127.github.io/",
+        "avatar": "https://a.favicon.im/samurai-127.github.io"
+      },
+      {
+        "name": "Poalris Blog",
+        "description": "记录部署 Umami、搭建 VitePress 站点和使用 Solitude 写作标签的过程。",
+        "link": "https://blog.imlxl.top/",
+        "avatar": "https://a.favicon.im/blog.imlxl.top"
+      },
+      {
+        "name": "木鱼的鱼窝",
+        "description": "整理关系模型、SQL 和数据库系统基础，也记录 Vue 课程的学习过程。",
+        "link": "https://woodfishhhh.github.io/woodfishhhh-github.io/",
+        "avatar": "https://a.favicon.im/woodfishhhh.github.io"
+      },
+      // #region Hugo
+      {
+        "name": "LiuYang Lab",
+        "description": "分享能源电化学研究中的多物理场仿真与智能算法笔记。",
+        "link": "https://jaywillow0.github.io/",
+        "avatar": "https://a.favicon.im/jaywillow0.github.io"
+      },
+      {
+        "name": "喵洛阁",
+        "description": "分享用 Pages CMS 写博客、为文章添加 AI 摘要的实践。",
+        "link": "https://blog.518339.xyz/",
+        "avatar": "https://a.favicon.im/blog.518339.xyz"
+      },
+      {
+        "name": "Kingdom Duels",
+        "description": "记录《游戏王》同人卡牌的设计、规则调整和卡包更新。",
+        "link": "https://kingdomduels.com/",
+        "avatar": "https://a.favicon.im/kingdomduels.com"
+      },
+      {
+        "name": "YING 的小站",
+        "description": "分享视觉小说移植教程，记录个人游戏移植项目。",
+        "link": "https://gal.mokegames.com/",
+        "avatar": "https://a.favicon.im/gal.mokegames.com"
+      },
+      {
+        "name": "小鱼儿",
+        "description": "用题解讲解二分查找、贪心算法和 C++ STL 容器。",
+        "link": "https://ordinaryrobot.github.io/Xiaoyuer-blog/",
+        "avatar": "https://a.favicon.im/ordinaryrobot.github.io"
+      },
+      {
+        "name": "puddingfisher 的博客",
+        "description": "分享用 Obsidian 和 Markdown 整理个人知识库的经验。",
+        "link": "http://cookoo.bbroot.com/",
+        "avatar": "https://a.favicon.im/cookoo.bbroot.com"
+      },
+      // #endregion
+      // #region Astro
+      {
+        "name": "企鹅的小站",
+        "description": "记录 Electron 音视频播放器开发、博客迁移和自建图床的实践。",
+        "link": "https://blog.penguinway.space/",
+        "avatar": "https://a.favicon.im/blog.penguinway.space"
+      },
+      {
+        "name": "流然博客",
+        "description": "分享 Rust 入门笔记、Minecraft 模组开发和博客搭建经历。",
+        "link": "https://astro.liuranblog.top/",
+        "avatar": "https://a.favicon.im/astro.liuranblog.top"
+      },
+      {
+        "name": "云川博客",
+        "description": "记录数码设备使用体验、个人建站和域名迁移的过程。",
+        "link": "https://blog.667667.xyz/",
+        "avatar": "https://a.favicon.im/blog.667667.xyz"
+      },
+      {
+        "name": "STEP 跬步·Nick's Blog",
+        "description": "从选择域名到博客上线，记录搭建个人网站的过程。",
+        "link": "https://blog.step-forward.cn/",
+        "avatar": "https://a.favicon.im/blog.step-forward.cn"
+      },
+      {
+        "name": "HarkerX Harbor",
+        "description": "用直观的例子讲解贝叶斯定理和最优停止问题，也写 AI 随想。",
+        "link": "https://harkerx.com/",
+        "avatar": "https://a.favicon.im/harkerx.com"
+      }
+      // #endregion
+    ]
+  },
+  // #endregion
+
+  // #region 基础生态
+  {
+    "name": "基础生态",
+    "description": "构建 Solitude Hugo 所依赖的开放技术",
+    "style": "list",
+    "entries": [
+      {
+        "name": "Hugo",
+        "description": "快速、灵活的静态站点生成器",
+        "link": "https://gohugo.io/",
+        "avatar": "https://gohugo.io/apple-touch-icon.png"
+      },
+      {
+        "name": "TypeScript",
+        "description": "为主题浏览器交互提供类型安全",
+        "link": "https://www.typescriptlang.org/",
+        "avatar": "https://www.typescriptlang.org/favicon-32x32.png"
+      }
+    ]
+  },
+  // #endregion
+
+  // #region 社区伙伴
+  {
+    "name": "社区伙伴",
+    "description": "为 Solitude 提供开发、设计与内容灵感的创作者",
+    "style": "disconnected",
+    "entries": [
+      {
+        "name": "伍拾柒",
+        "description": "Solitude 开发与维护者",
+        "link": "https://www.efu.me/",
+        "avatar": "https://github.com/everfu.png"
+      },
+      {
+        "name": "张洪Heo",
+        "description": "产品设计师、独立开发者，分享设计与科技",
+        "link": "https://zhheo.com/",
+        "avatar": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://zhheo.com&size=128"
+      },
+      {
+        "name": "亦小封",
+        "description": "有肉有猫有生活",
+        "link": "https://meuicat.com/",
+        "avatar": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://meuicat.com&size=128"
+      }
+    ]
+  }
+  // #endregion
+]

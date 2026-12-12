@@ -150,11 +150,13 @@ commentHint: {other: Escribe un comentario}
 hello: {other: "Hola, "}
 welcomeBack: {other: "Bienvenido, "}
 linksLoading: {other: Cargando enlaces…}
+linksEmpty: {other: Todavía no hay enlaces.}
+linksData: {other: Ver los datos de enlaces}
 linksError: {other: No se pudieron cargar los enlaces.}
 retry: {other: Reintentar}
 randomLink: {other: Visitar un enlace aleatorio}
 visit: {other: Visitar}
-defaultSort: {other: Orden predeterminado}
+defaultSort: {other: Orden original}
 randomSort: {other: Orden aleatorio}
 sortLinks: {other: Cambiar orden}
 scrollLeft: {other: Desplazar a la izquierda}

@@ -1,0 +1,39 @@
+{{- $cfg := .Params.solitude -}}
+{{- $total := 0 -}}
+{{- $groups := partialCached "data/links.html" . -}}
+{{- range $groups -}}
+  {{- with .link_list }}{{ $total = add $total (len .) }}{{ end -}}
+{{- end -}}
+{{- $path := "" -}}
+{{- with .Home.OutputFormats.Get "Links" -}}
+  {{- $path = .RelPermalink -}}
+{{- else -}}
+  {{- /* Sites may override the home output formats and still use the links page. */ -}}
+  {{- $homePath := strings.TrimPrefix (urls.Parse .BaseURL).Path (urls.Parse .Home.Permalink).Path -}}
+  {{- if hugo.IsMultihost }}{{ $homePath = path.Join $homePath .Language.Lang }}{{ end -}}
+  {{- $json := resources.FromString (path.Join $homePath "links.json") (dict "links" $groups | jsonify) -}}
+  {{- $path = $json.RelPermalink -}}
+{{- end -}}
+{{- $moreURL := "links/" | relLangURL -}}
+{{- with or (.GetPage "/links") (hugo.Sites.Default.GetPage "/links") }}{{ $moreURL = .RelPermalink }}{{ end -}}
+{{- return (dict
+  "total" $total
+  "async" true
+  "path" $path
+  "more_url" $moreURL
+  "placeholder" $cfg.lazyload.placeholder
+  "base" ("" | relURL)
+  "default_avatar" ("img/default_avatar.avif" | relURL)
+  "loading" (i18n "linksLoading")
+  "error" (i18n "linksError")
+  "empty" (i18n "linksEmpty")
+  "retry" (i18n "retry")
+  "random" (i18n "randomLink")
+  "to" (i18n "visit")
+  "more" (i18n "more")
+  "default_sort" (i18n "defaultSort")
+  "random_sort" (i18n "randomSort")
+  "sort_label" (i18n "sortLinks")
+  "scroll_left" (i18n "scrollLeft")
+  "scroll_right" (i18n "scrollRight")
+) -}}

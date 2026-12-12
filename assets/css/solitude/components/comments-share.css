@@ -169,7 +169,7 @@
   }
 }
 
-#page > div:not(.author-content-item, #barrage),
+#page > div:not(.author-content-item, #barrage, #friend-links-list),
 #page > #about-page {
   animation: slide-in 0.6s 0.2s backwards;
 }
