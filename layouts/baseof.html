@@ -5,6 +5,7 @@
   </head>
   {{ $isPost := and .IsPage (eq .Section "posts") }}
   {{ $pageType := cond .IsHome "solitude" (cond $isPost "post" (or .Params.type .Kind)) }}
+  {{ $isStats := eq (lower (or .Params.type .Layout)) "stats" }}
   <body id="body" data-type="{{ $pageType }}" data-search="{{ site.Params.solitude.search.type }}" data-aside-position="{{ site.Params.solitude.aside.position }}" data-index-layout="{{ site.Params.solitude.index_post_list.direction }}">
     <div id="site-notice" inert>
       <span class="notice-timer" aria-hidden="true"></span>
@@ -16,10 +17,21 @@
     {{ partial "sidebar.html" . }}
     {{ partial "rightside.html" . }}
     {{ partial "rightmenu.html" . }}
-    <div id="body-wrap" class="{{ if eq $pageType "404" }}error{{ else if and .IsPage (eq .Section "posts") }}post{{ else }}page{{ end }}">
+    <div id="body-wrap" class="{{ if eq $pageType "404" }}error{{ else if and .IsPage (eq .Section "posts") }}post{{ else }}page{{ end }}{{ if $isStats }} stats-shell{{ end }}"{{ if $isStats }} style="--stats-brand-mark: url('{{ "img/solitude/logo.svg" | relURL }}')"{{ end }}>
       {{ partial "header.html" . }}
       {{ block "main" . }}{{ end }}
-      {{ if ne $pageType "404" }}<footer id="footer">{{ partial "footer.html" . }}</footer>{{ end }}
+      {{ if ne $pageType "404" }}
+        <footer id="footer">
+          {{ if $isStats }}
+            <details class="stats-footer">
+              <summary aria-label="{{ i18n "statsFooterLinks" }}" title="{{ i18n "statsFooterLinks" }}"><span class="stats-footer-brand">{{ site.Title }}</span><span>© {{ now.Year }} <i class="solitude fas fa-chevron-down" aria-hidden="true"></i></span></summary>
+              {{ partial "footer.html" . }}
+            </details>
+          {{ else }}
+            {{ partial "footer.html" . }}
+          {{ end }}
+        </footer>
+      {{ end }}
     </div>
     {{ partial "search.html" . }}
     {{ if site.Params.solitude.capsule.enable }}{{ partial "capsule.html" . }}{{ end }}

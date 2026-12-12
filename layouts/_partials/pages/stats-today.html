@@ -1,0 +1,32 @@
+<article class="stats-card stats-metric stats-metric-today" aria-labelledby="stats-today-title" data-stats-today data-unavailable="{{ i18n "statsUnavailable" }}"{{ if .live }} data-utc{{ end }}>
+  <span class="stats-today-mark" aria-hidden="true" style="mask-image: url('{{ "img/solitude/logo.svg" | relURL }}')"></span>
+  <h2 class="stats-kpi-label" id="stats-today-title">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg>
+    {{ i18n "statsTodayViews" }}
+  </h2>
+  <p class="stats-kpi-value" data-today-value style="--stats-value-length: {{ len .views }}"
+    {{- if eq .views "—" }} aria-label="{{ i18n "statsUnavailable" }}" title="{{ i18n "statsUnavailable" }}"
+    {{- else }} title="{{ .day }}"
+    {{- end }}>{{ .views }}</p>
+  <div class="stats-today-change" data-today-change hidden>
+    <span class="stats-change-number">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 14 5-5 4 3 7-8m-6 0h6v6"/></svg>
+      <span data-change-value></span>
+    </span>
+    {{ i18n "statsChangeYesterday" }}
+  </div>
+  <div class="stats-today-history" data-today-history hidden aria-hidden="true">
+    <svg viewBox="0 0 264 48" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="stats-spark-wash" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".30"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path data-spark-fill fill="url(#stats-spark-wash)"/>
+      <path data-spark-line fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      <path data-spark-dots stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+    </svg>
+    <div class="stats-today-dates"><time data-spark-start></time><time data-spark-end></time></div>
+  </div>
+</article>

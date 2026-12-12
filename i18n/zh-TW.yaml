@@ -163,10 +163,19 @@ sortLinks: {other: 切換排序方式}
 scrollLeft: {other: 向左捲動}
 scrollRight: {other: 向右捲動}
 
+statsCreation: {other: "創作記錄"}
+statsPublishedThisYear: {other: "今年已發表 {{ .Count }} 篇文章"}
+statsPopularTags: {other: "熱門標籤"}
+statsChangeYesterday: {other: "較昨日"}
+statsPageViews: {other: "瀏覽量"}
+statsVisitors: {other: "訪客數"}
+statsCommentTotal: {other: "留言總數"}
+statsFooterLinks: {other: "頁尾連結"}
 statsArticleCount: {other: "文章總數"}
 statsWordCount: {other: "全站字數"}
 statsTodayViews: {other: "今日瀏覽"}
 statsMonthlyPosts: {other: "每月發文"}
+statsPostUnit: {other: "篇"}
 statsPostCount: {other: "{{ .Count }} 篇"}
 statsCategoryDistribution: {other: "分類分布"}
 statsNoCategories: {other: "暫無文章分類"}

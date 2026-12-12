@@ -1,0 +1,77 @@
+{{- $year := .year -}}
+{{- $zone := .zone -}}
+{{- $counts := newScratch -}}
+{{- $words := 0 -}}
+{{- range .posts -}}
+  {{- $words = add $words .WordCount -}}
+  {{- $published := .Date.In $zone -}}
+  {{- $counts.Add ($published.Format "2006") 1 -}}
+  {{/* Each post contributes once to the breakdown, using the same first category as the post cards. */}}
+  {{- $group := "uncategorized" -}}
+  {{- with .GetTerms "categories" }}{{ $group = (index . 0).RelPermalink }}{{ end -}}
+  {{- $counts.Add $group 1 -}}
+  {{- if eq $published.Year $year -}}
+    {{- $month := $published.Format "2006-01" -}}
+    {{- $counts.Add $month 1 -}}
+    {{- $counts.Add (printf "%s:%s" $month $group) 1 -}}
+    {{- $counts.Add (printf "current:%s" $group) 1 -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $taxonomies := dict -}}
+{{- range $name := slice "categories" "tags" -}}
+  {{- $terms := slice -}}
+  {{- with index site.Taxonomies $name -}}
+    {{- range .Alphabetical -}}
+      {{- $count := len (where .Page.RegularPages "Section" "posts") -}}
+      {{- if $count }}{{ $terms = $terms | append (dict "page" .Page "count" $count) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $taxonomies = merge $taxonomies (dict $name (sort $terms "count" "desc")) -}}
+{{- end -}}
+
+{{- $groups := slice -}}
+{{- range $taxonomies.categories -}}
+  {{- $page := .page -}}
+  {{- with $counts.Get $page.RelPermalink -}}
+    {{- $groups = $groups | append (dict "key" $page.RelPermalink "name" $page.LinkTitle "url" $page.RelPermalink "count" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $counts.Get "uncategorized" -}}
+  {{- $groups = $groups | append (dict "key" "uncategorized" "name" (i18n "uncategorized") "count" .) -}}
+{{- end -}}
+{{- $orderedGroups := slice -}}
+{{- $palette := slice "var(--efu-theme)" "var(--stats-teal)" "var(--stats-violet)" "var(--stats-orange)" -}}
+{{- range $index, $group := sort $groups "count" "desc" -}}
+  {{- $color := printf "hsl(%d 55%% 55%%)" (mod (mul $index 137) 360) -}}
+  {{- if lt $index (len $palette) }}{{ $color = index $palette $index }}{{ end -}}
+  {{- $orderedGroups = $orderedGroups | append (merge $group (dict "color" $color "current" ($counts.Get (printf "current:%s" $group.key)))) -}}
+{{- end -}}
+
+{{- $years := slice -}}
+{{- $yearPeak := 1 -}}
+{{- range seq (sub $year 3) $year -}}
+  {{- $count := default 0 ($counts.Get (printf "%d" .)) -}}
+  {{- $yearPeak = math.Max $yearPeak $count -}}
+  {{- $years = $years | append (dict "year" . "count" $count) -}}
+{{- end -}}
+{{- $months := slice -}}
+{{- $monthPeak := 1 -}}
+{{- range $number := seq 12 -}}
+  {{- $date := printf "%04d-%02d" $year $number -}}
+  {{- $count := default 0 ($counts.Get $date) -}}
+  {{- $monthPeak = math.Max $monthPeak $count -}}
+  {{- $segments := slice -}}
+  {{- range $orderedGroups -}}
+    {{- $group := . -}}
+    {{- with $counts.Get (printf "%s:%s" $date .key) -}}
+      {{- $segments = $segments | append (dict "name" $group.name "color" $group.color "count" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $months = $months | append (dict "number" $number "date" $date "count" $count "segments" $segments) -}}
+{{- end -}}
+{{- return (merge $taxonomies (dict
+  "year" $year "total" (len .posts) "words" $words "groups" $orderedGroups
+  "years" $years "yearPeak" $yearPeak "yearTotal" (default 0 ($counts.Get (printf "%d" $year)))
+  "months" $months "monthPeak" $monthPeak
+)) -}}

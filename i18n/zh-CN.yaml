@@ -163,10 +163,19 @@ sortLinks: {other: 切换排序方式}
 scrollLeft: {other: 向左滚动}
 scrollRight: {other: 向右滚动}
 
+statsCreation: {other: "创作记录"}
+statsPublishedThisYear: {other: "今年已发布 {{ .Count }} 篇文章"}
+statsPopularTags: {other: "热门标签"}
+statsChangeYesterday: {other: "较昨日"}
+statsPageViews: {other: "访问量"}
+statsVisitors: {other: "访客数"}
+statsCommentTotal: {other: "评论总数"}
+statsFooterLinks: {other: "页脚链接"}
 statsArticleCount: {other: "文章总数"}
 statsWordCount: {other: "全站字数"}
 statsTodayViews: {other: "今日访问"}
 statsMonthlyPosts: {other: "月度发文"}
+statsPostUnit: {other: "篇"}
 statsPostCount: {other: "{{ .Count }} 篇"}
 statsCategoryDistribution: {other: "分类分布"}
 statsNoCategories: {other: "暂无文章分类"}

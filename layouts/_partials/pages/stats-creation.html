@@ -1,0 +1,83 @@
+<section class="stats-creation" aria-labelledby="stats-creation-title">
+  <div class="stats-section-heading"><h2 id="stats-creation-title">{{ i18n "statsCreation" }}</h2></div>
+  <div class="stats-details">
+    <section class="stats-card stats-publications" aria-labelledby="stats-publications-title">
+      <div class="stats-creation-heading">
+        <h3 id="stats-publications-title">{{ i18n "statsMonthlyPosts" }}</h3>
+        <span class="stats-year">{{ partial "pages/stats-icon.html" "calendar" }}{{ .year }}</span>
+      </div>
+      <p class="stats-creation-caption">{{ i18n "statsPublishedThisYear" .yearTotal }}</p>
+      <ol class="stats-months">
+        {{- range .months -}}
+          {{- $height := div (mul 100.0 .count) $.monthPeak -}}
+          <li class="stats-month" style="--stats-order: {{ sub .number 1 }}">
+            <div class="stats-month-plot">
+              <div class="stats-month-bar" style="--stats-height: {{ printf "%.4f%%" $height | safeCSS }}">
+                <span class="stats-month-count">{{ .count }}</span>
+                <div class="stats-month-segments">
+                  {{- range .segments -}}
+                    {{- $label := printf "%s · %s" .name (i18n "statsPostCount" .count) -}}
+                    <span role="img" aria-label="{{ $label }}" title="{{ $label }}" style="--stats-series: {{ .color | safeCSS }}; flex-grow: {{ .count }}"></span>
+                  {{- end -}}
+                </div>
+              </div>
+            </div>
+            <time class="stats-month-label" datetime="{{ .date }}">{{ i18n "statsMonthLabel" (dict "Month" .number) }}</time>
+          </li>
+        {{- end -}}
+      </ol>
+      {{- if .yearTotal -}}
+        <ul class="stats-series-key" aria-label="{{ i18n "categories" }}">
+          {{- range .groups }}{{ if .current -}}
+            <li style="--stats-series: {{ .color | safeCSS }}"><i aria-hidden="true"></i>{{ .name }}</li>
+          {{- end }}{{ end -}}
+        </ul>
+      {{- end -}}
+    </section>
+
+    <section class="stats-card stats-categories" aria-labelledby="stats-categories-title">
+      <div class="stats-creation-heading">
+        <h3 id="stats-categories-title">{{ i18n "statsCategoryDistribution" }}</h3>
+        <small>{{ i18n "allPosts" }}</small>
+      </div>
+      {{- if .groups -}}
+        <div class="stats-category-body">
+          <div class="stats-category-ring">
+            <svg viewBox="0 0 136 136" aria-hidden="true" focusable="false">
+              {{- $offset := 0.0 -}}
+              {{- range .groups -}}
+                {{- $share := div (mul 100.0 .count) $.total -}}
+                {{- $gap := cond (gt (len $.groups) 1) (math.Min 0.8 (mul 0.15 $share)) 0 -}}
+                {{- $arc := sub $share $gap -}}
+                <circle cx="68" cy="68" r="52" transform="rotate(-90 68 68)" fill="none" stroke="{{ .color }}" stroke-width="15" pathLength="100" stroke-dasharray="{{ printf "%.5f %.5f" $arc (sub 100.0 $arc) }}" stroke-dashoffset="{{ printf "%.5f" (mul -1 $offset) }}"/>
+                {{- $offset = add $offset $share -}}
+              {{- end -}}
+            </svg>
+            <div class="stats-ring-label"><strong>{{ lang.FormatNumber 0 .total }}</strong><small>{{ i18n "statsArticleCount" }}</small></div>
+          </div>
+          <ul class="stats-category-list">
+            {{- range .groups -}}
+              <li style="--stats-series: {{ .color | safeCSS }}">
+                {{ if .url }}<a class="stats-category-row" href="{{ .url }}">{{ else }}<div class="stats-category-row">{{ end }}
+                  <span class="stats-category-name"><i aria-hidden="true"></i>{{ .name }}</span>
+                  <span class="stats-category-count">{{ i18n "statsPostCount" .count }}</span>
+                  <span class="stats-category-share">{{ lang.FormatPercent 0 (div (mul 100.0 .count) $.total) }}</span>
+                {{ if .url }}</a>{{ else }}</div>{{ end }}
+              </li>
+            {{- end -}}
+          </ul>
+        </div>
+      {{- else -}}
+        <p class="stats-creation-caption">{{ i18n "statsNoCategories" }}</p>
+      {{- end -}}
+    </section>
+  </div>
+  {{- with .tags -}}
+    <section class="stats-card stats-popular-tags" aria-labelledby="stats-tags-title">
+      <h3 id="stats-tags-title">{{ i18n "statsPopularTags" }}</h3>
+      <ul>{{ range first 5 . -}}
+        <li><a href="{{ .page.RelPermalink }}"><i aria-hidden="true">#</i>{{ .page.LinkTitle }} <b>{{ lang.FormatNumber 0 .count }}</b></a></li>
+      {{- end }}</ul>
+    </section>
+  {{- end -}}
+</section>

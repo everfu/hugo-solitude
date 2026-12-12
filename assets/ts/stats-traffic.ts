@@ -1,3 +1,6 @@
+import { statsCurve } from "./stats-curve";
+import { updateStatsToday } from "./stats-today";
+
 type Period = "days" | "months";
 type Visits = { date: string; pv?: number; uv?: number };
 
@@ -69,20 +72,17 @@ export function initStatsTraffic(signal: AbortSignal) {
     void loadVercelTraffic(root, signal);
     return;
   }
-  // A static build can be served long after the day its counter describes.
-  const todayViews = document.querySelector<HTMLElement>("[data-stats-day]");
-  if (todayViews) {
-    const today = new Intl.DateTimeFormat("sv-SE", {
-      timeZone: todayViews.dataset.statsTimezone,
-      year: "numeric", month: "2-digit", day: "2-digit",
-    }).format(new Date());
-    if (today !== todayViews.dataset.statsDay) {
-      todayViews.textContent = "—";
-      todayViews.removeAttribute("title");
-    }
-  }
   const data = JSON.parse(root.querySelector("[data-trend-series]")!.textContent || "{}");
-  renderChart(root, { days: makeWindow(data.days, "days"), months: makeWindow(data.months, "months") }, signal);
+  const days = makeWindow(data.days, "days");
+  const months = makeWindow(data.months, "months");
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: root.dataset.statsTimezone || "UTC",
+    year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date());
+  const latest = days[days.length - 1]?.date;
+  const through = root.hasAttribute("data-stats-demo") && latest ? latest : today;
+  updateStatsToday(through === latest ? days : makeWindow(data.days, "days", through), through);
+  renderChart(root, { days, months }, signal);
 }
 
 async function loadVercelTraffic(root: HTMLElement, signal: AbortSignal) {
@@ -101,12 +101,7 @@ async function loadVercelTraffic(root: HTMLElement, signal: AbortSignal) {
     const today = new Date().toISOString().slice(0, 10);
     const days = makeWindow(data.days, "days", today);
     const months = makeWindow(data.months, "months", today);
-    const counter = document.querySelector<HTMLElement>("[data-stats-live-today]");
-    const views = days[days.length - 1]?.pv;
-    if (counter && views !== undefined) {
-      counter.textContent = views.toLocaleString(document.documentElement.lang);
-      counter.title = today + " UTC";
-    }
+    updateStatsToday(days, today);
     const meta = root.querySelector<HTMLElement>("[data-trend-meta]")!;
     const timestamp = meta.querySelector("time")!;
     timestamp.dateTime = updated.toISOString();
@@ -115,7 +110,10 @@ async function loadVercelTraffic(root: HTMLElement, signal: AbortSignal) {
     status.textContent = status.dataset.empty!;
     renderChart(root, { days, months }, signal);
   } catch {
-    if (!signal.aborted) status.textContent = status.dataset.error!;
+    if (!signal.aborted) {
+      updateStatsToday([], new Date().toISOString().slice(0, 10));
+      status.textContent = status.dataset.error!;
+    }
   }
 }
 
@@ -131,6 +129,9 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
   const dateRange = root.querySelector<HTMLElement>("[data-trend-range]")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-period]");
   const numbers = new Intl.NumberFormat(document.documentElement.lang || undefined);
+  const locale = document.documentElement.lang || undefined;
+  const dayLabel = new Intl.DateTimeFormat(locale, { timeZone: "UTC", month: "short", day: "numeric" });
+  const monthLabel = new Intl.DateTimeFormat(locale, { timeZone: "UTC", year: "numeric", month: "short" });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reveal: Animation | undefined;
   let revealPending = false;
@@ -171,7 +172,8 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
       if (value !== undefined) selection.append(svgNode("circle", { class: "stats-" + series, cx: lineX, cy: y(value), r: 4.5 }));
     }
     svg.append(selection);
-    tip.querySelector("[data-date]")!.textContent = point.date;
+    const date = period === "days" ? point.date : point.date + "-01";
+    tip.querySelector("[data-date]")!.textContent = (period === "days" ? dayLabel : monthLabel).format(new Date(date + "T00:00:00Z"));
     tip.querySelector(".stats-pv b")!.textContent = pv;
     tip.querySelector(".stats-uv b")!.textContent = uv;
     const tipX = lineX + 12 + tip.offsetWidth <= plot.clientWidth ? lineX + 12 : lineX - 12 - tip.offsetWidth;
@@ -186,7 +188,7 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     const height = plot.clientHeight;
     const peak = Math.max(...points.map(p => Math.max(p.pv ?? 0, p.uv ?? 0)));
     const order = 10 ** Math.floor(Math.log10(Math.max(1, peak / 4)));
-    const steps = [1, 2, 2.5, 5, 10].map(n => Math.ceil(n * order));
+    const steps = [1, 2, 2.5, 4, 5, 8, 10].map(n => Math.ceil(n * order));
     const step = steps.find(n => n * 4 >= peak) ?? order * 10;
     maximum = 4 * step;
     left = Math.max(29, numbers.format(maximum).length * 7 + 12);
@@ -208,27 +210,26 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     const intervals = Math.min(maxIntervals, Math.max(1, Math.floor((right - left) / minSpacing)));
     for (let tick = 0; tick <= intervals; tick++) {
       const index = Math.round(tick * last / intervals);
-      const label = period === "days" ? points[index].date.slice(5) : points[index].date;
+      const label = (monthly ? points[index].date : points[index].date.slice(5)).replace("-", "/");
       const anchor = index === 0 ? "start" : index === last ? "end" : "middle";
       ticks.append(svgNode("text", { x: x(index), y: height - 6, "text-anchor": anchor }, label));
     }
     for (const key of ["pv", "uv"] as const) {
       // Restart each path after a missing observation so gaps never imply zero traffic.
-      let segment: string[] = [];
-      let startX = left;
+      let segment: { x: number; y: number }[] = [];
       const lastObserved = points.map(point => point[key] !== undefined).lastIndexOf(true);
       points.forEach((point, i) => {
         const value = point[key];
         if (value === undefined) return;
-        if (!segment.length) startX = x(i);
-        segment.push(x(i) + "," + y(value));
+        segment.push({ x: x(i), y: y(value) });
         if (points[i + 1]?.[key] !== undefined) return;
-        const coordinates = segment.join(" ");
         if (segment.length > 1) {
+          const curve = statsCurve(segment);
           if (key === "pv") {
-            series.append(svgNode("polygon", { class: "stats-trend-fill", points: startX + "," + bottom + " " + coordinates + " " + x(i) + "," + bottom }));
+            const area = curve + " V " + bottom + " H " + segment[0].x + " Z";
+            series.append(svgNode("path", { class: "stats-trend-fill", d: area }));
           }
-          series.append(svgNode("polyline", { class: "stats-trend-line stats-" + key, points: coordinates }));
+          series.append(svgNode("path", { class: "stats-trend-line stats-" + key, d: curve }));
         }
         if (segment.length === 1 || i === lastObserved) {
           series.append(svgNode("circle", { class: "stats-trend-point stats-" + key, cx: x(i), cy: y(value), r: 3.5 }));
@@ -260,7 +261,14 @@ function renderChart(root: HTMLElement, periods: Record<Period, Visits[]>, signa
     stage.hidden = legend.hidden = !size;
     empty.hidden = !!size;
     const points = periods[period];
-    dateRange.textContent = size ? points[0].date + " – " + points[size - 1].date : "";
+    if (size) {
+      const start = points[0].date;
+      const end = points[size - 1].date;
+      const sameYear = start.slice(0, 4) === end.slice(0, 4);
+      dateRange.textContent = start.replace(/-/g, ".") + " — " + (sameYear ? end.slice(5) : end).replace(/-/g, ".");
+    } else {
+      dateRange.textContent = "";
+    }
     plot.tabIndex = size ? 0 : -1;
     plot.setAttribute("aria-valuemax", String(Math.max(1, size)));
     active = -1;

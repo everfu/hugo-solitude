@@ -163,10 +163,19 @@ sortLinks: {other: Cambiar orden}
 scrollLeft: {other: Desplazar a la izquierda}
 scrollRight: {other: Desplazar a la derecha}
 
+statsCreation: {other: "Actividad editorial"}
+statsPublishedThisYear: {one: "{{ .Count }} artículo publicado este año", other: "{{ .Count }} artículos publicados este año"}
+statsPopularTags: {other: "Etiquetas populares"}
+statsChangeYesterday: {other: "frente a ayer"}
+statsPageViews: {other: "Vistas"}
+statsVisitors: {other: "Visitantes"}
+statsCommentTotal: {other: "Comentarios totales"}
+statsFooterLinks: {other: "Enlaces del pie de página"}
 statsArticleCount: {other: "Artículos"}
 statsWordCount: {other: "Palabras en total"}
 statsTodayViews: {other: "Visitas de hoy"}
 statsMonthlyPosts: {other: "Publicaciones por mes"}
+statsPostUnit: {one: "artículo", other: "artículos"}
 statsPostCount: {one: "{{ .Count }} artículo", other: "{{ .Count }} artículos"}
 statsCategoryDistribution: {other: "Distribución por categoría"}
 statsNoCategories: {other: "Aún no hay artículos con categoría"}

@@ -163,10 +163,19 @@ sortLinks: {other: Change link order}
 scrollLeft: {other: Scroll left}
 scrollRight: {other: Scroll right}
 
+statsCreation: {other: "Publishing activity"}
+statsPublishedThisYear: {one: "Published {{ .Count }} post this year", other: "Published {{ .Count }} posts this year"}
+statsPopularTags: {other: "Popular tags"}
+statsChangeYesterday: {other: "vs. yesterday"}
+statsPageViews: {other: "Page views"}
+statsVisitors: {other: "Visitors"}
+statsCommentTotal: {other: "Total comments"}
+statsFooterLinks: {other: "Footer links"}
 statsArticleCount: {other: "Articles"}
 statsWordCount: {other: "Total words"}
 statsTodayViews: {other: "Views today"}
 statsMonthlyPosts: {other: "Monthly posts"}
+statsPostUnit: {one: "post", other: "posts"}
 statsPostCount: {one: "{{ .Count }} post", other: "{{ .Count }} posts"}
 statsCategoryDistribution: {other: "Categories by post count"}
 statsNoCategories: {other: "No categorized posts yet"}
