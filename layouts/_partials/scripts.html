@@ -2,7 +2,15 @@
 {{ if and $cfg.analytics.vercel.enable (not hugo.IsServer) (eq (os.Getenv "HUGO_VERCEL_ENV") "production") }}
   {{ $collector := dict }}
   {{ with os.Getenv "HUGO_VERCEL_OBSERVABILITY_CLIENT_CONFIG" }}
-    {{ $collector = (transform.Unmarshal .).analytics | default dict }}
+    {{ $analytics := (transform.Unmarshal .).analytics | default dict }}
+    {{ range $key := slice "scriptSrc" "viewEndpoint" "eventEndpoint" "sessionEndpoint" }}
+      {{ with index $analytics $key }}
+        {{/* Vercel can supply paths relative to the origin, even for nested pages. */}}
+        {{ $url := . }}
+        {{ if not (or (hasPrefix $url "/") (urls.Parse $url).IsAbs) }}{{ $url = printf "/%s" $url }}{{ end }}
+        {{ $collector = merge $collector (dict $key $url) }}
+      {{ end }}
+    {{ end }}
   {{ end }}
   {{/* The collector observes History API navigation, including PJAX. Load it once per document. */}}
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

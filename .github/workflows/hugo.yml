@@ -31,6 +31,9 @@ jobs:
 
       - name: Build example site without Node.js
         shell: bash
+        env:
+          HUGO_VERCEL_ENV: production
+          HUGO_VERCEL_OBSERVABILITY_CLIENT_CONFIG: '{"analytics":{"scriptSrc":"collector/script.js","viewEndpoint":"collector/view","eventEndpoint":"collector/event","sessionEndpoint":"collector/session"}}'
         run: |
           theme_name="${GITHUB_WORKSPACE##*/}"
           hugo --source exampleSite --themesDir ../.. --theme "$theme_name" --cleanDestinationDir --gc --minify --panicOnWarning
@@ -52,12 +55,25 @@ jobs:
           python3 - <<'PY'
           import json
           import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
           from pathlib import Path
 
           feed = ET.parse("exampleSite/public/atom.xml").getroot()
           assert feed.tag == "{http://www.w3.org/2005/Atom}feed", f"Unexpected feed root: {feed.tag}"
 
           public = Path("exampleSite/public")
+          class CollectorCheck(HTMLParser):
+              found = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "script" and attrs.get("src") == "/collector/script.js":
+                      for key in ("view", "event", "session"):
+                          assert attrs.get(f"data-{key}-endpoint") == f"/collector/{key}"
+                      self.found = True
+
+          collector = CollectorCheck()
+          collector.feed((public / "stats/index.html").read_text())
+          assert collector.found, "Nested pages must load the collector from the origin root"
           groups = json.loads((public / "links.json").read_text())["links"]
           assert isinstance(groups, list) and any(group["link_list"] for group in groups)
           page = (public / "links/index.html").read_text()
