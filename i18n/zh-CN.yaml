@@ -49,6 +49,7 @@ rightMenuMusicCopy: {other: 复制歌名}
 rightMenuImageError: {other: 此图片无法复制与下载}
 rightMenuCtrlOriginal: {other: 按住 Ctrl 并单击右键，可打开浏览器右键菜单}
 posts: {other: 文章}
+brevityCount: {other: "{{ .Count }} 条动态"}
 allPosts: {other: 全部文章}
 categories: {other: 分类}
 tags: {other: 标签}

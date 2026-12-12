@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{ $special := lower (or .Params.type .Layout) }}
   {{ $isTaxonomyOverview := in (slice "tags" "categories") $special }}
-  {{ $isWideOverview := or $isTaxonomyOverview (in (slice "links" "kit") $special) }}
+  {{ $isWideOverview := or $isTaxonomyOverview (in (slice "links" "kit") $special) (and (eq $special "brevity") (ne .Params.aside true)) }}
   {{ $hideAside := or (in (slice "about" "music") $special) $isWideOverview (eq .Params.aside false) }}
   <main class="layout{{ if $hideAside }} hide-aside{{ end }}" id="content-inner">
     <div id="page">

@@ -1,0 +1,11 @@
+{{- $page := .page -}}
+{{- $src := .image | relURL -}}
+{{- with $page.Resources.Get .image }}{{ $src = .RelPermalink }}{{ end -}}
+<header class="author-content-item single {{ if .share }}author-content sharePage{{ else }}feature-banner{{ end }} {{ .kind }}-banner">
+  <img src="{{ $src }}" alt="" fetchpriority="high">
+  <div class="{{ if .share }}card-content{{ else }}feature-banner-copy{{ end }} {{ .kind }}-banner-copy">
+    {{ if .share }}{{ with $page.Params.desc | default $page.Description }}<div class="author-content-item-tips">{{ . }}</div>{{ end }}{{ end }}
+    <h1 class="author-content-item-title" id="{{ .kind }}-title">{{ $page.Title }}</h1>
+    {{ if not .share }}{{ with $page.Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+  </div>
+</header>

@@ -1,4 +1,69 @@
 {{ $cfg := site.Params.solitude.brevity }}
-{{ $data := partial "data/page.html" (dict "page" . "key" "brevity") }}
-{{ $items := $data.items | default slice }}
-{{ if $cfg.enable }}<div id="bber"><section class="timeline page-1"><ul class="list waterfall">{{ range first ($cfg.strip | default 30) $items }}<li class="item">{{ if eq $cfg.style 2 }}<div class="meta"><img class="avatar" src="{{ site.Params.solitude.aside.my_card.author.img | relURL }}" alt=""><div class="info"><span class="bber_nick">{{ site.Params.author.name }}</span><time class="datetime bber_date" datetime="{{ .date }}">{{ .date }}</time></div></div>{{ end }}<div id="bber-content"><p class="datacont">{{ .content }}</p>{{ with .image }}<div class="bber-content-img">{{ if reflect.IsSlice . }}{{ range . }}{{ if reflect.IsMap . }}<img src="{{ .url }}" alt="{{ .alt }}">{{ else }}<img src="{{ . }}" alt="">{{ end }}{{ end }}{{ else }}<img src="{{ . }}" alt="">{{ end }}</div>{{ end }}</div>{{ with .aplayer }}<div class="bber-music"><meting-js server="{{ .server }}" type="song" id="{{ .id }}" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0"></meting-js></div>{{ end }}{{ with .video }}<div class="bber-video">{{ with .player }}<video src="{{ . }}" controls></video>{{ end }}{{ with .bilibili }}<iframe src="//player.bilibili.com/player.html?autoplay=0&bvid={{ . }}" allowfullscreen></iframe>{{ end }}</div>{{ end }}{{ if eq $cfg.style 1 }}<hr><div class="bber-bottom"><div class="bber-info"><div class="bber-info-time"><i class="solitude fas fa-calendar-day"></i><time class="datetime" datetime="{{ .date }}">{{ .date }}</time></div>{{ with .location }}<div class="bber-info-location"><i class="solitude fas fa-location-dot"></i>{{ . }}</div>{{ end }}{{ with .link }}<a class="bber-content-link" href="{{ . }}"><i class="solitude fas fa-link"></i>链接</a>{{ end }}</div></div>{{ end }}</li>{{ end }}</ul><div id="bber-tips">展示最近 {{ $cfg.strip }} 条动态</div></section></div>{{ end }}
+{{ if $cfg.enable }}
+  {{ $data := partial "data/page.html" (dict "page" . "key" "brevity") }}
+  {{ $items := first ($cfg.strip | default 30) ($data.items | default slice) }}
+  {{ $showAuthor := eq $cfg.style 2 }}
+  {{ $comments := and site.Params.solitude.comment.use (ne .Params.comment false) }}
+  <section id="bber" aria-labelledby="brevity-title">
+    {{ if ne .Params.banner false }}
+      {{ $image := .Params.cover | default "img/brand/creative-space.webp" }}
+      {{ with .Params.banner }}{{ if eq (printf "%T" .) "string" }}{{ $image = . }}{{ end }}{{ end }}
+      {{ partial "feature-banner.html" (dict "page" . "kind" "brevity" "image" $image "share" true) }}
+    {{ else }}
+      <header class="page-title-wrap">
+        <h1 id="brevity-title" class="page-title">{{ .Title }}</h1>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      </header>
+    {{ end }}
+    <div class="timeline page-1">
+      <ul class="list brevity-list" role="list">
+        {{ range $items }}
+          <li class="item brevity-card">
+            <div class="bber-content">
+              {{ if $showAuthor }}
+                <div class="meta">
+                  {{ with site.Params.solitude.aside.my_card.author.img }}<img class="avatar" src="{{ . | relURL }}" alt="" width="32" height="32">{{ end }}
+                  <span class="bber_nick">{{ site.Params.author.name }}</span>
+                </div>
+              {{ end }}
+              {{ with .content }}<p class="datacont">{{ . }}</p>{{ end }}
+              {{ with .image }}
+                <div class="bber-content-img">
+                  {{ $images := . }}
+                  {{ if not (reflect.IsSlice $images) }}{{ $images = slice . }}{{ end }}
+                  {{ range $images }}
+                    {{ $src := . }}{{ $alt := i18n "commentImage" }}
+                    {{ if reflect.IsMap . }}{{ $src = .url }}{{ $alt = .alt | default $alt }}{{ end }}
+                    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+                  {{ end }}
+                </div>
+              {{ end }}
+              {{ with .aplayer }}
+                <div class="bber-music"><meting-js server="{{ .server }}" type="song" id="{{ .id }}" mutex="true" preload="none" theme="var(--efu-main)" data-lrctype="0"></meting-js></div>
+              {{ end }}
+              {{ with .video }}
+                <div class="bber-video">
+                  {{ with .player }}<video src="{{ . }}" controls playsinline preload="metadata"></video>{{ end }}
+                  {{ with .bilibili }}<iframe src="https://player.bilibili.com/player.html?autoplay=0&amp;bvid={{ . }}" title="Bilibili" loading="lazy" allowfullscreen></iframe>{{ end }}
+                </div>
+              {{ end }}
+            </div>
+            {{ if or .date .location .link $comments }}
+              <footer class="bber-bottom">
+                <div class="bber-info">
+                  {{ with .date }}<span class="bber-info-time"><i class="solitude fas fa-calendar-days" aria-hidden="true"></i><time class="bber_date" datetime="{{ . }}">{{ with (try (time.AsTime .)).Value }}{{ . | time.Format (i18n "archiveDateFormat") }}{{ else }}{{ . }}{{ end }}</time></span>{{ end }}
+                  {{ with .location }}<span class="bber-info-location"><i class="solitude fas fa-location-dot" aria-hidden="true"></i>{{ . }}</span>{{ end }}
+                  {{ with .link }}<a class="bber-content-link" href="{{ . }}"><i class="solitude fas fa-link" aria-hidden="true"></i>{{ i18n "commentLink" }}</a>{{ end }}
+                </div>
+                {{ if $comments }}
+                  <a class="bber-reply" href="#post-comment" data-no-pjax aria-label="{{ i18n "comments" }}"{{ with .content }} data-solitude-action="toTalk" data-solitude-value="{{ . }}"{{ end }}><i class="solitude fas fa-comment" aria-hidden="true"></i></a>
+                {{ end }}
+              </footer>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+      <p id="bber-tips">{{ i18n "brevityCount" (len $items) }}</p>
+    </div>
+  </section>
+{{ end }}

@@ -5,7 +5,9 @@
       "date": "2026-08-25T10:00:00+08:00",
       "content": "Solitude Hugo 官方示例站完成内容重写，所有教程都以当前 Hugo 能力为准。",
       "location": "项目仓库",
-      "image": ["/img/demo/cover-getting-started-v2.webp"]
+      "image": [
+        { "url": "/img/demo/cover-getting-started-v2.webp", "alt": "启程指南插画：桌上的指南针与远处的日出" }
+      ]
     },
     {
       "date": "2026-08-23T10:00:00+08:00",
@@ -17,7 +19,9 @@
       "date": "2026-08-21T10:00:00+08:00",
       "content": "首页、文章、分类、标签、搜索索引与资源管线完成 Hugo 原生迁移。",
       "location": "hugo",
-      "image": ["/img/demo/cover-legacy-url-v2.webp"]
+      "image": [
+        { "url": "/img/demo/cover-legacy-url-v2.webp", "alt": "迁移指南插画：通向橙色拱门的蓝色道路" }
+      ]
     },
     // #endregion
 

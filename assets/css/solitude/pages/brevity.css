@@ -1,0 +1,201 @@
+@layer solitude.pages {
+  #bber {
+    --brevity-gap: .5rem;
+    container-type: inline-size;
+  }
+
+  .brevity-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+  }
+
+  .brevity-banner .author-content-item-title {
+    margin: 0;
+    color: inherit;
+  }
+
+  @media (max-width: 768px) {
+    .author-content.author-content-item.brevity-banner {
+      height: clamp(10rem, 48vw, 15rem);
+    }
+
+    .author-content.author-content-item.brevity-banner::before {
+      background: linear-gradient(to bottom, rgb(0 0 0 / 65%), rgb(0 0 0 / 30%) 65%);
+      opacity: 1;
+    }
+  }
+
+  .brevity-list {
+    margin: 0;
+    padding: 0;
+    columns: var(--brevity-columns, 1);
+    column-gap: var(--brevity-gap);
+    list-style: none;
+  }
+
+  @media (min-width: 769px) {
+    .brevity-list { --brevity-columns: 2; }
+  }
+
+  @media (min-width: 1301px) {
+    .brevity-list { --brevity-columns: 3; }
+  }
+
+  @container (max-width: 600px) {
+    .brevity-list { --brevity-columns: 1; }
+  }
+
+  .brevity-list.is-masonry-ready {
+    display: grid;
+    grid-template-columns: repeat(var(--brevity-columns, 1), minmax(0, 1fr));
+    grid-auto-rows: 1px;
+    align-items: start;
+  }
+
+  .brevity-list.is-masonry-ready > .brevity-card {
+    margin: 0;
+  }
+
+  .brevity-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+    margin: 0 0 var(--brevity-gap);
+    padding: 1rem 1rem .5rem;
+    break-inside: avoid;
+    border: var(--style-border-always);
+    border-radius: var(--efu-radius-md);
+    background: var(--efu-card-bg);
+    box-shadow: var(--efu-shadow-border);
+    overflow-wrap: anywhere;
+    transition: border-color var(--efu-motion-fast);
+  }
+
+  .brevity-card:is(:hover, :focus-within) {
+    border-color: var(--efu-main);
+  }
+
+  .brevity-card .bber-content {
+    display: grid;
+    gap: 8px;
+  }
+
+  .brevity-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+
+  .brevity-card .avatar {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .brevity-card .datacont {
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.6;
+  }
+
+  .brevity-card .bber-content-img {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brevity-card .bber-content-img img {
+    display: block;
+    height: 100px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: var(--efu-radius-md);
+  }
+
+  .brevity-card .bber-content-img a {
+    max-width: 100%;
+  }
+
+  .brevity-card .bber-video {
+    display: grid;
+    gap: 6px;
+  }
+
+  .brevity-card :is(video, iframe) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: var(--efu-radius-sm);
+  }
+
+  .brevity-card iframe {
+    aspect-ratio: 16 / 9;
+  }
+
+  .brevity-card .bber-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--efu-theme-op);
+  }
+
+  .brevity-card .bber-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: .7rem;
+    line-height: 1.7;
+  }
+
+  .brevity-card .bber-info > * {
+    max-width: 100%;
+    padding: 0 8px;
+    border-radius: var(--efu-radius-pill);
+    background: var(--efu-gray-op);
+    color: var(--efu-fontcolor);
+  }
+
+  .brevity-card .bber-info i {
+    margin-inline-end: 5px;
+    font-size: inherit;
+  }
+
+  .brevity-card .bber-content-link {
+    background: color-mix(in srgb, var(--efu-red) 13%, transparent);
+  }
+
+  .brevity-card .bber-content-link:is(:hover, :focus-visible) {
+    background: var(--efu-main);
+    color: var(--efu-nav-hover-text);
+  }
+
+  .brevity-card .bber-reply {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 28px;
+    min-height: 28px;
+    margin: 0;
+  }
+
+  .brevity-card .bber-reply i {
+    font-size: .85rem;
+  }
+
+  #bber-tips {
+    margin: .5rem 0 1rem;
+    color: var(--efu-secondtext);
+    font-size: .7rem;
+    text-align: center;
+  }
+}

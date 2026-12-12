@@ -22,7 +22,7 @@
 
 {{ $special := lower (or .Params.type .Layout) }}
 {{ $content := false }}
-{{ if or .IsPage .RawContent (and .IsSection (in (slice "message" "kit" "links") $special)) }}
+{{ if or .IsPage .RawContent (and .IsSection (in (slice "message" "kit" "links" "brevity") $special)) }}
   {{ $highlight := ne $cfg.highlight.enable false }}
   {{ $content = resources.Get "css/solitude/content.css" | css.Build (merge $options (dict "targetPath" (cond $highlight "css/solitude-content-base.css" "css/solitude-content.css"))) }}
   {{ if $highlight }}
@@ -38,8 +38,8 @@
 {{ partial "style-link.html" (dict "asset" $content "slot" "content") }}
 
 {{ $pageStyle := false }}
-{{ if in (slice "about" "music") $special }}
-  {{ $source := cond (eq $special "about") "css/solitude/about.css" "css/solitude/pages/music.css" }}
+{{ if in (slice "about" "music" "brevity") $special }}
+  {{ $source := cond (eq $special "about") "css/solitude/about.css" (printf "css/solitude/pages/%s.css" $special) }}
   {{ $pageStyle = resources.Get $source | css.Build (merge $options (dict "targetPath" (printf "css/solitude-%s.css" $special))) }}
 {{ end }}
 {{ partial "style-link.html" (dict "asset" $pageStyle "slot" "page") }}

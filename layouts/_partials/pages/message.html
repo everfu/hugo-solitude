@@ -1,14 +1,6 @@
 {{ $cfg := site.Params.solitude.envelope }}
 {{ if and .Params.banner (eq (printf "%T" .Params.banner) "string") }}
-  {{ $src := .Params.banner | relURL }}
-  {{ with .Resources.Get .Params.banner }}{{ $src = .RelPermalink }}{{ end }}
-  <header class="author-content-item single message-banner">
-    <img src="{{ $src }}" alt="" fetchpriority="high">
-    <div class="message-banner-copy">
-      <h1 class="author-content-item-title">{{ .Title }}</h1>
-      {{ with .Description }}<p>{{ . }}</p>{{ end }}
-    </div>
-  </header>
+  {{ partial "feature-banner.html" (dict "page" . "kind" "message" "image" .Params.banner) }}
 {{ end }}
 <div class="article-container">
   {{ with .Content }}<div class="message-intro">{{ . }}</div>{{ end }}

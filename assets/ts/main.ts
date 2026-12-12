@@ -1125,7 +1125,7 @@ const actions = {
       .querySelectorAll(".runtimeshow, #runtimeshow")
       .forEach((element) => (element.textContent = runtime));
   },
-  toTalk(txt) {
+  toTalk(txt, event?: Event) {
     const inputs = [
       "#wl-edit",
       ".el-textarea__inner",
@@ -1135,19 +1135,18 @@ const actions = {
     inputs.forEach((selector) => {
       const el = document.querySelector(selector);
       if (el) {
-        el.dispatchEvent(
-          new Event("input", { bubble: true, cancelable: true })
-        );
+        event?.preventDefault();
         el.value = "> " + txt.replace(/\n/g, "\n> ") + "\n\n";
+        el.dispatchEvent(new Event("input", { bubbles: true }));
         Solitude.scrollToDest(
           Solitude.getEleTop(document.getElementById("post-comment")),
           300
         );
         el.focus();
         el.setSelectionRange(-1, -1);
+        Solitude.snackbarShow(Solitude.config.lang.totalk, false, 2000);
       }
     });
-    Solitude.snackbarShow(Solitude.config.lang.totalk, false, 2000);
   },
   initbbtalk() {
     const bberTalkElement = document.querySelector("#bber-talk");
@@ -1712,23 +1711,23 @@ const initAboutPage = () => {
   });
 };
 
-const initGalleryMasonry = () => {
-  const galleries = [...document.querySelectorAll(".tag-gallery")];
-  if (!galleries.length) return;
+const initMasonry = () => {
+  const lists = [...document.querySelectorAll(".tag-gallery, .brevity-list")];
+  if (!lists.length) return;
 
   const frames = new Set();
   const observers = [];
 
-  galleries.forEach((gallery) => {
-    const items = [...gallery.children].filter((item) =>
-      item.matches(".gallery-item, .tag-gallery-group")
+  lists.forEach((list) => {
+    const items = [...list.children].filter((item) =>
+      item.matches(".gallery-item, .tag-gallery-group, .brevity-card")
     );
     if (!items.length) return;
 
     const layout = () => {
-      if (!gallery.isConnected) return;
-      gallery.classList.add("is-masonry-ready");
-      const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
+      if (!list.isConnected) return;
+      list.classList.add("is-masonry-ready");
+      const gap = Number.parseFloat(getComputedStyle(list).columnGap) || 0;
       // One-pixel rows let each item reserve its exact height plus the gutter.
       const spans = items.map(item => Math.ceil(item.getBoundingClientRect().height + gap));
       items.forEach((item, index) => {
@@ -1745,11 +1744,11 @@ const initGalleryMasonry = () => {
     };
 
     const resizeObserver = new ResizeObserver(scheduleLayout);
-    resizeObserver.observe(gallery);
+    resizeObserver.observe(list);
     items.forEach((item) => resizeObserver.observe(item));
     observers.push(resizeObserver);
 
-    gallery.querySelectorAll("img").forEach((image) => {
+    list.querySelectorAll("img").forEach((image) => {
       if (!image.complete) {
         lifecycle.listen(image, "load", scheduleLayout, { once: true });
         lifecycle.listen(image, "error", scheduleLayout, { once: true });
@@ -1798,14 +1797,14 @@ Solitude.refresh = async () => {
     () => Solitude.musicScrubberBind(),
     () => Solitude.musicBind(),
     () => Solitude.addNavBackgroundInit(),
-    initGalleryMasonry,
+    initMasonry,
     () => Solitude.refreshWaterFall(),
   ].forEach((fn) => fn());
   lazyload.enable && Solitude.lazyloadImg();
   lightbox &&
     Solitude.lightbox(
       document.querySelectorAll(
-        ".article-container img:not(.flink-avatar,.gallery-group img, .no-lightbox)"
+        ".article-container img:not(.flink-avatar,.gallery-group img, .no-lightbox), .brevity-card .bber-content-img img"
       )
     );
   randomlink && Solitude.randomLinksList?.();

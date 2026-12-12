@@ -49,6 +49,7 @@ rightMenuMusicCopy: {other: Copiar título}
 rightMenuImageError: {other: Esta imagen no se puede copiar ni descargar.}
 rightMenuCtrlOriginal: {other: Mantén Ctrl + clic derecho para abrir el menú contextual del navegador}
 posts: {other: Artículos}
+brevityCount: {one: "{{ .Count }} actualización", other: "{{ .Count }} actualizaciones"}
 allPosts: {other: Todos los artículos}
 categories: {other: Categorías}
 tags: {other: Etiquetas}
