@@ -4,7 +4,10 @@ type: message
 aside: false
 comment: true
 commentBarrage: false
-banner: feedback-banner.webp
+banner:
+  prefix: 来这里
+  words: [提个建议, 聊个想法, 问个问题]
+  suffix: "。"
 ---
 
 ## 欢迎来信

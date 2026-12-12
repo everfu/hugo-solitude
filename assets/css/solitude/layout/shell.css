@@ -146,7 +146,7 @@ span.tags-punctuation i {
 .article-container a {
   color: var(--efu-fontcolor);
   border-radius: 4px 4px 0 0;
-  border-bottom: 2px dotted var(--efu-lighttext);
+  border-bottom: 2px dotted var(--post-accent-text, var(--efu-lighttext));
   font-weight: 700;
 }
 
@@ -185,7 +185,7 @@ span.tags-punctuation i {
   border-bottom: none;
   box-shadow: none;
   background: var(--efu-none);
-  color: var(--efu-lighttext);
+  color: var(--post-accent-text, var(--efu-lighttext));
   opacity: 1;
 }
 
@@ -201,7 +201,7 @@ span.tags-punctuation i {
 .article-container p a:not(.fancybox) {
   text-decoration: none;
   border: none;
-  color: var(--efu-theme);
+  color: var(--post-accent-text, var(--efu-theme));
   font-weight: 700;
   padding: 0 4px;
   background: linear-gradient(to top, var(--efu-theme-op), var(--efu-theme-op)) no-repeat bottom/100% 0.1em;
@@ -211,6 +211,11 @@ span.tags-punctuation i {
 .article-container p a:not(.fancybox):hover {
   border-radius: 4px;
   background-size: 100% 100%;
+}
+
+.post .article-container p a:not(.fancybox):hover {
+  background: var(--post-surface);
+  color: var(--post-ink);
 }
 
 .article-container blockquote p {

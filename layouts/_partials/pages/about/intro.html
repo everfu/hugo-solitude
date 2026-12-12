@@ -9,8 +9,8 @@
     {{ with $section.pursuit.label }}<p class="author-content-item-tips">{{ . }}</p>{{ end }}
     <h2>{{ range $section.pursuit.lines }}<span>{{ . }}</span>{{ end }}
       {{ with $section.pursuit.rotating_words }}
-        <span class="about-word-mask" aria-live="polite">
-          {{ range $index, $word := . }}<span data-about-word{{ if eq $index 0 }} data-show{{ end }}>{{ $word }}</span>{{ end }}
+        <span class="about-word-mask" data-rotating-words>
+          {{ range $index, $word := . }}<span data-rotating-word{{ if eq $index 0 }} data-show{{ else }} aria-hidden="true"{{ end }}>{{ $word }}</span>{{ end }}
         </span>
       {{ end }}
     </h2>

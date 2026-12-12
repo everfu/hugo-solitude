@@ -1,0 +1,18 @@
+[data-rotating-word] {
+  opacity: 0;
+  transform: translateY(70%);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+[data-rotating-word][data-show] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-rotating-word][data-up] {
+  transform: translateY(-70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rotating-word] { transition: none; }
+}

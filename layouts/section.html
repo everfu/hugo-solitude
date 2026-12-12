@@ -16,6 +16,7 @@
       ) }}
     {{ end }}
     <main class="layout layout--archive" id="content-inner">
+      {{ if reflect.IsMap .Params.banner }}{{ partial "page-heading.html" (dict "page" .) }}{{ end }}
       <div class="home-category-bar category-in-bar">{{ partial "category-bar.html" . }}</div>
       <div class="archive-layout-row">
         <div id="page">
@@ -54,6 +55,33 @@
       </div>
     </main>
   {{ else }}
-    {{ $isTaxonomyOverview := in (slice "tags" "categories") $special }}{{ $isWideOverview := or $isTaxonomyOverview (in (slice "links" "kit") $special) (and (eq $special "brevity") (ne .Params.aside true)) }}{{ $hideAside := or (in (slice "about" "music") $special) $isWideOverview (eq .Params.aside false) }}<main class="layout{{ if $hideAside }} hide-aside{{ end }}" id="content-inner"><div id="page">{{ if eq $special "about" }}{{ partial "pages/about.html" . }}{{ else if eq $special "links" }}{{ partial "pages/links.html" . }}{{ else if eq $special "kit" }}{{ partial "pages/kit.html" . }}{{ else if eq $special "music" }}{{ partial "pages/music.html" . }}{{ else if eq $special "message" }}{{ partial "pages/message.html" . }}{{ partial "comments.html" . }}{{ else if eq $special "brevity" }}{{ partial "pages/brevity.html" . }}{{ else if eq $special "recentcomment" }}{{ partial "pages/recentcomment.html" . }}{{ else if eq $special "tags" }}{{ partial "pages/tags.html" . }}{{ else if eq $special "categories" }}{{ partial "pages/categories.html" . }}{{ else }}<div id="archive"><div class="article-sort-title">{{ .Title }}</div><div class="article-sort">{{ range .Pages.ByDate.Reverse }}{{ partial "archive-item.html" . }}{{ end }}</div></div>{{ end }}{{ if in (slice "kit" "brevity") $special }}{{ partial "comments.html" . }}{{ end }}</div>{{ if not $isWideOverview }}{{ partial "aside.html" . }}{{ end }}</main>
+    {{ $isTaxonomyOverview := in (slice "tags" "categories") $special }}
+    {{ $isWideOverview := or $isTaxonomyOverview (in (slice "links" "kit") $special) (and (eq $special "brevity") (ne .Params.aside true)) }}
+    {{ $hideAside := or (in (slice "about" "music") $special) $isWideOverview (eq .Params.aside false) }}
+    <main class="layout{{ if $hideAside }} hide-aside{{ end }}" id="content-inner">
+      <div id="page">
+        {{ if eq $special "about" }}{{ partial "pages/about.html" . }}
+        {{ else if eq $special "links" }}{{ partial "pages/links.html" . }}
+        {{ else if eq $special "kit" }}{{ partial "pages/kit.html" . }}
+        {{ else if eq $special "music" }}{{ partial "pages/music.html" . }}
+        {{ else if eq $special "message" }}{{ partial "pages/message.html" . }}{{ partial "comments.html" . }}
+        {{ else if eq $special "brevity" }}{{ partial "pages/brevity.html" . }}
+        {{ else if eq $special "recentcomment" }}{{ partial "pages/recentcomment.html" . }}
+        {{ else if eq $special "tags" }}{{ partial "pages/tags.html" . }}
+        {{ else if eq $special "categories" }}{{ partial "pages/categories.html" . }}
+        {{ else }}
+          <div id="archive">
+            {{ if and (eq .Section "posts") .Parent.IsHome (reflect.IsMap .Params.banner) }}
+              {{ partial "page-heading.html" (dict "page" .) }}
+            {{ else }}
+              <div class="article-sort-title">{{ .Title }}</div>
+            {{ end }}
+            <div class="article-sort">{{ range .Pages.ByDate.Reverse }}{{ partial "archive-item.html" . }}{{ end }}</div>
+          </div>
+        {{ end }}
+        {{ if in (slice "links" "kit" "brevity") $special }}{{ partial "comments.html" . }}{{ end }}
+      </div>
+      {{ if not $isWideOverview }}{{ partial "aside.html" . }}{{ end }}
+    </main>
   {{ end }}
 {{ end }}

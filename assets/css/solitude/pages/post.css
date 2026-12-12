@@ -1,4 +1,19 @@
 /* Post header, copyright, related posts, and post navigation. */
+body[data-type="post"] {
+  --post-surface: var(--efu-main);
+  --post-ink: var(--efu-nav-hover-text);
+  --post-shade: var(--efu-reverse);
+  --post-accent-text: var(--efu-lighttext);
+  --post-chip-bg: color-mix(in srgb, var(--post-surface) 84%, var(--post-shade));
+}
+
+@supports (color: contrast-color(red)) {
+  body[data-type="post"] {
+    --post-ink: contrast-color(var(--post-surface));
+    --post-shade: contrast-color(var(--post-ink));
+  }
+}
+
 @media screen and (max-width: 768px) {
   .post #post-info .post-title {
     z-index: 1;
@@ -13,12 +28,15 @@
   }
 }
 
+.post #post-info a {
+  transition: none;
+}
+
 .post #post-info #post-meta {
   display: flex;
-  color: var(--efu-white);
+  color: var(--post-ink);
   font-size: 95%;
   user-select: none;
-  transition: 0.3s;
 }
 
 @media screen and (max-width: 768px) {
@@ -35,7 +53,6 @@
 .post #post-info #post-meta a {
   color: inherit;
   text-decoration: none;
-  transition: 0.3s;
 }
 
 .post #post-info #post-meta i {
@@ -70,11 +87,10 @@
   margin: 0;
   padding: 0 0.5rem;
   border-radius: 99px;
-  background: var(--efu-white-op);
-  color: var(--efu-white);
+  background: var(--post-chip-bg);
+  color: var(--post-ink);
   line-height: 1;
   opacity: 1;
-  transition: background 0.3s ease-out, color 0.3s ease-out;
 }
 
 @media screen and (max-width: 768px) {
@@ -86,8 +102,8 @@
 
 .post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator):hover,
 .post #post-info #post-meta .meta-secondline > a.post-meta-pv:hover {
-  background: var(--efu-white);
-  color: var(--efu-main);
+  background: var(--post-ink);
+  color: var(--post-surface);
 }
 
 .post #post-info #post-meta .meta-secondline > span:not(.post-meta-separator):hover a,
@@ -109,7 +125,7 @@
 
 .post #post-info #post-firstinfo {
   display: flex;
-  color: var(--efu-white);
+  color: var(--post-ink);
   text-align: left;
   white-space: nowrap;
   user-select: none;
@@ -148,9 +164,8 @@
 .post #post-info #post-firstinfo .meta-firstline span.post-meta-categories {
   height: 32px;
   border-radius: 99px;
-  background: var(--efu-white-op);
+  background: var(--post-chip-bg);
   line-height: 32px;
-  transition: 0.3s;
 }
 
 .post #post-info #post-firstinfo .meta-firstline .post-meta-original {
@@ -158,14 +173,14 @@
   width: auto;
   margin: 0;
   padding: 0 0.5rem;
-  color: var(--efu-white);
+  color: var(--post-ink);
   font-size: 0.7rem;
   font-weight: 700;
 }
 
 .post #post-info #post-firstinfo .meta-firstline .post-meta-original:hover {
-  background: var(--efu-white);
-  color: var(--efu-main);
+  background: var(--post-ink);
+  color: var(--post-surface);
 }
 
 .post #post-info #post-firstinfo .meta-firstline span.post-meta-categories {
@@ -173,11 +188,11 @@
 }
 
 .post #post-info #post-firstinfo .meta-firstline span.post-meta-categories:hover {
-  background: var(--efu-white);
+  background: var(--post-ink);
 }
 
 .post #post-info #post-firstinfo .meta-firstline span.post-meta-categories:hover a.post-meta-categories {
-  color: var(--efu-main);
+  color: var(--post-surface);
 }
 
 .post #post-info #post-firstinfo .meta-firstline span.post-meta-categories a.post-meta-categories {
@@ -185,7 +200,7 @@
   width: 100%;
   height: 100%;
   padding: 0 0.5rem;
-  color: var(--efu-white);
+  color: var(--post-ink);
   font-size: 0.7rem;
 }
 
@@ -216,13 +231,12 @@
   margin-right: 8px;
   padding: 0 8px 0 4px;
   border-radius: 99px;
-  color: var(--efu-white);
-  opacity: 0.8;
+  color: var(--post-ink);
 }
 
 .post #post-info #post-firstinfo .meta-firstline .tag_share .post-meta__tag-list .post-meta__tags:hover {
-  background: var(--efu-white-op);
-  color: var(--efu-white);
+  background: var(--post-chip-bg);
+  color: var(--post-ink);
   opacity: 1;
 }
 
@@ -231,7 +245,7 @@
   height: auto;
   padding: 1rem 2rem;
   border-radius: 12px 12px 0 0;
-  background: var(--efu-hovertext);
+  background: var(--post-surface);
 }
 
 @media screen and (min-width: 768px) {
@@ -294,9 +308,9 @@
 
 .relatedPosts-random:hover,
 .relatedPosts-random:focus-visible {
-  border-color: var(--efu-theme);
-  background: var(--efu-theme);
-  color: var(--efu-white);
+  border-color: var(--post-surface);
+  background: var(--post-surface);
+  color: var(--post-ink);
 }
 
 .relatedPosts-random:focus-visible {
@@ -384,7 +398,7 @@
 
 .relatedPosts > .relatedPosts-list > .relatedPosts-item:hover .title,
 .relatedPosts > .relatedPosts-list > .relatedPosts-item:focus-within .title {
-  color: var(--efu-theme);
+  color: var(--post-accent-text);
 }
 
 .relatedPosts-link:focus-visible {
@@ -665,9 +679,9 @@
 
 #post .post-tools-right .tag_share .post-meta__tag-list .post-meta__tags:hover,
 #post .post-tools-right .tag_share .post-meta__tag-list .post-meta__tags:focus-visible {
-  background: var(--efu-lighttext);
+  background: var(--post-surface);
   box-shadow: var(--efu-shadow-main);
-  color: var(--efu-white);
+  color: var(--post-ink);
 }
 
 #post .post-tools-right .tag_share .post-meta__tag-list .post-meta__tags:focus-visible {
@@ -677,8 +691,8 @@
 
 #post .post-tools-right .tag_share .post-meta__tag-list .post-meta__tags:hover span.tagsPageCount,
 #post .post-tools-right .tag_share .post-meta__tag-list .post-meta__tags:focus-visible span.tagsPageCount {
-  color: var(--efu-lighttext);
-  background: var(--efu-maskbgdeep);
+  color: var(--post-surface);
+  background: var(--post-ink);
   transition:
     color var(--efu-motion-fast),
     background-color var(--efu-motion-fast);
@@ -875,7 +889,7 @@
   }
   #post #pagination .next-post a:hover div,
   #post #pagination .prev-post a:hover div {
-    color: var(--efu-white);
+    color: var(--post-ink);
   }
 }
 

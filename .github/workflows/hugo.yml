@@ -57,7 +57,8 @@ jobs:
           groups = json.loads((public / "links.json").read_text())["links"]
           assert isinstance(groups, list) and any(group["link_list"] for group in groups)
           page = (public / "links/index.html").read_text()
-          assert "data-friend-links-list" in page and "data-friend-links-banner" in page
+          assert "data-friend-links-list" in page and "data-rotating-words" in page
+          assert "data-friend-links-banner" not in page, "The text heading replaces the avatar banner"
           assert "cf-friends-link" not in page, "Friend link entries should load from links.json"
           PY
           test -f exampleSite/public/sitemap.xml

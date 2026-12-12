@@ -34,69 +34,35 @@ export const cacheColor = (source, color) => {
   writeStore(store);
 };
 
-export const getCoverSource = (music = false) => {
-  if (!music) {
-    return Solitude.page.color || document.getElementById("post-cover")?.src || "";
+export const coverCacheKey = (mode: string, source: string) => `cover:${mode}:${source}`;
+
+export const asColor = (value: unknown) => {
+  if (typeof value !== "string") return "";
+  const color = value.trim();
+  if (/^(?:0x)?[a-f0-9]{6}$/i.test(color)) return `#${color.replace(/^0x/i, "")}`;
+  return CSS.supports("color", color) ? color : "";
+};
+
+export type CoverColorReader = (source: string, music: boolean, signal: AbortSignal) => Promise<string | null>;
+
+const mainTokens = {
+  "--efu-main": "--efu-theme",
+  "--efu-main-op": "--efu-theme-op",
+  "--efu-main-op-deep": "--efu-theme-op-deep",
+  "--efu-main-none": "--efu-theme-none",
+};
+
+export const setMainColor = (surface?: string) => {
+  const style = document.documentElement.style;
+  if (surface) {
+    style.setProperty("--efu-main", surface);
+    style.setProperty("--efu-main-op", `${surface}23`);
+    style.setProperty("--efu-main-op-deep", `${surface}dd`);
+    style.setProperty("--efu-main-none", `${surface}00`);
+  } else {
+    for (const [property, theme] of Object.entries(mainTokens)) {
+      style.setProperty(property, `var(${theme})`);
+    }
   }
-  const background = document.querySelector("#nav-music .aplayer-pic")?.style.backgroundImage || "";
-  return /url\(["']?([^"')]+)["']?\)/.exec(background)?.[1] || "";
-};
-
-export const rgbToHex = ([r, g, b], factor = 1) =>
-  `#${[r, g, b]
-    .map((value) => Math.max(0, Math.min(255, Math.floor(value * factor))).toString(16).padStart(2, "0"))
-    .join("")}`;
-
-const normalizeHex = (value) => {
-  if (!value) return null;
-  const hex = value.startsWith("#") ? value : `#${value}`;
-  return /^#[0-9a-f]{6}$/i.test(hex) ? hex : null;
-};
-
-export const applyMusicColor = (value) => {
-  const color = normalizeHex(value);
-  if (color) document.getElementById("nav-music")?.style.setProperty("--efu-music", color);
-};
-
-export const applyThemeColor = (value) => {
-  const color = normalizeHex(value);
-  if (!color) return applyDefaultColor();
-  const [r, g, b] = color.match(/[0-9a-f]{2}/gi).map((part) => parseInt(part, 16));
-  const brightness = Math.round((r * 299 + g * 587 + b * 114) / 1000);
-  const adjusted = brightness < 125
-    ? rgbToHex([Math.min(r + 50, 255), Math.min(g + 50, 255), Math.min(b + 50, 255)])
-    : color;
-
-  const root = document.documentElement;
-  root.style.setProperty("--efu-main", adjusted);
-  root.style.setProperty("--efu-main-op", `${adjusted}23`);
-  root.style.setProperty("--efu-main-op-deep", `${adjusted}dd`);
-  root.style.setProperty("--efu-main-none", `${adjusted}00`);
   Solitude.initThemeColor?.();
-};
-
-export const applyDefaultColor = () => {
-  const root = document.documentElement;
-  root.style.setProperty("--efu-main", "var(--efu-theme)");
-  root.style.setProperty("--efu-main-op", "var(--efu-theme-op)");
-  root.style.setProperty("--efu-main-op-deep", "var(--efu-theme-op-deep)");
-  root.style.setProperty("--efu-main-none", "var(--efu-theme-none)");
-  Solitude.initThemeColor?.();
-};
-
-export const resolveColor = async (source, fetchColor, music = false) => {
-  if (!source) return applyDefaultColor();
-  const cached = getCachedColor(source);
-  if (cached) return music ? applyMusicColor(cached) : applyThemeColor(cached);
-
-  try {
-    const color = await fetchColor(source);
-    if (!color) throw new Error("Color provider returned no color");
-    cacheColor(source, color);
-    if (source !== getCoverSource(music)) return;
-    return music ? applyMusicColor(color) : applyThemeColor(color);
-  } catch (error) {
-    console.error("Unable to resolve cover color:", error);
-    if (!music) applyDefaultColor();
-  }
 };

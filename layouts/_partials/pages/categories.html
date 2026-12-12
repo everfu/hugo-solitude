@@ -1,4 +1,8 @@
-<h1 class="page-title">{{ .Title }}</h1>
+{{ if reflect.IsMap .Params.banner }}
+  {{ partial "page-heading.html" (dict "page" .) }}
+{{ else }}
+  <h1 class="page-title">{{ .Title }}</h1>
+{{ end }}
 <div class="category-lists">
   <div class="tag-cloud-list is-center">
     {{ range site.Taxonomies.categories.ByCount }}

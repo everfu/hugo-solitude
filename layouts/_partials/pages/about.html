@@ -4,7 +4,11 @@
 {{- end -}}
 {{- $allowed := slice "intro" "skills_career" "personality_photo" "values" "interests" "stats_profile" "story" -}}
 <section id="about-page" aria-labelledby="about-page-title">
-  <h1 class="about-page-title" id="about-page-title">{{ $data.title | default .Title }}</h1>
+  {{ if reflect.IsMap .Params.banner }}
+    {{ partial "page-heading.html" (dict "page" . "id" "about-page-title") }}
+  {{ else }}
+    <h1 class="about-page-title" id="about-page-title">{{ $data.title | default .Title }}</h1>
+  {{ end }}
   <div class="author-page-content">
     {{- range $index, $section := $data.sections -}}
       {{- $enabled := true -}}

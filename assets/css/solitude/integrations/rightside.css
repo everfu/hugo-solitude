@@ -66,7 +66,7 @@
 
 #rightside button:hover,
 #rightside button:focus-visible {
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
   background: var(--efu-main);
   box-shadow: 0 4px 12px var(--efu-main-op);
 }
@@ -184,8 +184,10 @@
   padding: 10px 20px;
   overflow: hidden;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(36, 36, 55, .96), rgba(18, 18, 30, .98));
-  color: #fff;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--efu-main) 8%, var(--efu-card-bg)),
+    color-mix(in srgb, var(--efu-main) 11%, var(--efu-card-bg)));
+  color: var(--efu-fontcolor);
   text-align: center;
   font-size: 15px;
   font-weight: 700;
@@ -206,7 +208,7 @@
 .notice-timer {
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / 7%);
+  background: color-mix(in srgb, var(--efu-main) 22%, transparent);
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
@@ -224,7 +226,7 @@
   padding: 4px 10px;
   border: 0;
   border-radius: 999px;
-  background: rgb(255 255 255 / 15%);
+  background: color-mix(in srgb, var(--efu-main) 14%, transparent);
   color: inherit;
   font: inherit;
   cursor: pointer;

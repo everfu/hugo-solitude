@@ -185,6 +185,10 @@
   max-height: none;
 }
 
+.post .code-block {
+  --code-action-ink: color-mix(in srgb, var(--post-accent-text) 72%, var(--efu-fontcolor));
+}
+
 .code-block__expand {
   position: absolute;
   right: 0;
@@ -200,7 +204,7 @@
   appearance: none;
   border: 0;
   background: linear-gradient(to bottom, transparent, var(--code-block-bg) 72%);
-  color: var(--efu-main);
+  color: var(--code-action-ink, var(--efu-main));
   cursor: pointer;
   font-family: inherit;
   font-size: 12px;
@@ -212,7 +216,7 @@
 }
 
 .code-block__expand:hover {
-  color: var(--efu-theme);
+  color: var(--code-action-ink, var(--efu-theme));
   text-decoration: underline;
   text-underline-offset: 3px;
 }

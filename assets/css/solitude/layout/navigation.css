@@ -67,8 +67,9 @@
   }
 }
 
-.post #page-header:not(.nav-fixed) #nav #nav-right .nav-button .console_switchbutton label i {
-  background: var(--efu-white);
+.post #page-header #nav #nav-right #nav-console .console_switchbutton label i {
+  background: currentColor;
+  transition-property: transform, width, height, inset;
 }
 
 #page-header #site-title {
@@ -436,9 +437,9 @@
 }
 
 #page-header.nav-at-top:not(.not-top-img) #nav #menus > .menus_items > .menus_item:hover > .site-page {
-  background: var(--efu-none);
+  background: var(--post-nav-hover-bg, var(--efu-none));
   box-shadow: none;
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
 }
 
 #nav {
@@ -800,8 +801,8 @@
 
 @media screen and (min-width: 900px) {
   #nav #page-name-text:hover {
-    color: var(--efu-lighttext) !important;
-    background: var(--efu-none);
+    color: var(--post-ink, var(--efu-lighttext));
+    background: var(--post-nav-hover-bg, var(--efu-none));
     box-shadow: none;
   }
 }
@@ -981,7 +982,7 @@
 }
 
 .back-home-button .back-menu-list-group:hover .back-menu-list-title {
-  color: var(--efu-lighttext);
+  color: var(--post-accent-text, var(--efu-lighttext));
 }
 
 .back-home-button .back-menu-list-groups {
@@ -1083,18 +1084,59 @@
   }
 }
 
-.post .post-bg .back-home-button {
-  color: var(--efu-white);
+/* Floating controls get their ink and glass tint from the surface beneath the nav. */
+.post #nav {
+  --post-nav-ink: var(--efu-fontcolor);
+  --post-nav-glass-base: var(--efu-card-bg);
+  --post-nav-hover-bg: var(--post-surface);
+  --efu-nav-hover-text: var(--post-ink);
+  --efu-lighttext: var(--post-surface);
 }
 
-.post .post-bg .back-home-button:hover {
-  background: var(--efu-white-op);
-  color: var(--efu-white);
-  cursor: pointer;
+.post #page-header.post-bg:is(:not(.nav-fixed), .nav-over-cover):not(.console-open) #nav {
+  --post-nav-ink: var(--post-ink);
+  --post-nav-glass-base: var(--post-chip-bg);
+  --post-nav-hover-bg: var(--post-chip-bg);
+}
+
+.post #page-header.nav-fixed #nav :is(#blog_name, #nav-right, #page-name, .menus_items) {
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--post-nav-glass-base) 94%, transparent),
+    color-mix(in srgb, var(--post-nav-glass-base) 90%, transparent));
+}
+
+.post #page-header.nav-fixed #nav :is(#nav-right, #page-name)::before {
+  content: none;
+}
+
+.post #page-header #nav :where(
+  #site-name, .back-home-button, .menus_item > .site-page, #page-name-text,
+  #nav-right .site-page, #nav-right .console_switchbutton
+) {
+  color: var(--post-nav-ink);
+  transition-property: opacity, transform, box-shadow;
+}
+
+.post #page-header #nav :where(
+  #site-name, .back-home-button, .menus_item > .site-page, #page-name-text,
+  #nav-right .site-page, #nav-right .console_switchbutton
+):is(:hover, :focus-visible),
+.post #page-header #nav .menus_item:is(:hover, :focus-within) > .site-page {
+  background: var(--post-nav-hover-bg);
+  color: var(--post-ink);
+}
+
+.post #page-header.nav-fixed #nav #nav-right #nav-totop a.totopbtn {
+  background: var(--post-surface);
+  color: var(--post-ink);
+}
+
+.post #nav-totop:hover .totopbtn i {
+  color: var(--post-ink);
 }
 
 .post #page-header #nav .menus_item_child .site-page.child:hover {
-  color: var(--efu-card-bg);
+  color: var(--post-ink);
 }
 
 @media screen and (min-width: 900px) {
@@ -1104,11 +1146,7 @@
 }
 
 .post #nav #site-name i.fas.fa-home {
-  color: var(--efu-white);
-}
-
-.post .nav-fixed #nav #site-name i.fas.fa-home {
-  color: var(--efu-card-bg);
+  color: inherit;
 }
 
 @media screen and (min-width: 900px) {

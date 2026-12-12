@@ -1,6 +1,7 @@
 {{ $data := partial "data/page.html" (dict "page" . "key" (.Params.data | default "kit")) }}
 {{ $groups := $data.groups }}
 {{ $commentsEnabled := and site.Params.solitude.comment.use (ne .Params.comment false) }}
+{{ if reflect.IsMap .Params.banner }}{{ partial "page-heading.html" (dict "page" .) }}{{ end }}
 <div id="equipment">{{ range $groups }}<section class="equipment-item"><h2 class="equipment-item-title">{{ .name }}</h2><div class="equipment-item-description">{{ .description }}</div><div class="equipment-item-content">{{ range .items }}
   {{- $image := .image | default "/img/default.avif" -}}
   {{- with $.Resources.Get $image }}{{ $image = .RelPermalink }}{{ end -}}

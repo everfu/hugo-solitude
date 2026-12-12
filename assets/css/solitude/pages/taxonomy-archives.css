@@ -509,6 +509,9 @@ span.tagsPageCount {
     gap: 8px;
     padding: 0;
   }
+  .layout--archive > .page-heading {
+    padding-inline: 1rem;
+  }
   .archive-layout-row {
     width: 100%;
   }

@@ -5,7 +5,9 @@
   {{ $showAuthor := eq $cfg.style 2 }}
   {{ $comments := and site.Params.solitude.comment.use (ne .Params.comment false) }}
   <section id="bber" aria-labelledby="brevity-title">
-    {{ if ne .Params.banner false }}
+    {{ if reflect.IsMap .Params.banner }}
+      {{ partial "page-heading.html" (dict "page" . "id" "brevity-title") }}
+    {{ else if ne .Params.banner false }}
       {{ $image := .Params.cover | default "img/brand/creative-space.webp" }}
       {{ with .Params.banner }}{{ if eq (printf "%T" .) "string" }}{{ $image = . }}{{ end }}{{ end }}
       {{ partial "feature-banner.html" (dict "page" . "kind" "brevity" "image" $image "share" true) }}

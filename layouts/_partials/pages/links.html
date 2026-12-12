@@ -1,22 +1,27 @@
 {{- $config := partialCached "friend-links-config.html" site -}}
 {{- $applyTarget := "#friend-links-apply" -}}
 {{- if and site.Params.solitude.comment.use (ne .Params.comment false) }}{{ $applyTarget = "#post-comment" }}{{ end -}}
-<div class="flink" id="banners">
-  <div class="banners-title">
-    <div class="banners-title-small">{{ .Params.description | default "友情链接" }}</div>
-    <div class="banners-title-big">{{ .Title }}</div>
-  </div>
-  <div class="banner-button-group">
-    <button class="banner-button secondary" type="button" data-solitude-action="travelling">
-      <i class="solitude fas fa-tower-broadcast" aria-hidden="true"></i>
+{{- $textHeading := reflect.IsMap .Params.banner -}}
+<div{{ if $textHeading }} class="friend-links-heading"{{ else }} class="flink" id="banners"{{ end }}>
+  {{ if $textHeading }}
+    {{ partial "page-heading.html" (dict "page" .) }}
+  {{ else }}
+    <div class="banners-title">
+      <div class="banners-title-small">{{ .Params.description | default "友情链接" }}</div>
+      <div class="banners-title-big">{{ .Title }}</div>
+    </div>
+  {{ end }}
+  <div class="{{ if $textHeading }}friend-links-actions{{ else }}banner-button-group{{ end }}">
+    <button class="banner-button secondary" type="button" data-solitude-action="travelling"{{ if not $config.total }} disabled{{ end }}>
+      <i class="solitude fas fa-dice" aria-hidden="true"></i>
       <span class="banner-button-text">随机访问</span>
     </button>
     <a class="banner-button" href="{{ $applyTarget }}">
-      <i class="solitude fas fa-circle-chevron-right" aria-hidden="true"></i>
+      <i class="solitude fas fa-link" aria-hidden="true"></i>
       <span class="banner-button-text">申请友链</span>
     </a>
   </div>
-  <div class="tags-group-all nowrapMove" aria-label="{{ .Title }}" data-friend-links-banner></div>
+  {{ if not $textHeading }}<div class="tags-group-all nowrapMove" aria-label="{{ .Title }}" data-friend-links-banner></div>{{ end }}
 </div>
 
 <div class="flink article-container" id="friend-links-list">

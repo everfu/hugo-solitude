@@ -86,7 +86,7 @@ img[data-lazy-src].error {
 
 ::selection {
   background: var(--efu-main);
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
 }
 
 h1 {

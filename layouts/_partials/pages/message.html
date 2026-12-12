@@ -1,5 +1,7 @@
 {{ $cfg := site.Params.solitude.envelope }}
-{{ if and .Params.banner (eq (printf "%T" .Params.banner) "string") }}
+{{ if reflect.IsMap .Params.banner }}
+  {{ partial "page-heading.html" (dict "page" .) }}
+{{ else if and .Params.banner (eq (printf "%T" .Params.banner) "string") }}
   {{ partial "feature-banner.html" (dict "page" . "kind" "message" "image" .Params.banner) }}
 {{ end }}
 <div class="article-container">

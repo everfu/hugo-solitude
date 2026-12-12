@@ -5,9 +5,9 @@
 {{ range where (where site.RegularPages "Section" "posts") "Params.home" "eq" false }}{{ $hiddenPostURLs = $hiddenPostURLs | append (.RelPermalink | strings.TrimSuffix "/" | strings.TrimSuffix ".html") }}{{ end }}
 {{ $items := slice }}{{ $configuredURLs := slice }}
 {{ range $cfg.hometop.recommendList }}{{ $itemKey := .url | strings.TrimSuffix "/" | strings.TrimSuffix ".html" }}{{ if and (ne .enable false) (not (in $hiddenPostURLs $itemKey)) }}{{ $items = $items | append . }}{{ $configuredURLs = $configuredURLs | append $itemKey }}{{ end }}{{ end }}
-{{ range $posts }}{{ $postKey := .RelPermalink | strings.TrimSuffix "/" | strings.TrimSuffix ".html" }}{{ if and (lt (len $items) 5) (not (in $configuredURLs $postKey)) }}{{ $label := "" }}{{ with .GetTerms "categories" }}{{ $label = (index . 0).LinkTitle }}{{ end }}{{ $items = $items | append (dict "title" .Title "url" .RelPermalink "cover" (.Params.cover | default (index $cfg.post.default.cover 0)) "label" $label) }}{{ end }}{{ end }}
+{{ range $posts }}{{ $postKey := .RelPermalink | strings.TrimSuffix "/" | strings.TrimSuffix ".html" }}{{ if and (lt (len $items) 5) (not (in $configuredURLs $postKey)) }}{{ $label := "" }}{{ with .GetTerms "categories" }}{{ $label = (index . 0).LinkTitle }}{{ end }}{{ $items = $items | append (dict "title" .Title "url" .RelPermalink "cover" (.Params.cover | default (index $cfg.post.default.cover 0)) "label" $label "color" (.Params.color | default "")) }}{{ end }}{{ end }}
 {{ if $items }}
-  <div class="home-center" id="home_center" style="--current-theme:var(--efu-main);--current-theme-op:color-mix(in srgb,var(--efu-main) 14%,transparent);--current-theme-op-deep:color-mix(in srgb,var(--efu-main) 87%,transparent)">
+  <div class="home-center" id="home_center">
     <div class="home-center-content">
       <div class="home-center-left{{ if gt (len $items) 1 }} has-indicators{{ end }}">
         <div class="home-center-banner" data-mobile-loop="false">
@@ -15,7 +15,6 @@
             {{ $cover := $item.cover | default (index $cfg.post.default.cover 0) }}
             <a class="home-center-banner-item has-banner-cover{{ if eq $index 0 }} active{{ end }}" href="{{ $item.url | relURL }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}" aria-hidden="{{ ne $index 0 }}" data-index="{{ $index }}" aria-label="{{ $item.title }}" data-color="{{ $item.color }}">
               <div class="home-center-cover"><img class="home-center-cover-img nolazyload" src="{{ $cover | relURL }}" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ end }} loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" data-solitude-fallback="{{ index $cfg.post.default.cover 0 | relURL }}"></div>
-              <div class="home-center-mask"></div>
               <div class="home-center-title">
                 <span class="home-center-title-link">{{ $item.title }}</span>
                 <div class="home-center-title-tag"><i class="solitude fas fa-star" aria-hidden="true"></i><span>{{ $item.label }}</span></div>

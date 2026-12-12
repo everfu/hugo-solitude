@@ -54,14 +54,22 @@
 
 .card-info {
   position: relative;
-  --profile-surface: var(--current-banner-theme, var(--efu-main));
-  --profile-card-text-color: #fff;
+  --profile-surface: var(--home-surface, var(--efu-main));
+  --profile-shade: var(--home-shade, var(--efu-black));
+  --profile-card-text-color: var(--home-ink, #fff);
 }
 
 @supports (color: contrast-color(red)) {
   .card-info {
-    --profile-card-text-color: contrast-color(var(--profile-surface));
+    --profile-card-text-color: var(--home-ink, contrast-color(var(--profile-surface)));
+    --profile-shade: var(--home-shade, contrast-color(var(--profile-card-text-color)));
   }
+}
+
+.post .card-info {
+  --profile-surface: var(--post-surface);
+  --profile-shade: var(--post-shade);
+  --profile-card-text-color: var(--post-ink);
 }
 
 .card-info::before {
@@ -86,7 +94,7 @@
 .card-info .sayhi,
 .card-info .bottom-group .social-icons .social-icon i {
   color: var(--profile-card-text-color);
-  background: color-mix(in srgb, var(--profile-surface) 84%, contrast-color(var(--profile-card-text-color)));
+  background: color-mix(in srgb, var(--profile-surface) 84%, var(--profile-shade));
 }
 
 .card-info .sayhi {
@@ -157,7 +165,7 @@
 .card-info .description {
   width: 100%;
   opacity: 0;
-  transition: 0.3s;
+  transition: opacity 0.3s;
   color: var(--profile-card-text-color);
   display: flex;
   flex-direction: column;
@@ -186,14 +194,12 @@
   font-size: 20px;
   line-height: 1;
   margin-bottom: 5px;
-  transition: color 0.2s;
 }
 
 .card-info .bottom-group .left .desc {
   font-size: 12px;
   color: var(--profile-card-text-color);
   line-height: 1;
-  transition: color 0.2s;
 }
 
 .card-info .bottom-group .social-icons {
@@ -204,11 +210,11 @@
 }
 
 .card-info .bottom-group .social-icons .social-icon {
-  color: var(--efu-fontcolor);
+  color: var(--profile-card-text-color);
   cursor: pointer;
   display: flex;
   flex: 0 0 40px;
-  transition: all 0.3s;
+  transition: transform 0.3s;
 }
 
 .card-info .bottom-group .social-icons .social-icon:hover {
@@ -224,7 +230,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease 0s;
   padding: 8px;
   border-radius: 32px;
 }
@@ -379,7 +384,7 @@
 
 #card-toc .toc-content .toc-link.active {
   background-color: var(--efu-card-bg);
-  color: var(--efu-lighttext);
+  color: var(--post-accent-text, var(--efu-lighttext));
   font-weight: 700;
   font-size: 20px;
 }
@@ -414,14 +419,14 @@
   align-items: flex-start;
 }
 
-.card-recent-post .aside-list .aside-list-item:hover {
+.card-recent-post .aside-list .aside-list-item:is(:hover, :focus-visible) {
   background: var(--efu-main);
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
   box-shadow: var(--efu-shadow-main);
 }
 
-.card-recent-post .aside-list .aside-list-item:hover .content a {
-  color: var(--efu-white);
+.card-recent-post .aside-list .aside-list-item:is(:hover, :focus-visible) .categories {
+  opacity: 1;
 }
 
 .card-recent-post .aside-list .aside-list-item .thumbnail {
@@ -705,6 +710,7 @@
 }
 
 #more-tags-btn:hover {
+  color: var(--post-ink, var(--efu-fontcolor));
   background: var(--efu-main);
 }
 
@@ -772,7 +778,7 @@
 }
 
 #console .recent-comment-more:hover {
-  color: var(--efu-main);
+  color: var(--post-accent-text, var(--efu-main));
 }
 
 #console .console-card-group {
@@ -870,7 +876,7 @@
 }
 
 #console .console-card.tags .card-tag-cloud a:hover {
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
   background: var(--efu-main);
 }
 
@@ -968,7 +974,7 @@
 
 #console .button-group .console-btn-item:hover :is(span, button),
 #console .button-group .console-btn-item :is(span, button):focus-visible {
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
   background: var(--efu-main);
 }
 
@@ -1021,7 +1027,7 @@
 }
 
 #console .console-card.history .card-archive-list a:hover {
-  color: var(--efu-white);
+  color: var(--post-ink, var(--efu-white));
   background: var(--efu-main);
   cursor: pointer;
 }

@@ -132,6 +132,115 @@
   margin-bottom: 0.5rem;
 }
 
+.friend-links-heading {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  min-block-size: clamp(128px, 13vw, 180px);
+  padding-block: 1.25rem;
+}
+
+.friend-links-heading > .page-heading {
+  container-type: normal;
+  width: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+}
+
+.friend-links-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.friend-links-actions .banner-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--efu-radius-md);
+  background: var(--efu-theme);
+  color: var(--efu-nav-hover-text);
+  font: 600 15px/1.25 var(--efu-font-family);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--efu-motion-fast), border-color var(--efu-motion-fast);
+}
+
+.friend-links-actions i { font-size: 1em; }
+
+.friend-links-actions .secondary {
+  border-color: var(--efu-card-border);
+  background: var(--efu-card-bg);
+  color: var(--efu-fontcolor);
+}
+
+@media (hover: hover) {
+  .friend-links-actions a:hover {
+    background: color-mix(in srgb, var(--efu-theme) 88%, var(--efu-black));
+  }
+
+  .friend-links-actions button:enabled:hover {
+    border-color: var(--efu-theme);
+    background: var(--efu-theme-op-light);
+    color: var(--efu-theme);
+  }
+}
+
+.friend-links-actions .banner-button:focus-visible {
+  outline: 2px solid var(--efu-theme);
+  outline-offset: 3px;
+}
+
+.friend-links-actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.feature-page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--efu-secondtext);
+  font-size: .875rem;
+}
+
+.feature-page-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--efu-fontcolor);
+  font: inherit;
+  cursor: pointer;
+}
+
+.feature-page-actions :is(a, button:enabled):is(:hover, :focus-visible) {
+  color: var(--efu-main);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.feature-page-actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
 body[data-type=links] {
   overflow-x: clip;
 }

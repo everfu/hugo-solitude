@@ -1,23 +1,23 @@
-import { applyThemeColor, getCoverSource, resolveColor, rgbToHex } from "./shared";
+import { rgbToHex } from "./palette";
+import { extractCoverColor } from "./sample";
+import type { CoverColorReader } from "./shared";
 
-const extractLocalColor = (source) => new Promise((resolve, reject) => {
-  const image = new Image();
-  image.crossOrigin = "anonymous";
-  image.addEventListener("load", () => {
-    try {
-      const color = window.ColorThief?.getColorSync(image);
-      if (!color) throw new Error("Color Thief is unavailable");
-      resolve(rgbToHex(color.array(), 0.8));
-    } catch (error) {
-      reject(error);
-    }
-  }, { once: true });
-  image.addEventListener("error", () => reject(new Error(`Unable to load ${source}`)), { once: true });
-  image.src = source;
-});
-
-export const coverColor = (music = false) => {
-  const configured = !music && Solitude.page.color;
-  if (configured && /^#[0-9a-f]{6}$/i.test(configured)) return applyThemeColor(configured);
-  return resolveColor(getCoverSource(music), extractLocalColor, music);
+export const fetchCoverColor: CoverColorReader = async (source, music, signal) => {
+  const cover = document.querySelector<HTMLImageElement>("#post-cover");
+  let image: HTMLImageElement;
+  if (!music && cover?.complete && cover.naturalWidth && cover.currentSrc === source
+      && new URL(source).origin === location.origin) {
+    image = cover;
+  } else {
+    image = new Image();
+    image.crossOrigin = "anonymous";
+    image.src = source;
+    await image.decode();
+  }
+  if (signal.aborted) return null;
+  if (music) {
+    const color = window.ColorThief?.getColorSync(image);
+    if (color) return rgbToHex(color.array().slice(0, 3).map(channel => Math.floor(channel * 0.8)));
+  }
+  return extractCoverColor(image);
 };

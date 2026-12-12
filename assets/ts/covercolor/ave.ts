@@ -1,14 +1,9 @@
-import { applyThemeColor, getCoverSource, resolveColor } from "./shared";
+import type { CoverColorReader } from "./shared";
 
-const fetchAveColor = async (source) => {
-  const response = await fetch(`${source}?imageAve`);
+export const fetchCoverColor: CoverColorReader = async (source, _music, signal) => {
+  const url = new URL(source, document.baseURI);
+  url.search += url.search ? "&imageAve" : "imageAve";
+  const response = await fetch(url, { signal });
   if (!response.ok) throw new Error(`Image average color returned ${response.status}`);
-  const { RGB } = await response.json();
-  return RGB ? `#${RGB.replace(/^0x/, "")}` : null;
-};
-
-export const coverColor = (music = false) => {
-  const configured = !music && Solitude.page.color;
-  if (configured) return applyThemeColor(configured);
-  return resolveColor(getCoverSource(music), fetchAveColor, music);
+  return (await response.json()).RGB;
 };

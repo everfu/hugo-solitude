@@ -1,0 +1,32 @@
+.page-heading {
+  display: grid;
+  align-items: center;
+  container-type: inline-size;
+  width: 100%;
+  min-block-size: clamp(128px, 13vw, 180px);
+  padding-block: 1.25rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(26px, 4.1cqw, 52px);
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.page-heading-ending {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+}
+
+.page-heading-words {
+  display: inline-grid;
+  max-inline-size: 100%;
+  vertical-align: top;
+  overflow: clip;
+  color: var(--efu-theme);
+}
+
+.page-heading-words > span { grid-area: 1 / 1; }

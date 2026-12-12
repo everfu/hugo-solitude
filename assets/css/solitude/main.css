@@ -17,6 +17,8 @@
 @import "./components/keyboard.css" layer(solitude.components);
 @import "./components/post-feed.css" layer(solitude.components);
 @import "./components/comments-share.css" layer(solitude.components);
+@import "./components/page-heading.css" layer(solitude.components);
+@import "./components/rotating-words.css" layer(solitude.components);
 
 @import "./pages/home.css" layer(solitude.pages);
 @import "./pages/taxonomy-archives.css" layer(solitude.pages);
