@@ -211,6 +211,10 @@ params:
       links:
         - name: 订阅
           url: /atom.xml
+      beian:
+        - name: 萌ICP备20260505号
+          url: https://icp.gov.moe/20260505.html
+          icon: /img/moe-icp.png
     comment:
       use: valine
       commentBarrage: true
