@@ -9,7 +9,7 @@
 
 Solitude is a card-based Hugo blog theme. Hugo builds it without Node.js.
 
-[Live demo](https://hugo-solitude.efu.me/) · [Example configuration](exampleSite/hugo.yaml) · [Shortcodes](exampleSite/content/posts/shortcodes.md) · [Hexo migration](exampleSite/content/posts/legacy-url.md)
+[Live demo](https://hugo-solitude.efu.me/) · [Example configuration](exampleSite/hugo.yaml) · [Feature page data](exampleSite/content/posts/feature-pages.md) · [Shortcodes](exampleSite/content/posts/shortcodes.md) · [Hexo migration](exampleSite/content/posts/legacy-url.md)
 
 <p align="center">
   <a href="https://hugo-solitude.efu.me/"><img src="images/solitude-hugo-cover.webp" width="960" alt="Preview the Solitude homepage on iMac, iPad Pro (M5), and iPhone 18 Pro Max"></a>

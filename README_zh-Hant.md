@@ -9,7 +9,7 @@
 
 Solitude 是一款卡片式 Hugo 部落格主題，建置時無須安裝 Node.js。
 
-[線上展示](https://hugo-solitude.efu.me/) · [設定範例](exampleSite/hugo.yaml) · [Shortcode 範例](exampleSite/content/posts/shortcodes.md) · [從 Hexo 移轉](exampleSite/content/posts/legacy-url.md)
+[線上展示](https://hugo-solitude.efu.me/) · [設定範例](exampleSite/hugo.yaml) · [特色頁面資料](exampleSite/content/posts/feature-pages.md) · [Shortcode 範例](exampleSite/content/posts/shortcodes.md) · [從 Hexo 移轉](exampleSite/content/posts/legacy-url.md)
 
 <p align="center">
   <a href="https://hugo-solitude.efu.me/"><img src="images/solitude-hugo-cover.webp" width="960" alt="在 iMac、iPad Pro（M5）與 iPhone 18 Pro Max 上預覽 Solitude 首頁"></a>

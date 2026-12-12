@@ -16,102 +16,138 @@ comment: true
 locate: 数据示例
 ---
 
-Solitude 的特色页面使用 Hugo 分支包与数据文件协作：`_index.md` 决定页面地址和类型，`data/` 中的 YAML 保存可重复维护的内容。调整数据即可更新页面，无需复制模板。
+关于、装备、即刻短文和友链各有一份 JSONC 数据文件，与各自的 `_index.md` 放在同一个 Hugo 分支包中。以下路径都相对于站点根目录。[Hugo 数据源](https://gohugo.io/content-management/data-sources/) · [页面资源](https://gohugo.io/content-management/page-resources/)
+
+| 页面类型 | 数据文件 | 顶层结构 |
+| --- | --- | --- |
+| `about` | `content/about/about.jsonc` | 对象中的 `sections` 数组 |
+| `kit` | `content/equipment/kit.jsonc` | 对象中的 `groups` 数组 |
+| `brevity` | `content/brevity/brevity.jsonc` | 对象中的 `items` 数组 |
+| `links` | `content/links/links.jsonc` | 分组数组，每组含一份 `entries` 站点清单 |
+
+JSONC 使用 JSON 的字段和数组语法。可以用 `// #region 分组名` 和 `// #endregion` 标出可折叠的区域，也可用 `/* … */` 写说明。字段名和字符串使用双引号，数组或对象的最后一项省略逗号。构建时主题先处理注释，再用 Hugo 的 JSON 解析器读取数据。`hugo server` 可以直接预览。[JSONC 规范](https://jsonc.org/)
 
 ## 创建页面入口
 
-以装备页为例，创建 `content/equipment/_index.md`：
+以装备页为例，在 `content/equipment/_index.md` 中指定页面类型。Hugo 根据目录生成 `/equipment/`，主题从当前页面的资源中读取 `kit.jsonc`。把整个页面包改名或搬到其他栏目时，清单与图片会一起移动。
 
 ```yaml
 ---
 title: 我的装备
 type: kit
-data: kit
 aliases:
   - /kit/
+build:
+  publishResources: false
 ---
 ```
 
-`type` 用于选择 Solitude 的专用模板；`data` 可以把默认的 `data/kit.yaml` 改成其他文件名。关于、友链和即刻短文分别使用 `about`、`links` 与 `brevity` 类型。
+Hugo 默认会发布页面包里的资源。示例在这四个页面设置了 `build.publishResources: false`，让页面数据只参与构建。装备模板会发布清单中引用的本地图片。若要把装备清单改名为 `desk.jsonc`，在该页的 front matter 增加 `data: desk`。
 
 ## 关于页的模块顺序
 
-`data/about.yaml` 必须使用模块化的 `sections` 数组，列表顺序就是最终展示顺序：
+在 `sections` 数组中按展示顺序编排模块。项目故事可以把每个自然段写成一个字符串，页面按段落渲染 Markdown。
 
-```yaml
-title: 关于 Solitude
-sections:
-  - type: intro
-    greeting: 你好，欢迎了解 Solitude
-    name_prefix: 这是
-    name: Solitude
-    description: 一款专注内容体验的 Hugo 主题
+```jsonc
+{
+  "title": "关于 Solitude",
+  "sections": [
+    // #region 开场介绍
+    {
+      "type": "intro",
+      "greeting": "你好，欢迎了解 Solitude",
+      "name": "Solitude"
+    },
+    // #endregion
 
-  - type: values
-    motto:
-      label: 设计原则
-      prefix: 内容优先
-      content: 克制表达
-    expertise:
-      label: 主题能力
-      prefix: 专注于
-      specialist: 阅读体验
-      content: 长期维护
-      level: 原生
+    // #region 项目故事
+    {
+      "type": "story",
+      "title": "为什么维护 Solitude？",
+      "content": [
+        "给每一篇文章一个舒适的阅读空间。",
+        "让主题的丰富功能始终服务于**表达**。"
+      ]
+    }
+    // #endregion
+  ]
+}
 ```
-
-主题只接受已经定义的模块类型，未知类型会让构建明确失败。项目示例使用项目历程和技术能力，不使用个人履历作为默认数据。
 
 ## 友链数据与展示类型
 
-友链页读取 `data/links.yaml`。每个分组可以使用 `card`、`item` 或 `discn`：
+文件最外层是一个数组。每组先写名称、说明和样式，再把站点放进 `entries`。这里的顺序就是访客切换到「原始排列」时看到的顺序。添加友链时，在所属分组里复制一个站点条目即可。
 
-```yaml
-links:
-  - class_name: 官方资源
-    class_desc: Solitude 文档与代码仓库
-    type: card
-    link_list:
-      - name: Solitude Docs
-        link: https://solitude.js.org/
-        avatar: /img/solitude/logo-tile.svg
-        topimg: /img/solitude/tidal-studio.webp
-        descr: Solitude 的安装、配置与迁移文档
+```jsonc
+[
+  // #region 官方资源
+  {
+    "name": "官方资源",
+    "description": "Solitude 文档与源码",
+    "style": "card",
+    "entries": [
+      {
+        "name": "Solitude Docs",
+        "description": "安装、配置与迁移文档",
+        "link": "https://solitude.js.org/",
+        "avatar": "/img/solitude/logo-tile.svg"
+      }
+    ]
+  }
+  // #endregion
+]
 ```
 
-当条目数量达到 `params.solitude.page.links.async_threshold` 时，主题会从首页生成的 `links.json` 异步读取数据；少量数据则直接输出，二者共享同一份 YAML。
+`style` 可选 `card`（卡片）、`list`（普通列表）和 `disconnected`（失联分组），省略时使用 `list`。
+
+编辑 `content/links/_index.md` 可以更新页面标题和说明，站点名单则写在同目录的 `links.jsonc`。想调整显示顺序，直接移动整个分组或 `entries` 中的站点即可。
+
+运行 `hugo` 时，主题会把这份名单生成为独立的 `links.json`，结构为 `{"links": [...]}`。访客打开友链页时，浏览器按文件顺序显示分组，并随机排列每组的站点。点击组标题右侧的「随机排序」即可查看原始排列，再点一次会重新打乱这一组。横幅和列表共用一次数据请求，读取失败时可以点击重试。
 
 ## 装备清单
 
-`data/kit.yaml` 使用分组和条目组织内容：
+在 `groups` 中给装备分组，再把每件装备写入该组的 `items`。将图片放在 `_index.md` 旁，就可以用文件名引用它。
 
-```yaml
-groups:
-  - name: 生产力
-    description: 提升自己生产效率的硬件设备
-    items:
-      - name: 群晖 DS920+
-        specification: 性价比超高
-        description: 很棒的网络存储解决方案以及流媒体传输服务器
-        image: https://example.com/synology.png
+```jsonc
+{
+  "groups": [
+    {
+      "name": "生产力",
+      "description": "提升生产效率的硬件设备",
+      "items": [
+        {
+          "name": "群晖 DS920+",
+          "description": "网络存储与流媒体服务器",
+          "image": "synology-ds920-plus.webp"
+        }
+      ]
+    }
+  ]
+}
 ```
-
-条目中的名称可以点击复制，链接会显示为详情入口。图片建议使用本地资源，保证离线预览和生产构建结果一致。
 
 ## 即刻短文
 
-`data/brevity.yaml` 适合记录项目进展或轻量动态：
+在 `items` 数组开头添加新动态，用带时区的日期字符串记录发布时间。每条可以包含图片、位置、链接、音乐或视频。页面按数组顺序读取前 `params.solitude.brevity.strip` 条。
 
-```yaml
-items:
-  - date: 2026-08-25T10:00:00+08:00
-    content: Solitude Hugo 官方示例站完成内容重写。
-    location: 项目仓库
-    image:
-      - /img/demo/cover-getting-started-v2.webp
+```jsonc
+{
+  "items": [
+    {
+      "date": "2026-08-25T10:00:00+08:00",
+      "content": "Solitude Hugo 官方示例站完成内容重写。",
+      "location": "项目仓库",
+      "image": ["/img/demo/cover-getting-started-v2.webp"]
+    }
+  ]
+}
 ```
 
-每条动态可以包含图片、位置、链接、音乐或视频。页面只读取配置允许的最近条数，因此数据文件可以持续追加而无需修改模板。
+## 迁移旧站数据
+
+已有的普通 JSON 可以直接改名为 `.jsonc`，按需加上注释。迁移 TOML 或 YAML 时，把原字段和数组按 JSON 语法写入对应页面目录。友链可以直接使用分组数组，也可以沿用含 `groups` 的对象。旧友链字段 `class_name` 和 `link_list` 仍受支持。要清空名单，写入 `[]` 即可。
+
+主题在页面包中依次读取同名 JSONC、TOML、JSON 文件，最后回退到旧的数据目录。旧站可以逐页迁移。
 
 ## 弹幕页
 
