@@ -171,7 +171,6 @@ statsChangeYesterday: {other: "较昨日"}
 statsPageViews: {other: "访问量"}
 statsVisitors: {other: "访客数"}
 statsCommentTotal: {other: "评论总数"}
-statsFooterLinks: {other: "页脚链接"}
 statsArticleCount: {other: "文章总数"}
 statsWordCount: {other: "全站字数"}
 statsTodayViews: {other: "今日访问"}

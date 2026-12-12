@@ -171,7 +171,6 @@ statsChangeYesterday: {other: "vs. yesterday"}
 statsPageViews: {other: "Page views"}
 statsVisitors: {other: "Visitors"}
 statsCommentTotal: {other: "Total comments"}
-statsFooterLinks: {other: "Footer links"}
 statsArticleCount: {other: "Articles"}
 statsWordCount: {other: "Total words"}
 statsTodayViews: {other: "Views today"}
