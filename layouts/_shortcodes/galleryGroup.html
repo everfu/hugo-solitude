@@ -5,7 +5,7 @@
   <figcaption>
     {{ if $url }}
       <a class="gallery-group-name gallery-group-link" href="{{ $url | safeURL }}">
-        {{ $title | default $url }}<i class="fas fa-arrow-right" aria-hidden="true"></i>
+        <span>{{ $title | default $url }}</span>
       </a>
     {{ else if $title }}
       <div class="gallery-group-name">{{ $title }}</div>

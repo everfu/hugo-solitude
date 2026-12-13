@@ -606,14 +606,17 @@
 .article-container .tag-gallery-group {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
   width: min(100%, 26rem);
   min-height: 10rem;
-  aspect-ratio: 1.75;
+  aspect-ratio: 1.88;
   margin: 1em 0;
   overflow: hidden;
+  border: 1px solid var(--sc-line);
   border-radius: var(--sc-radius);
   background: #283748;
-  color: white;
+  color: #fafafa;
 }
 
 .article-container .tag-gallery > .tag-gallery-group { width: 100%; margin: 0; }
@@ -631,70 +634,86 @@
   margin: 0;
   border-radius: 0;
   object-fit: cover;
-  transition: transform .35s ease-out;
+  object-position: center 42%;
+  transform: scale(var(--gallery-cover-scale, 1));
+  transition: transform .36s cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Fade the cover's own colors into a caption tall enough for wrapped text. */
 .article-container .tag-gallery-group::before {
-  position: absolute;
   z-index: -1;
-  inset: 0;
-  background: linear-gradient(145deg, rgb(9 17 29 / 80%), rgb(9 17 29 / 36%) 65%, transparent);
+  grid-area: 2 / 1;
+  margin-top: -3rem;
+  background: rgb(12 16 22 / 72%);
+  backdrop-filter: blur(16px);
+  mask-image: linear-gradient(to bottom, transparent, #000 3.75rem);
+  pointer-events: none;
   content: '';
 }
 
 .article-container .tag-gallery-group figcaption {
-  padding: clamp(18px, 3vw, 30px);
-  color: #fff;
+  grid-area: 2 / 1;
+  min-width: 0;
+  padding: 16px clamp(16px, 2vw, 21px) 17px;
+  color: inherit;
 }
 
 .article-container .tag-gallery-group .gallery-group-name {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .5em;
+  display: block;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: inherit;
-  font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+  font-size: clamp(1.15rem, 2.3vw, 26px);
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
 }
 
-.article-container .gallery-group-link::after {
+.article-container .tag-gallery-group .gallery-group-link::after {
   position: absolute;
   inset: 0;
   content: '';
 }
 
-.article-container .tag-gallery-group .gallery-group-link i { font-size: .6em; }
 .article-container .tag-gallery-group .gallery-group-description {
-  margin-top: .6em;
-  padding-top: .6em;
-  border-top: 1px solid rgb(255 255 255 / 70%);
-  font-size: .92em;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 82%);
+  font-size: 14px;
   line-height: 1.5;
-  transition: opacity .22s, transform .22s;
 }
-.article-container .tag-gallery-group .gallery-group-description p { margin: 0; color: inherit; }
-.article-container .tag-gallery-group .gallery-group-description a { position: relative; color: inherit; }
 
-.article-container .tag-gallery-group:focus-within,
+.article-container .tag-gallery-group .gallery-group-link > span,
+.article-container .tag-gallery-group .gallery-group-description {
+  display: block;
+  transform: translateY(var(--gallery-caption-offset, 0));
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1);
+}
+
+.article-container .tag-gallery-group .gallery-group-description p { margin: 0; color: inherit; }
+.article-container .tag-gallery-group:has(.gallery-group-link) .gallery-group-description { pointer-events: none; }
+.article-container .tag-gallery-group .gallery-group-description a { position: relative; color: inherit; pointer-events: auto; }
+
+.article-container .tag-gallery-group:has(a:focus-visible),
 .article-container .gallery-item:has(a:focus-visible) {
   outline: 2px solid var(--sc-ink);
   outline-offset: 2px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .article-container .tag-gallery-group:has(.gallery-group-link):not(:hover, :focus-within) .gallery-group-description {
-    opacity: 0;
-    transform: translateY(6px);
+@media (prefers-reduced-motion: no-preference) {
+  .article-container .tag-gallery-group:has(.gallery-group-link:focus-visible) {
+    --gallery-cover-scale: 1.035;
+    --gallery-caption-offset: -3px;
   }
-  .article-container .tag-gallery-group:is(:hover, :focus-within) .gallery-group-img { transform: scale(1.035); }
-  .article-container .tag-gallery-group:is(:hover, :focus-within)::before { background: rgb(9 17 29 / 70%); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .article-container .tag-gallery-group:has(.gallery-group-link):hover {
+    --gallery-cover-scale: 1.035;
+    --gallery-caption-offset: -3px;
+  }
 }
 
 @media (max-width: 900px) {
