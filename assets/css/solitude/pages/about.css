@@ -293,18 +293,19 @@
 #about-page .personalities > .personality-image {
   position: absolute;
   z-index: 1;
-  right: 55px;
-  bottom: -48px;
-  width: 240px;
-  height: 240px;
+  right: var(--about-pad, 40px);
+  bottom: 7%;
+  width: auto;
+  max-width: 39%;
+  height: 86%;
   object-fit: contain;
-  object-position: right bottom;
+  object-position: right center;
   pointer-events: none;
   transition: transform 2s cubic-bezier(.13,.45,.21,1.02);
 }
 
 #about-page .personalities:hover > .personality-image,
-#about-page .personalities:focus-within > .personality-image { transform: translateY(-22px) rotate(-8deg) scale(.92); }
+#about-page .personalities:focus-within > .personality-image { transform: translateY(-10px) rotate(-8deg) scale(.92); }
 
 #about-page .personalities > .personality-link {
   position: absolute;
@@ -502,6 +503,8 @@
 
 #about-page .about-story-content p { margin: 16px 0; }
 
+#about-page .about-story-content a { color: var(--efu-theme); text-decoration: underline; text-underline-offset: .2em; }
+
 #about-page .about-story-content strong { color: #e8b84a; }
 
 @media (max-width: 768px) {
@@ -582,7 +585,7 @@
   #about-page .personalities { min-height: 164px; }
   #about-page .personalities:has(.personality-image) { padding-right: 43%; }
   #about-page .personality-type { font-size: 28px; }
-  #about-page .personalities > .personality-image { right: 2%; bottom: -4%; width: 39%; height: 98%; }
+  #about-page .personalities > .personality-image { max-width: calc(43% - var(--about-pad)); }
   #about-page .personalities > .personality-link {
     position: relative;
     inset: auto;
