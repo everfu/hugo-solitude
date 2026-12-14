@@ -170,6 +170,23 @@ params:
 
 零访问填 `0`，缺失的日期可省略。月 UV 取统计平台的月度访客数。替换演示数据后，删除 `"demo": true` 并重新构建。
 
+## Valine 表情
+
+默认使用 Valine 内置表情。要自定义表情包，在 `hugo.yaml` 中配置图片地址和表情名称。
+
+```yaml
+params:
+  solitude:
+    valine:
+      option:
+        emojiCDN: https://img.t.sinajs.cn/t4/appstyle/expression/ext/normal/
+        emojiMaps:
+          微笑: e3/2018new_weixioa02_org.png
+          鼓掌: 6e/2018new_guzhang_thumb.png
+```
+
+`emojiMaps` 会替换默认列表。按上例配置后，评论中的 `:微笑:` 和 `:鼓掌:` 在侧栏、控制台、最近评论页、留言弹幕和热评卡片中都会显示为图片。
+
 ## 弹幕页
 
 配置 Valine 后，在留言页的 `_index.md` 设置 `type: message`，并在 `hugo.yaml` 开启弹幕。

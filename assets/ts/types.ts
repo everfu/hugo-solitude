@@ -47,7 +47,10 @@ export interface ValineConfiguration {
   avatar?: string;
   visitor?: boolean;
   style?: boolean;
-  option?: Record<string, unknown>;
+  option?: Record<string, unknown> & {
+    emojiCDN?: string;
+    emojiMaps?: Record<string, string>;
+  };
 }
 
 export interface AssetConfiguration {

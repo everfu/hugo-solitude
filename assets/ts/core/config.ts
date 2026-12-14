@@ -39,6 +39,8 @@ const normalizeConfig = (config: SolitudeSiteConfiguration) => {
   promoteSerializedKey(config.console, "recentComment", "recentcomment");
   promoteSerializedKey(config.right_menu, "ctrlOriginalMenu", "ctrloriginalmenu");
   normalizeProviderKeys(config.valine);
+  promoteSerializedKey(config.valine?.option, "emojiCDN", "emojicdn");
+  promoteSerializedKey(config.valine?.option, "emojiMaps", "emojimaps");
   normalizeProviderKeys(config.twikoo);
   normalizeProviderKeys(config.waline);
   normalizeProviderKeys(config.algolia);

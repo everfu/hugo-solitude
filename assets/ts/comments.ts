@@ -1,6 +1,7 @@
 import { Solitude } from "./core/api";
 import { lifecycle } from "./core/lifecycle";
 import { playMessageBarrage } from "./message-barrage";
+import { createValineEmojiRenderer } from "./valine-emoji";
 import type { CommentProvider } from "./types";
 
 interface ValineRecord {
@@ -36,7 +37,8 @@ const valineObjectId = /^[0-9a-f]{24}$/i;
 const routeChunkSize = 40;
 const valinePageSize = 1000;
 const postCardAvatarLimit = 5;
-const aggregateCacheVersion = 3;
+const aggregateCacheVersion = 4;
+let renderSummary: ReturnType<typeof createValineEmojiRenderer>;
 let aggregateRequest: Promise<NormalizedComment[]> | null = null;
 let countRequest: Promise<number> | null = null;
 let md5Request: Promise<((value: string) => string) | undefined> | null = null;
@@ -130,7 +132,7 @@ const loadMd5 = (source?: string) => {
   return md5Request;
 };
 
-const summarize = (source: string, labels: { image: string; link: string; code: string; emoji: string }) =>
+const summarize = (source: string, labels: { image: string; link: string; code: string }) =>
   String(source)
     .replace(/```[\s\S]*?```/g, labels.code)
     .replace(/<pre[\s\S]*?<\/pre>/gi, labels.code)
@@ -138,7 +140,6 @@ const summarize = (source: string, labels: { image: string; link: string; code: 
     .replace(/<img\b[^>]*>/gi, labels.image)
     .replace(/\[[^\]]*\]\([^)]*\)/g, labels.link)
     .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, labels.link)
-    .replace(/:[a-z0-9_\u4e00-\u9fa5]+:/gi, labels.emoji)
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ")
     .trim()
@@ -153,7 +154,6 @@ const normalizeRecords = async (records: ValineRecord[]) => {
     image: `[${language.image || "Image"}]`,
     link: `[${language.link || "Link"}]`,
     code: `[${language.code || "Code"}]`,
-    emoji: `[${language.emoji || "Emoji"}]`,
   };
   const avatarRoot = String(config.comment?.avatar || "https://weavatar.com")
     .replace(/\/$/, "")
@@ -536,7 +536,7 @@ const renderAside = (container: Element, comments: NormalizedComment[]) => {
     meta.append(author, time);
     const summary = document.createElement("div");
     summary.className = "comment";
-    summary.textContent = comment.content || commentText("empty", "No comments yet");
+    summary.append(renderSummary(comment.content || commentText("empty", "No comments yet")));
     const source = document.createElement("div");
     source.className = "comment-source";
     const sourceIcon = document.createElement("i");
@@ -572,7 +572,7 @@ const createCommentCard = (comment: NormalizedComment) => {
   info.append(userMeta, time);
   const content = document.createElement("div");
   content.className = "comment-content";
-  content.textContent = comment.content || commentText("empty", "No comments yet");
+  content.append(renderSummary(comment.content || commentText("empty", "No comments yet")));
   const title = document.createElement("div");
   title.className = "comment-title";
   const icon = document.createElement("i");
@@ -660,7 +660,8 @@ const initializePageBarrage = async (card: Element, comments: NormalizedComment[
       avatar: comment.avatar,
       id: comment.id,
       url: comment.url,
-    }))
+    })),
+    renderSummary
   );
 };
 
@@ -670,7 +671,7 @@ const createMessageBarrageLink = (comment: NormalizedComment) => {
   const text = document.createElement("p");
   const author = document.createElement("strong");
   author.textContent = comment.nick;
-  text.append(author, `: ${comment.content}`);
+  text.append(author, ": ", renderSummary(comment.content));
   const avatar = createAvatar(comment);
   avatar.alt = "";
   link.append(avatar, text);
@@ -1326,6 +1327,7 @@ const initializeComments = () => {
   if (!enabled.length) return;
   if (enabled.includes("valine")) {
     if (valineReady()) {
+      renderSummary = createValineEmojiRenderer(valineConfig().option);
       void initializeMessageBarrage().catch(() => {});
       void renderPostCardParticipants();
       void renderAggregateSurfaces();
