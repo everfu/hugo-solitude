@@ -26,11 +26,19 @@ const moveToLuminance = (linear: number[], target: number) => {
 const paletteFor = (rgb: number[], background: number[]) => {
   const source = linearChannels(rgb);
   const light = luminance(source);
-  // A mid-tone that already works for large white type needs only a small
-  // adjustment to reach 4.5:1 for metadata and controls.
-  const whiteInk = 1.05 / (light + 0.05) >= 3;
+  // Brighter covers can still carry white text when the color is strong
+  // (e.g. orange or coral). Keep pale pastels and very bright colors light.
+  const chroma = (Math.max(...rgb) - Math.min(...rgb)) / 255;
+  const whiteInk = light <= 0.3 + Math.min(0.3, chroma / 2);
   const whiteLimit = 1.05 / 4.5 - 0.05;
-  const surface = whiteInk && light > whiteLimit ? moveToLuminance(source, whiteLimit) : rgb;
+  let surface = rgb;
+  if (whiteInk && light > whiteLimit) {
+    // Keep the dominant channel vivid as we darken, without clipping
+    // weaker channels to zero or turning bright oranges brown.
+    const excess = light - whiteLimit;
+    const vivid = source.map(channel => channel - Math.min(excess, channel) * 0.75);
+    surface = moveToLuminance(vivid, whiteLimit);
+  }
 
   const base = luminance(linearChannels(background));
   const contrast = (Math.max(light, base) + 0.05) / (Math.min(light, base) + 0.05);

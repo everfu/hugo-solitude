@@ -934,20 +934,16 @@ time.comment-time {
   margin-left: auto;
 }
 
-body[data-type=music] #page-header #nav a {
-  color: var(--efu-white);
-}
-
-body[data-type=music] #page-header.not-top-img #nav .back-home-button {
+/* Only controls directly over the album artwork need white text. */
+body[data-type=music]:has(#Music-bg.show) #page-header:not(.nav-fixed) #nav :where(
+  #site-name, .back-home-button, #page-name-text, .menus_item > .site-page,
+  #nav-right .site-page, #nav-right .console_switchbutton
+):not(:hover) {
   color: var(--efu-white);
 }
 
 body[data-type=music] #page-header #nav #nav-right .nav-button a.console_switchbutton label i {
-  background: var(--efu-white);
-}
-
-body[data-type=music] #page-header #nav #nav-right .nav-button a.console_switchbutton:hover label i {
-  background: var(--efu-card-bg);
+  background: currentColor;
 }
 
 body[data-type=music] .page .layout#content-inner {
