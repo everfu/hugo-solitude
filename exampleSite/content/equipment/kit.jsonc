@@ -3,20 +3,40 @@
     // #region 生产力
     {
       "name": "生产力",
-      "description": "提升自己生产效率的硬件设备",
+      "description": "写代码、调页面、写博客时常用的设备。",
       "items": [
         {
-          "name": "群晖 DS920+",
-          "specification": "性价比超高",
-          "description": "很棒的网络存储解决方案以及流媒体传输服务器",
-          "image": "synology-ds920-plus.webp"
+          "name": "MacBook Pro 13 英寸",
+          "specification": "Apple M2 / 2022 款",
+          "description": "写前端和写博客的主力机。合上盖子带出门，换个地方也能接着写。",
+          "image": "macbook-pro-13-m2.webp",
+          "link": "https://support.apple.com/zh-cn/111869"
         },
         {
-          "name": "iPhone 12 Pro Max",
-          "specification": "海蓝色 / 1TB",
-          "description": "功能强大，外观抢眼，设计耐用。",
-          "image": "iphone-12-pro-max.webp",
-          "link": "https://support.apple.com/kb/SP832?locale=zh_CN"
+          "name": "iPhone 14 Plus",
+          "specification": "6.7 英寸 / A15 仿生",
+          "description": "随手拍照、记下选题。改完博客的样式，也会拿它看看手机上的效果。",
+          "image": "iphone-14-plus.webp",
+          "link": "https://support.apple.com/zh-cn/111854"
+        },
+        {
+          "name": "VGN 75 v2",
+          "specification": "75% 配列 / 机械键盘",
+          "description": "保留了方向键和功能键，右手边还能给鼠标多留一点空间。",
+          "image": "vgn-75-v2.webp"
+        },
+        {
+          "name": "inphic IN-X Se",
+          "specification": "轻量鼠标 / 2.4 GHz 无线 + 有线",
+          "description": "平时用来选取文字、拖动窗口，偶尔也用它打一局大乱斗。",
+          "image": "inphic-in-x-se.webp",
+          "link": "https://www.inphic.cn/product-detail/pid-151.html"
+        },
+        {
+          "name": "松人 A8-M27",
+          "specification": "外接显示器",
+          "description": "一边放编辑器，一边开浏览器，改完一行样式就能看到变化。",
+          "image": "songren-a8-m27.webp"
         }
       ]
     },
@@ -25,14 +45,26 @@
     // #region 出行
     {
       "name": "出行",
-      "description": "用来出行的实物及设备",
+      "description": "出门时常带在身边的三件东西。",
       "items": [
         {
-          "name": "AirPods Pro",
-          "specification": "标准版",
-          "description": "可以说是非常强的耳机了，还有好几次固件大幅度更新。apple生态只要有两个设备及以上，必入。",
+          "name": "AirPods Pro 2s",
+          "specification": "入耳式降噪耳机",
+          "description": "出门戴上耳机，把歌单调成随机播放，偶尔会听到一首好久没听的老歌。",
           "image": "airpods-pro.webp",
-          "link": "https://www.apple.com.cn/airpods-pro/"
+          "link": "https://support.apple.com/zh-cn/111851"
+        },
+        {
+          "name": "黑鲨刀片充电宝",
+          "specification": "10,000 mAh",
+          "description": "在外面跑一整天，导航、拍照耗电快，路上就靠它给手机补电。",
+          "image": "black-shark-power-bank.webp"
+        },
+        {
+          "name": "魅族 PANDAER 双肩包",
+          "specification": "日常通勤",
+          "description": "出门时把电脑、充电器和零碎的小东西一起装进去，腾出双手。",
+          "image": "pandaer-backpack.webp"
         }
       ]
     }

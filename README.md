@@ -46,9 +46,9 @@ Hugo 构建时会为每个页面生成一张 1200 × 630 的 JPEG 分享图，�
 ```yaml
 opengraph:
   title: 我的工作与出行装备
-  description: 从桌上的群晖 NAS 到随身携带的耳机。
-  image: synology-ds920-plus.webp
-  image_alt: 群晖 DS920+ 网络存储设备
+  description: 从写代码用的 MacBook Pro 到出门随身带的耳机。
+  image: macbook-pro-13-m2.webp
+  image_alt: 13 英寸 MacBook Pro（M2，2022 款）
 ```
 
 只填写 `title` 或 `description` 就能调整自动生成的图。显式指定的 `opengraph.image` 或 `images` 首图会优先作为分享图，支持页面包文件名、站点静态路径和外部 URL。也可以覆盖 `type`、`url`、`site_name` 和 `locale`。

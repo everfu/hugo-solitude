@@ -106,9 +106,10 @@ banner:
     "name": "生产力",
     "description": "工作设备",
     "items": [{
-      "name": "群晖 DS920+",
-      "description": "网络存储与流媒体服务器",
-      "image": "synology-ds920-plus.webp"
+      "name": "MacBook Pro 13 英寸",
+      "specification": "Apple M2 / 2022 款",
+      "description": "写前端和写博客的主力机。",
+      "image": "macbook-pro-13-m2.webp"
     }]
   }]
 }

@@ -53,9 +53,9 @@
           {"name": "Git", "icon": "fab fa-git-alt", "color": "#f05032"},
           {"name": "GitHub", "icon": "fab fa-github", "color": "#24292f"},
           {"name": "Markdown", "icon": "fab fa-markdown", "color": "#475569"},
-          {"name": "群晖 NAS", "icon": "fas fa-server", "color": "#607d8b"},
-          {"name": "iPhone", "icon": "fas fa-mobile-screen", "color": "#425aef"},
-          {"name": "AirPods Pro", "icon": "fas fa-headphones", "color": "#16a34a"}
+          {"name": "MacBook Pro", "icon": "fas fa-laptop", "color": "#607d8b"},
+          {"name": "iPhone 14 Plus", "icon": "fas fa-mobile-screen", "color": "#425aef"},
+          {"name": "AirPods Pro 2s", "icon": "fas fa-headphones", "color": "#16a34a"}
         ]
       },
       "career": {
